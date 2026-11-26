@@ -1,0 +1,183 @@
+{
+ "interval_s": 3600,
+ "matrix_sample": "session % 100 < 20",
+ "pair_rule": "sliding",
+ "base": "base_counts_20pct.parquet",
+ "snapshots": [
+  {
+   "t_k": 1661119200,
+   "max_t_avail": 1661119199,
+   "new_raw_pairs": 0,
+   "touched_items": 0,
+   "rows": 24762048
+  },
+  {
+   "t_k": 1661122800,
+   "max_t_avail": 1661122799,
+   "new_raw_pairs": 64782,
+   "touched_items": 3881,
+   "rows": 24762912
+  },
+  {
+   "t_k": 1661126400,
+   "max_t_avail": 1661126399,
+   "new_raw_pairs": 74546,
+   "touched_items": 3375,
+   "rows": 24764050
+  },
+  {
+   "t_k": 1661130000,
+   "max_t_avail": 1661129994,
+   "new_raw_pairs": 36136,
+   "touched_items": 1900,
+   "rows": 24764697
+  },
+  {
+   "t_k": 1661133600,
+   "max_t_avail": 1661133599,
+   "new_raw_pairs": 25740,
+   "touched_items": 1150,
+   "rows": 24765015
+  },
+  {
+   "t_k": 1661137200,
+   "max_t_avail": 1661137194,
+   "new_raw_pairs": 23970,
+   "touched_items": 1169,
+   "rows": 24765414
+  },
+  {
+   "t_k": 1661140800,
+   "max_t_avail": 1661140794,
+   "new_raw_pairs": 30344,
+   "touched_items": 1577,
+   "rows": 24766059
+  },
+  {
+   "t_k": 1661144400,
+   "max_t_avail": 1661144399,
+   "new_raw_pairs": 40728,
+   "touched_items": 2663,
+   "rows": 24767132
+  },
+  {
+   "t_k": 1661148000,
+   "max_t_avail": 1661147999,
+   "new_raw_pairs": 65814,
+   "touched_items": 4296,
+   "rows": 24768526
+  },
+  {
+   "t_k": 1661151600,
+   "max_t_avail": 1661151599,
+   "new_raw_pairs": 101764,
+   "touched_items": 6613,
+   "rows": 24770663
+  },
+  {
+   "t_k": 1661155200,
+   "max_t_avail": 1661155199,
+   "new_raw_pairs": 187536,
+   "touched_items": 10049,
+   "rows": 24774641
+  },
+  {
+   "t_k": 1661158800,
+   "max_t_avail": 1661158799,
+   "new_raw_pairs": 211992,
+   "touched_items": 11665,
+   "rows": 24779144
+  },
+  {
+   "t_k": 1661162400,
+   "max_t_avail": 1661162399,
+   "new_raw_pairs": 261288,
+   "touched_items": 13730,
+   "rows": 24784050
+  },
+  {
+   "t_k": 1661166000,
+   "max_t_avail": 1661165999,
+   "new_raw_pairs": 263580,
+   "touched_items": 14208,
+   "rows": 24789835
+  },
+  {
+   "t_k": 1661169600,
+   "max_t_avail": 1661169599,
+   "new_raw_pairs": 280582,
+   "touched_items": 15110,
+   "rows": 24794752
+  },
+  {
+   "t_k": 1661173200,
+   "max_t_avail": 1661173199,
+   "new_raw_pairs": 323590,
+   "touched_items": 16293,
+   "rows": 24800852
+  },
+  {
+   "t_k": 1661176800,
+   "max_t_avail": 1661176799,
+   "new_raw_pairs": 350154,
+   "touched_items": 17176,
+   "rows": 24806614
+  },
+  {
+   "t_k": 1661180400,
+   "max_t_avail": 1661180399,
+   "new_raw_pairs": 329616,
+   "touched_items": 17098,
+   "rows": 24812097
+  },
+  {
+   "t_k": 1661184000,
+   "max_t_avail": 1661183999,
+   "new_raw_pairs": 367026,
+   "touched_items": 18008,
+   "rows": 24818054
+  },
+  {
+   "t_k": 1661187600,
+   "max_t_avail": 1661187599,
+   "new_raw_pairs": 334374,
+   "touched_items": 18111,
+   "rows": 24823785
+  },
+  {
+   "t_k": 1661191200,
+   "max_t_avail": 1661191199,
+   "new_raw_pairs": 437360,
+   "touched_items": 19980,
+   "rows": 24830326
+  },
+  {
+   "t_k": 1661194800,
+   "max_t_avail": 1661194799,
+   "new_raw_pairs": 488404,
+   "touched_items": 23353,
+   "rows": 24839268
+  },
+  {
+   "t_k": 1661198400,
+   "max_t_avail": 1661198399,
+   "new_raw_pairs": 575700,
+   "touched_items": 25098,
+   "rows": 24848372
+  },
+  {
+   "t_k": 1661202000,
+   "max_t_avail": 1661201999,
+   "new_raw_pairs": 491636,
+   "touched_items": 22039,
+   "rows": 24856345
+  },
+  {
+   "t_k": 1661205600,
+   "max_t_avail": 1661205599,
+   "new_raw_pairs": 299388,
+   "touched_items": 12716,
+   "rows": 24860666
+  }
+ ]
+}
