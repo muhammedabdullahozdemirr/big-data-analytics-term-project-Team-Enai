@@ -1,0 +1,55 @@
+{
+ "method": "top-20 rebuilt from base counts plus sliding pairs of test events with ts < t_k, compared row by row",
+ "snapshots": [
+  {
+   "t_k": 1661119200,
+   "test_events_before_t_k": 0,
+   "rows_rebuilt": 24762048,
+   "rows_snapshot": 24762048,
+   "differing_rows": 0
+  },
+  {
+   "t_k": 1661205600,
+   "test_events_before_t_k": 367991,
+   "rows_rebuilt": 24860666,
+   "rows_snapshot": 24860666,
+   "differing_rows": 0
+  },
+  {
+   "t_k": 1661292000,
+   "test_events_before_t_k": 764263,
+   "rows_rebuilt": 24968897,
+   "rows_snapshot": 24968897,
+   "differing_rows": 0
+  },
+  {
+   "t_k": 1661378400,
+   "test_events_before_t_k": 1162318,
+   "rows_rebuilt": 25087819,
+   "rows_snapshot": 25087819,
+   "differing_rows": 0
+  },
+  {
+   "t_k": 1661464800,
+   "test_events_before_t_k": 1547225,
+   "rows_rebuilt": 25197152,
+   "rows_snapshot": 25197152,
+   "differing_rows": 0
+  },
+  {
+   "t_k": 1661551200,
+   "test_events_before_t_k": 1958461,
+   "rows_rebuilt": 25317615,
+   "rows_snapshot": 25317615,
+   "differing_rows": 0
+  },
+  {
+   "t_k": 1661637600,
+   "test_events_before_t_k": 2419170,
+   "rows_rebuilt": 25443967,
+   "rows_snapshot": 25443967,
+   "differing_rows": 0
+  }
+ ],
+ "all_identical": true
+}

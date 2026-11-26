@@ -1,0 +1,57 @@
+{
+ "interval_s": 86400,
+ "matrix_sample": "session % 100 < 20",
+ "pair_rule": "sliding",
+ "base": "base_counts_20pct.parquet",
+ "snapshots": [
+  {
+   "t_k": 1661119200,
+   "max_t_avail": 1661119199,
+   "new_raw_pairs": 0,
+   "touched_items": 0,
+   "rows": 24762048
+  },
+  {
+   "t_k": 1661205600,
+   "max_t_avail": 1661205599,
+   "new_raw_pairs": 5666050,
+   "touched_items": 132311,
+   "rows": 24860666
+  },
+  {
+   "t_k": 1661292000,
+   "max_t_avail": 1661291999,
+   "new_raw_pairs": 6504338,
+   "touched_items": 145851,
+   "rows": 24968897
+  },
+  {
+   "t_k": 1661378400,
+   "max_t_avail": 1661378399,
+   "new_raw_pairs": 6492118,
+   "touched_items": 146669,
+   "rows": 25087819
+  },
+  {
+   "t_k": 1661464800,
+   "max_t_avail": 1661464799,
+   "new_raw_pairs": 6150912,
+   "touched_items": 143502,
+   "rows": 25197152
+  },
+  {
+   "t_k": 1661551200,
+   "max_t_avail": 1661551199,
+   "new_raw_pairs": 7013520,
+   "touched_items": 151832,
+   "rows": 25317615
+  },
+  {
+   "t_k": 1661637600,
+   "max_t_avail": 1661637599,
+   "new_raw_pairs": 8230666,
+   "touched_items": 163856,
+   "rows": 25443967
+  }
+ ]
+}
