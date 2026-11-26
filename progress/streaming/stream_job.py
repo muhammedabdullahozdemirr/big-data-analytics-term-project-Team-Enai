@@ -101,8 +101,9 @@ R = {"run": a.run, "topic": a.topic, "trigger": a.trigger, "max_offsets_per_trig
      "state_custom_metrics_last": so[-1].get("customMetrics") if so else None,
      "batch_ms_median": statistics.median(ms) if ms else None, "batch_ms_p95": ms[min(len(ms) - 1, int(0.95 * len(ms)))] if ms else None,
      "pairs_total": tot[0], "pairs_cross_batch": tot[1], "pairs_within_batch": tot[0] - tot[1], "distinct_keys": keys, "event_hours": hours, "deltas_dir": DELTAS,
+     "state_rows_max": max((s["numRowsTotal"] for s in so), default=None), "state_memory_bytes_max": max((s["memoryUsedBytes"] for s in so), default=None),
      "batches": [{"batchId": p["batchId"], "numInputRows": p["numInputRows"], "triggerExecution_ms": p["durationMs"]["triggerExecution"], "durationMs": p["durationMs"],
-                  "watermark": p.get("eventTime", {}).get("watermark")} for p in nz]}
+                  "watermark": p.get("eventTime", {}).get("watermark"), "timestamp": p["timestamp"], "endOffset": p["sources"][0]["endOffset"]} for p in nz]}
 json.dump(R, open(a.out, "w"), indent=1)
 print(json.dumps({k: v for k, v in R.items() if k not in ("batches", "state_custom_metrics_last")}))
 spark.stop()

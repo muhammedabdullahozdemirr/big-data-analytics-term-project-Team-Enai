@@ -35,5 +35,5 @@ for s, aid, ts, ty, idx in ev.select("session", "aid", "ts", "type", "idx").iter
     sent += 1
     if sent % 10000 == 0: p.poll(0)
 p.flush(); el = time.time() - t0
-R = {"topic": a.topic, "slice": sl, "speed": a.speed, "wall_s": round(el, 1), "produced_events_per_s": round(sent / el, 1), "delivery_errors": errs}
+R = {"topic": a.topic, "slice": sl, "speed": a.speed, "t_start": round(t0, 3), "t_end": round(t0 + el, 3), "wall_s": round(el, 1), "produced_events_per_s": round(sent / el, 1), "delivery_errors": errs}
 json.dump(R, open(a.out, "w"), indent=1); print(json.dumps(R))

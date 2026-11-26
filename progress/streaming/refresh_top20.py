@@ -1,4 +1,4 @@
-import os, sys, json, shutil, argparse
+import os, sys, json, time, shutil, argparse
 import polars as pl
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "freshness"))
@@ -53,6 +53,7 @@ def run_refresh(base, deltas, k=20, step=100_000, on_snapshot=None):
     if on_snapshot: on_snapshot(None, top)
     stats = []
     for h in sorted(deltas["hour"].unique().to_list()):
+        t0 = time.time()
         d = norm(deltas.filter(pl.col("hour") == h).group_by(KEY).agg(pl.col("count").sum()))
         cum = add(cum, d)
         changed = d.select("aid_a").unique()
@@ -61,9 +62,11 @@ def run_refresh(base, deltas, k=20, step=100_000, on_snapshot=None):
         j = lists(new).join(lists(old).rename({"aid_b": "old"}), on="aid_a", how="left")
         moved = j.filter(pl.col("old").is_null() | (pl.col("aid_b") != pl.col("old"))).height
         top = pl.concat([top.join(changed, on="aid_a", how="anti"), new])
-        stats.append({"hour": int(h), "delta_pairs": int(d["count"].sum()), "delta_keys": d.height, "items_recomputed": changed.height,
-                      "lists_changed": moved, "top_rows": top.height, "items_with_list": top["aid_a"].n_unique()})
+        t1 = time.time()
         if on_snapshot: on_snapshot(int(h), top)
+        stats.append({"hour": int(h), "delta_pairs": int(d["count"].sum()), "delta_keys": d.height, "items_recomputed": changed.height,
+                      "lists_changed": moved, "top_rows": top.height, "items_with_list": top["aid_a"].n_unique(),
+                      "refresh_s": round(t1 - t0, 3), "snapshot_write_s": round(time.time() - t1, 3)})
     return top, cum, stats, max_aid
 
 
