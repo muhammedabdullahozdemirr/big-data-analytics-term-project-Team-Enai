@@ -1,0 +1,21 @@
+{
+ "alpha": 1,
+ "method": "top-20 rebuilt from base counts plus alpha * sliding pairs of test events with ts < t_k, compared row by row",
+ "snapshots": [
+  {
+   "t_k": 1661119200,
+   "test_events_before_t_k": 0,
+   "rows_rebuilt": 35286818,
+   "rows_snapshot": 35286818,
+   "differing_rows": 0
+  },
+  {
+   "t_k": 1661205600,
+   "test_events_before_t_k": 1840512,
+   "rows_rebuilt": 35322947,
+   "rows_snapshot": 35322947,
+   "differing_rows": 0
+  }
+ ],
+ "all_identical": true
+}

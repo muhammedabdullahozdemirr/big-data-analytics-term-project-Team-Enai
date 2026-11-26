@@ -1,0 +1,23 @@
+{
+ "interval_s": 86400,
+ "alpha": 1,
+ "matrix_sample": "session % 100 < 100",
+ "pair_rule": "sliding",
+ "base": "base_counts_100pct.parquet",
+ "snapshots": [
+  {
+   "t_k": 1661119200,
+   "max_t_avail": 1661119199,
+   "new_raw_pairs": 0,
+   "touched_items": 0,
+   "rows": 35286818
+  },
+  {
+   "t_k": 1661205600,
+   "max_t_avail": 1661205599,
+   "new_raw_pairs": 28338032,
+   "touched_items": 390890,
+   "rows": 35322947
+  }
+ ]
+}
