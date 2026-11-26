@@ -1,0 +1,65 @@
+{
+ "slice": {
+  "parquet": "test_sessions_full.parquet",
+  "start_h": 0.0,
+  "hours": 1.0,
+  "session_mod_lt": 100,
+  "ts_from": 1661119200,
+  "ts_to_excl": 1661122800,
+  "events": 33401,
+  "sessions": 6303
+ },
+ "rule": "sliding: i = max(0, j-30) .. j-1, ts_j - ts_i <= 86400, aid_i != aid_j, both ordered pairs",
+ "reference": {
+  "impl": "ref_sliding.py (pure Python)",
+  "pairs_total": 395332,
+  "distinct_keys": 186562
+ },
+ "runs": {
+  "h1_2s": {
+   "pairs_total": 395332,
+   "pairs_cross_batch": 291304,
+   "pairs_within_batch_only": 104028,
+   "distinct_keys": 186562,
+   "keys_matching": 186562,
+   "keys_count_differs": 0,
+   "keys_only_in_reference": 0,
+   "keys_only_in_streaming": 0,
+   "equal": true
+  },
+  "h1_10s": {
+   "pairs_total": 395332,
+   "pairs_cross_batch": 172944,
+   "pairs_within_batch_only": 222388,
+   "distinct_keys": 186562,
+   "keys_matching": 186562,
+   "keys_count_differs": 0,
+   "keys_only_in_reference": 0,
+   "keys_only_in_streaming": 0,
+   "equal": true
+  },
+  "h1_max2000": {
+   "pairs_total": 395332,
+   "pairs_cross_batch": 311568,
+   "pairs_within_batch_only": 83764,
+   "distinct_keys": 186562,
+   "keys_matching": 186562,
+   "keys_count_differs": 0,
+   "keys_only_in_reference": 0,
+   "keys_only_in_streaming": 0,
+   "equal": true
+  },
+  "h1_single": {
+   "pairs_total": 395332,
+   "pairs_cross_batch": 0,
+   "pairs_within_batch_only": 395332,
+   "distinct_keys": 186562,
+   "keys_matching": 186562,
+   "keys_count_differs": 0,
+   "keys_only_in_reference": 0,
+   "keys_only_in_streaming": 0,
+   "equal": true
+  }
+ },
+ "all_equal": true
+}

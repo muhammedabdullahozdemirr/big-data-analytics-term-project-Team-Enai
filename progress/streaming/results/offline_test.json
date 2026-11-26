@@ -1,0 +1,24 @@
+{
+ "window": {
+  "ev1_ev31_paired": true,
+  "ev1_ev32_paired": false,
+  "ev2_ev32_paired": true,
+  "matches_ref": true
+ },
+ "gap_24h": {
+  "gap_86400_paired": true,
+  "gap_86401_paired": false,
+  "ev2_ev3_paired": true,
+  "after_2day_gap_pairs": 0,
+  "matches_ref": true
+ },
+ "longest_sessions": {
+  "sessions": 200,
+  "min_len": 293,
+  "max_len": 495,
+  "events": 70799,
+  "gaps_over_24h": 97,
+  "pairs_ref": 3806552,
+  "sessions_mismatch": 0
+ }
+}

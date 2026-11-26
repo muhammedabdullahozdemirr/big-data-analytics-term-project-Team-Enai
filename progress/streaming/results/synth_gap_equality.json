@@ -1,0 +1,32 @@
+{
+ "slice": {
+  "parquet": "synth_gap.parquet",
+  "start_h": 0.0,
+  "hours": 200.0,
+  "session_mod_lt": 100,
+  "ts_from": 1661119200,
+  "ts_to_excl": 1661839200,
+  "events": 24,
+  "sessions": 4
+ },
+ "rule": "sliding: i = max(0, j-30) .. j-1, ts_j - ts_i <= 86400, aid_i != aid_j, both ordered pairs",
+ "reference": {
+  "impl": "ref_sliding.py (pure Python)",
+  "pairs_total": 118,
+  "distinct_keys": 118
+ },
+ "runs": {
+  "synth_gap": {
+   "pairs_total": 118,
+   "pairs_cross_batch": 106,
+   "pairs_within_batch_only": 12,
+   "distinct_keys": 118,
+   "keys_matching": 118,
+   "keys_count_differs": 0,
+   "keys_only_in_reference": 0,
+   "keys_only_in_streaming": 0,
+   "equal": true
+  }
+ },
+ "all_equal": true
+}
