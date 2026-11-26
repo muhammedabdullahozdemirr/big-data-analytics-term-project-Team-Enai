@@ -1,0 +1,32 @@
+{
+ "slice": {
+  "parquet": "test_sessions_full.parquet",
+  "start_h": 0.0,
+  "hours": 24.0,
+  "session_mod_lt": 20,
+  "ts_from": 1661119200,
+  "ts_to_excl": 1661205600,
+  "events": 367991,
+  "sessions": 56675
+ },
+ "rule": "sliding: i = max(0, j-30) .. j-1, ts_j - ts_i <= 86400, aid_i != aid_j, both ordered pairs",
+ "reference": {
+  "impl": "progress/freshness/sliding.py pair_counts (Polars)",
+  "pairs_total": 5666050,
+  "distinct_keys": 2432456
+ },
+ "runs": {
+  "d1_s20_100x": {
+   "pairs_total": 5666050,
+   "pairs_cross_batch": 4061020,
+   "pairs_within_batch_only": 1605030,
+   "distinct_keys": 2432456,
+   "keys_matching": 2432456,
+   "keys_count_differs": 0,
+   "keys_only_in_reference": 0,
+   "keys_only_in_streaming": 0,
+   "equal": true
+  }
+ },
+ "all_equal": true
+}

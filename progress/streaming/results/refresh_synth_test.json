@@ -1,0 +1,25 @@
+{
+ "base_keys": 148827,
+ "delta_rows": 120000,
+ "refreshes": 24,
+ "snapshots_checked": 25,
+ "snapshots_differing_from_brute_force": 0,
+ "snapshots_differing_from_rank_top": 0,
+ "new_items_from_deltas": 200,
+ "lists_changed_total": 8637,
+ "tie_break": {
+  "input": "(7,6) (9,5) (3,5) (2,5), k=3",
+  "got_aid_b": [
+   7,
+   2,
+   3
+  ],
+  "expected_aid_b": [
+   7,
+   2,
+   3
+  ]
+ },
+ "write_snapshot_read_back_equal": true,
+ "write_snapshot_rejects_leakage": true
+}
