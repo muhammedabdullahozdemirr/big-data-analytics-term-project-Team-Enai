@@ -1,40 +1,73 @@
-import argparse, json, resource
+import argparse, json, os, resource
 import polars as pl
 from leakage import assert_no_leak, assign_snapshots
 from recs import evaluate, popularity, recommend
+from snapgen import T0, iter_snapshots
 from snapshots import list_snapshots, read_snapshot, snapshot_info
-
-T0 = 1661119200
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--split", required=True)
 ap.add_argument("--clone", required=True)
-ap.add_argument("--snap-dir", required=True)
-ap.add_argument("--snap-stats", required=True)
 ap.add_argument("--variant", required=True)
 ap.add_argument("--out", required=True)
+ap.add_argument("--snap-dir", help="read snapshots written by build_snapshots.py")
+ap.add_argument("--snap-stats")
+ap.add_argument("--base", help="build snapshots on the fly instead of reading them (nothing is written)")
+ap.add_argument("--base-stats")
+ap.add_argument("--interval", type=int)
+ap.add_argument("--pct", type=int, default=20)
 a = ap.parse_args()
 
-st = json.load(open(a.snap_stats))
-times = list_snapshots(a.snap_dir)
-assert times == [s["t_k"] for s in st["snapshots"]]
+
+def stored():
+    st = json.load(open(a.snap_stats))
+    times = list_snapshots(a.snap_dir)
+    assert times == [s["t_k"] for s in st["snapshots"]]
+    for t_k in times:
+        yield {**snapshot_info(a.snap_dir, t_k), "top": read_snapshot(a.snap_dir, t_k)}
+
+
+if a.snap_dir:
+    st = json.load(open(a.snap_stats))
+    snaps, R = stored(), {"variant": a.variant, "interval_s": st["interval_s"], "matrix_sample": st["matrix_sample"], "pair_rule": st["pair_rule"]}
+else:
+    snaps = iter_snapshots(a.split, a.base, a.base_stats, a.interval, a.pct)
+    R = {"variant": a.variant, "interval_s": a.interval, "matrix_sample": f"session % 100 < {a.pct}", "pair_rule": "sliding", "base": os.path.basename(a.base)}
+
 test = pl.read_parquet(f"{a.split}/test_sessions.parquet")
-assigned = assign_snapshots(test.group_by("session").agg(pl.col("ts").max().alias("t")), [snapshot_info(a.snap_dir, t) for t in times])
-R = {"variant": a.variant, "interval_s": st["interval_s"], "matrix_sample": st["matrix_sample"], "pair_rule": st["pair_rule"],
-     "eval_sessions": "all", "n_snapshots": len(times), "leakage_check": assert_no_leak(assigned)}
-
+sessions = test.group_by("session").agg(pl.col("ts").max().alias("t")).sort("t")
 pop = popularity(pl.scan_parquet(f"{a.split}/train_sessions.parquet"))
-preds, used = [], 0
-for (t_k,), grp in assigned.partition_by("t_k", as_dict=True).items():
-    nb = read_snapshot(a.snap_dir, t_k).select(pl.col("aid_a").alias("aid"), "aid_b", pl.col("count").alias("w"))
-    preds.append(recommend(test.join(grp.select("session"), on="session", how="semi"), nb, pop))
-    used += 1
-    print(f"snapshot {t_k}: {grp.height:,} sessions", flush=True)
-pred = pl.concat(preds)
-assert pred.height == assigned.height == pred["session"].n_unique()
-R["snapshots_used"] = used; R["pred_sessions"] = pred.height
 
-day = dict(assigned.select("session", ((pl.col("t") - T0) // 86400).alias("day")).iter_rows())
+preds, checks = [], []
+
+
+def predict(snap, grp):
+    if not grp.height:
+        return
+    checks.append(assert_no_leak(assign_snapshots(grp, [{"t_k": snap["t_k"], "max_t_avail": snap["max_t_avail"]}])))
+    nb = snap["top"].select(pl.col("aid_a").alias("aid"), "aid_b", pl.col("count").alias("w"))
+    preds.append(recommend(test.join(grp.select("session"), on="session", how="semi"), nb, pop))
+
+
+n_snap, prev, pending = 0, None, sessions
+for s in snaps:
+    n_snap += 1
+    if prev is not None:
+        predict(prev, pending.filter(pl.col("t") < s["t_k"]))
+        pending = pending.filter(pl.col("t") >= s["t_k"])
+    prev = s
+    print(f"snapshot {n_snap}: {s['t_k']}", flush=True)
+predict(prev, pending)
+used = len(preds)
+
+pred = pl.concat(preds)
+assert pred.height == sessions.height == pred["session"].n_unique()
+R.update({"eval_sessions": "all", "n_snapshots": n_snap, "snapshots_used": used, "pred_sessions": pred.height,
+          "leakage_check": {"sessions_checked": sum(c["sessions_checked"] for c in checks), "violations": 0,
+                            "min_margin_s": min(c["min_margin_s"] for c in checks)}})
+assert R["leakage_check"]["sessions_checked"] == sessions.height
+
+day = dict(sessions.select("session", ((pl.col("t") - T0) // 86400).alias("day")).iter_rows())
 R.update(evaluate(pred, f"{a.split}/test_labels.jsonl", a.clone, group=day))
 by = R.pop("by_group")
 R["by_day"] = {str(d): by[d] for d in sorted(by)}
