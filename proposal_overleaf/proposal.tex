@@ -1,0 +1,123 @@
+\documentclass{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{url}
+
+\title{YZV411E - Big Data Analytics Project Proposal \\  Fast and Fresh Product Recommendations: Distributed Co-Visitation with Spark and Kafka}
+\author{Muhammed Abdullah \"Ozdemir \quad 150220340 \\ Muhammed Furkan \c{S}\i hano\u{g}lu \quad 150220301 \\ Nurettin Macit \quad 150220329}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+
+\section*{Abstract}
+\textbf{Problem Definition:}
+Online shops show lists like ``people who viewed this also viewed''.
+A simple and strong way to build these lists is a \emph{co-visitation matrix}~\cite{linden,mmds,ludewig}.
+It counts how often two products appear close together in user sessions. For example, sessions (A, B, C) and (A, B) give the pair (A, B) a count of 2.
+The problem is scale: pair counting is a self-join, so without limits the work grows with the square of the session length.
+In the OTTO dataset~\cite{otto}, 1.6\,GB of Parquet produces 1.36 billion pairs.
+On one laptop, a single-node engine slows down sharply at 50\% of the data under memory pressure, while Spark finishes the full data in 190\,s.
+A second problem is freshness: the matrix is usually rebuilt in batch, so new trends reach users late.
+We use Spark for the batch job and Kafka with Structured Streaming for updates.
+
+\noindent
+\section{Project Aim and Motivation}
+Our aim is to (i) compute co-visitation matrices with Spark, (ii) keep them fresh from a live event stream, and (iii) show where distributed processing helps and where it does not.
+One of us works part-time at a Turkish e-commerce company.
+There, events arrive all the time, and recommendation lists must follow them.
+McKinsey reported that about 35\% of Amazon purchases come from recommendations~\cite{mckinsey}.
+
+Why Big Data tools? The input is small, but the middle step is not.
+A session with $n$ events can create $n(n-1)$ ordered pairs; even with limits, this gives 1.36 billion pairs.
+The measured shuffle (9.7\,GB) is about 6 times the Parquet input, and a single-node engine struggled at 50\% of the data.
+Spark splits this work into partitions, spills to disk when needed, and runs the same code on one laptop or on a cluster.
+
+\section{Data}
+\begin{itemize}
+    \item \textbf{Source:} OTTO Recommender Systems Dataset~\cite{otto} (Kaggle~\cite{kaggle}), real sessions of a German online shop.
+    \item \textbf{Type:} clickstream event logs (click, cart, order).
+    \item \textbf{Structure:} JSONL, one line per session with a list of events \texttt{(aid, ts, type)}. There are 216.7\,M events (90\% clicks, 8\% carts, 2\% orders), 12.9\,M sessions and 1.86\,M products over 28 days (August 2022). We converted the 11.31\,GB JSONL file to 1.61\,GB of Parquet (one row per event); all counts match the official statistics. The data is very skewed: the median session has 6 events but the 99th percentile has 176, and the top 1\% of products receive 38.2\% of all events (Figure~\ref{fig:pop}). The official split script~\cite{otto} turns the last week into our labelled test set (1.78\,M sessions).
+    \item \textbf{Chunking Strategy:} (1) \emph{Storage:} chunked Parquet files, read in parallel. (2) \emph{Pair generation:} we first repartition the events by session id. This first, smaller shuffle puts each session in one partition, so its pairs are created locally. As in~\cite{viel,gmseries}, pairs are limited by a time window: we use 24 hours and keep the last 30 events per session. (3) \emph{Pair counting:} we hash-partition on the pair key \texttt{(aid\_a, aid\_b)} and sum the weights. This should be the main shuffle (to be verified in Spark's plan). Steps (2)--(3) are the MapReduce pattern from class (map, shuffle, reduce): like word count, but the words are product pairs, and the map step stays local (data locality). (4) \emph{Top-k:} a window function keeps the top 20 neighbours of each product.
+\end{itemize}
+
+
+\section{Tools and Frameworks}
+\textbf{Apache Spark (PySpark)} is our main engine (pipeline in Figure~\ref{fig:pipeline}).
+It runs the batch job: the self-join inside sessions, the \texttt{groupBy} on product pairs, and a window function for the top-k lists.
+\textbf{Apache Kafka} plays the role of a live shop: we replay the test-week events in time order at 10$\times$ and 100$\times$ speed. The topic is keyed by session id, so each session stays in order.
+\textbf{Spark Structured Streaming}~\cite{spark} reads these events in micro-batches. For each session it keeps a buffer of at most 30 events from the last 24 hours; a new event is paired only with this buffer, so no pair is counted twice. Pair counts go to the batch matrix as small updates, top-20 lists are refreshed from time to time, and on the same events streaming and batch counts must match.
+With \textbf{Docker Compose} we run Kafka and a small Spark cluster on one machine; it adds no CPU or memory, but lets us use the real cluster mode.
+\textbf{Polars} is our single-node baseline: it is fast, multi-threaded and has a streaming engine for data larger than memory, so it is a strong rival for Spark.
+We also report pandas, but it works in memory and its chunking only fits loosely coupled jobs~\cite{pandas}.
+We work on our laptops (16\,GB RAM); if time allows, we also want a short run on \emph{Google Cloud Dataproc} (optional).
+
+\section{Expected Outcomes and Evaluation}
+\emph{Scalability:} time vs.\ cores, workers and data size (10--100\%), Spark versus Polars and pandas, shuffle size, and skew (max/median task time).
+\emph{Quality:} Recall@20 for clicks, carts and orders, combined with the official competition weights $0.1R_{\mathrm{clicks}} + 0.3R_{\mathrm{carts}} + 0.6R_{\mathrm{orders}}$~\cite{kaggle} (orders matter most), compared with a popularity baseline.
+\emph{Freshness:} static, hourly-rebuilt and stream-updated matrices in the test week, compared by update lag and Recall@20 (same pairing rule). To avoid leakage, a prediction at time $t$ only uses events before $t$ from all users. Laptop results show local parallelism; multi-node scaling needs the optional cloud run.
+
+We already tested a small version of each part (Figure~\ref{fig:prelim}):
+\begin{itemize}
+    \item On a 10\% sample, Spark drops from 102\,s (1 thread) to 22\,s (8 threads, 4.6$\times$); output equals Polars.
+    \item Small samples favour single-node tools (25\%: Polars 18.5\,s, Spark 35\,s). At 50\%: Polars 247\,s (peak RAM about 8\,GB), Spark 81\,s (crossover: 25--50\%). Spark processed the full data in 190\,s, spilling 18\,GB to disk.
+    \item On the full data we measured 1.36 billion raw and 404 million distinct pairs, and a 9.7\,GB shuffle. Salting did not help: a popular product's pairs spread over many keys (slowest task $<$ 2$\times$ median).
+    \item A first recommender (matrix from 20\% of the first three weeks) gets weighted Recall@20 = 0.504 (popularity 0.006).
+    \item Kafka + Structured Streaming handled the busiest hour at 100$\times$ (6.5\,K events/s; median batch 0.57\,s).
+\end{itemize}
+
+
+\section{Progress Plan}
+The following steps are planned to be accomplished before submitting the progress report:
+\begin{itemize}
+    \item Step 1: Full-data Spark batch pipeline with time- and type-weighted matrices~\cite{gmseries}.
+    \item Step 2: Scaling tests (threads, data size, Docker cluster mode, baselines) and full evaluation.
+    \item Step 3: Streaming layer, checked against batch counts (fallback: hourly batch rebuild).
+    \item Step 4 (optional): A multi-node run on Google Cloud Dataproc.
+\end{itemize}
+
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{otto} P. Normann, S. Baumeister, T. Wilm. \emph{OTTO Recommender Systems Dataset}. OTTO GmbH, 2023. \url{https://github.com/otto-de/recsys-dataset}
+\bibitem{kaggle} Kaggle. \emph{OTTO -- Multi-Objective Recommender System}, 2022. \url{https://www.kaggle.com/competitions/otto-recommender-system}
+\bibitem{viel} T. Viel. Build efficient recommender systems with co-visitation matrices and NVIDIA cuDF. \emph{NVIDIA Technical Blog}, 2024. \url{https://developer.nvidia.com/blog/build-efficient-recommender-systems-with-co-visitation-matrices-and-rapids-cudf/}
+\bibitem{gmseries} NVIDIA Developer. Mastering Recommender Systems, Grandmaster Series E8 [Video]. YouTube, 2023. \url{https://www.youtube.com/watch?v=7woi3bRa4BU}
+\bibitem{linden} G. Linden, B. Smith, J. York. Amazon.com recommendations: Item-to-item collaborative filtering. \emph{IEEE Internet Computing}, 7(1):76--80, 2003.
+\bibitem{ludewig} M. Ludewig, D. Jannach. Evaluation of session-based recommendation algorithms. \emph{User Modeling and User-Adapted Interaction}, 28(4--5):331--390, 2018.
+\bibitem{mckinsey} I. MacKenzie, C. Meyer, S. Noble. How retailers can keep up with consumers. McKinsey \& Company, 2013.
+\bibitem{spark} Apache Spark. \emph{Structured Streaming Programming Guide}. \url{https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html}
+\bibitem{mmds} J. Leskovec, A. Rajaraman, J. D. Ullman. \emph{Mining of Massive Datasets}, 3rd ed., Ch.~9: Recommendation Systems. Cambridge University Press, 2020.
+\bibitem{pandas} pandas development team. Scaling to large datasets. \emph{pandas User Guide}. \url{https://pandas.pydata.org/docs/user_guide/scale.html}
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Figures}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{pipeline.pdf}
+    \caption{Planned pipeline. Orange boxes are the batch layer (Spark), blue boxes are the streaming layer (Kafka and Spark Structured Streaming).}
+    \label{fig:pipeline}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{prelim.pdf}
+    \caption{Our first measurements on one laptop (Apple M2 Pro, 16\,GB RAM). (a) Pair counting time versus data size for pandas (1 thread), Polars and Spark in local mode with 8 threads (log-log, no output writing). Single-node tools are faster on small samples, but Polars slows down sharply at 50\%; Spark is faster from 50\% on and finishes the full data in 190\,s. (b) Spark speed-up on a 10\% sample (mean of two runs, with wall times); the output is identical to Polars.}
+    \label{fig:prelim}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{item_popularity.pdf}
+    \caption{Item popularity in the OTTO train set. (a) Number of events per product by rank (log-log). (b) Cumulative share of events: the top 1\% of products receive 38.2\% of all events, and the top 10\% receive 75.7\%.}
+    \label{fig:pop}
+\end{figure}
+
+% \bibliography{}
+\end{document}
