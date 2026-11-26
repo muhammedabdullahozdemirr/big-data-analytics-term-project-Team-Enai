@@ -1,0 +1,13 @@
+#!/bin/bash
+# Dataproc initialization action: her node'da bellek ve disk kullanimini 5 sn'de bir ornekler, 30 sn'de bir bucket'a kopyalar.
+BUCKET="__BUCKET__"; F=/var/log/memsample.csv; H=$(hostname -s)
+nohup bash -c "
+echo epoch,mem_total_kb,mem_used_kb,disk_total_kb,disk_used_kb > $F; i=0
+while true; do
+  mt=\$(awk '/^MemTotal:/{print \$2}' /proc/meminfo); ma=\$(awk '/^MemAvailable:/{print \$2}' /proc/meminfo)
+  d=\$(df -k --output=size,used / | tail -1)
+  echo \$(date +%s),\$mt,\$((mt-ma)),\$(echo \$d | tr ' ' ',') >> $F
+  i=\$((i+1)); if [ \$((i % 6)) -eq 0 ]; then gsutil -q cp $F $BUCKET/mem/$H.csv 2>/dev/null || gcloud storage cp $F $BUCKET/mem/$H.csv -q 2>/dev/null; fi
+  sleep 5
+done" >/dev/null 2>&1 &
+exit 0
