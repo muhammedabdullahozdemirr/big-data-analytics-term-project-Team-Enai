@@ -1,0 +1,214 @@
+{
+ "run": "f5p_s100_10x_r3",
+ "mode": "live replay",
+ "speed": 10.0,
+ "session_mod_lt": 100,
+ "rep": 3,
+ "slice": {
+  "parquet": "test_sessions_full.parquet",
+  "start_h": 20.0,
+  "hours": 2.0,
+  "session_mod_lt": 100,
+  "ts_from": 1661191200,
+  "ts_to_excl": 1661198400,
+  "events": 314643,
+  "sessions": 58893
+ },
+ "trigger_s": 5.0,
+ "max_offsets_per_trigger": 0,
+ "cores": 4,
+ "kafka_partitions": 4,
+ "driver_mem": "4g",
+ "machine_before": {
+  "time": "2026-11-27T00:48:16",
+  "load_avg_1m_5m_15m": [
+   2.36,
+   2.62,
+   2.95
+  ],
+  "cpu_pct_sum_all_processes": 132.7,
+  "memory_free_pct": 63,
+  "swap_used_mb": 5198.44,
+  "top_cpu": [
+   {
+    "pid": 879,
+    "cpu_pct": 45.8,
+    "rss_mb": 101,
+    "cmd": "/Frameworks/Metadata.framework/Versions/A/Support/mds_stores"
+   },
+   {
+    "pid": 555,
+    "cpu_pct": 42.9,
+    "rss_mb": 7,
+    "cmd": "A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd"
+   },
+   {
+    "pid": 16498,
+    "cpu_pct": 15.0,
+    "rss_mb": 2137,
+    "cmd": "e.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine"
+   },
+   {
+    "pid": 5302,
+    "cpu_pct": 13.9,
+    "rss_mb": 33,
+    "cmd": "System/Library/CoreServices/Finder.app/Contents/MacOS/Finder"
+   },
+   {
+    "pid": 579,
+    "cpu_pct": 11.4,
+    "rss_mb": 21,
+    "cmd": "sions/A/Frameworks/Metadata.framework/Versions/A/Support/mds"
+   }
+  ],
+  "top_rss": [
+   {
+    "pid": 16498,
+    "cpu_pct": 15.0,
+    "rss_mb": 2137,
+    "cmd": "e.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine"
+   },
+   {
+    "pid": 1487,
+    "cpu_pct": 0.0,
+    "rss_mb": 421,
+    "cmd": "elper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)"
+   },
+   {
+    "pid": 837,
+    "cpu_pct": 0.0,
+    "rss_mb": 287,
+    "cmd": "ations/Cloudflare WARP.app/Contents/Resources/CloudflareWARP"
+   },
+   {
+    "pid": 1388,
+    "cpu_pct": 0.0,
+    "rss_mb": 250,
+    "cmd": "/Applications/Claude.app/Contents/MacOS/Claude"
+   },
+   {
+    "pid": 21291,
+    "cpu_pct": 0.0,
+    "rss_mb": 210,
+    "cmd": "e-code/2.1.330/4262a1273231/claude.app/Contents/MacOS/claude"
+   }
+  ],
+  "warnings": []
+ },
+ "machine_after": {
+  "time": "2026-11-27T01:00:47",
+  "load_avg_1m_5m_15m": [
+   3.7,
+   2.89,
+   2.76
+  ],
+  "cpu_pct_sum_all_processes": 169.7,
+  "memory_free_pct": 59,
+  "swap_used_mb": 5182.44,
+  "top_cpu": [
+   {
+    "pid": 12921,
+    "cpu_pct": 66.8,
+    "rss_mb": 16,
+    "cmd": "es/XProtect.app/Contents/MacOS/XProtectRemediatorRoachFlight"
+   },
+   {
+    "pid": 579,
+    "cpu_pct": 45.1,
+    "rss_mb": 21,
+    "cmd": "sions/A/Frameworks/Metadata.framework/Versions/A/Support/mds"
+   },
+   {
+    "pid": 280,
+    "cpu_pct": 36.5,
+    "rss_mb": 8,
+    "cmd": "/usr/libexec/trustd"
+   },
+   {
+    "pid": 16498,
+    "cpu_pct": 4.6,
+    "rss_mb": 1266,
+    "cmd": "e.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine"
+   },
+   {
+    "pid": 879,
+    "cpu_pct": 2.7,
+    "rss_mb": 112,
+    "cmd": "/Frameworks/Metadata.framework/Versions/A/Support/mds_stores"
+   }
+  ],
+  "top_rss": [
+   {
+    "pid": 16498,
+    "cpu_pct": 4.6,
+    "rss_mb": 1266,
+    "cmd": "e.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine"
+   },
+   {
+    "pid": 1487,
+    "cpu_pct": 0.0,
+    "rss_mb": 311,
+    "cmd": "elper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)"
+   },
+   {
+    "pid": 1388,
+    "cpu_pct": 0.3,
+    "rss_mb": 216,
+    "cmd": "/Applications/Claude.app/Contents/MacOS/Claude"
+   },
+   {
+    "pid": 21291,
+    "cpu_pct": 0.7,
+    "rss_mb": 188,
+    "cmd": "e-code/2.1.330/4262a1273231/claude.app/Contents/MacOS/claude"
+   },
+   {
+    "pid": 4071,
+    "cpu_pct": 0.2,
+    "rss_mb": 161,
+    "cmd": "e-code/2.1.330/4262a1273231/claude.app/Contents/MacOS/claude"
+   }
+  ],
+  "warnings": [
+   "busy process pid 12921 (es/XProtect.app/Contents/MacOS/XProtectRemediatorRoachFlight): cpu 66.8%, rss 16 MB"
+  ]
+ },
+ "machine_note": "before: warns on load average > 3, free memory < 30%, other busy processes (waited 0 s for idle); after: taken 10 s after the run, load average includes this run",
+ "load_flag": true,
+ "swap_growth_mb": -16.0,
+ "input_rows": 314643,
+ "rows_dropped_by_watermark": 0,
+ "pairs_total": 3897184,
+ "offered_events_per_s": 437.1,
+ "processed_events_per_s_wall": 437.0,
+ "capacity_events_per_s": 1922.6,
+ "batches": 145,
+ "batch_ms_median": 1127,
+ "batch_ms_p95": 1213,
+ "batch_ms_max": 1391,
+ "state_rows_max": 58893,
+ "state_rows_last": 58893,
+ "state_memory_bytes_max": 68087624,
+ "state_dir_mb": 243.2,
+ "checkpoint_dir_mb": 243.3,
+ "batches_over_trigger": 0,
+ "batches_over_trigger_pct": 0.0,
+ "peak_batch_input_events_per_s": 486.4,
+ "catch_up_after_producer_end_s": 4.29,
+ "latency_kafka_to_delta": {
+  "events": 314643,
+  "mean_s": 3.655,
+  "p50_s": 3.661,
+  "p95_s": 5.893,
+  "p99_s": 6.102,
+  "max_s": 6.299
+ },
+ "refresh_wait_derived": {
+  "note": "top-20 refreshes at the end of each event hour; wall wait = remaining event time / speed",
+  "mean_s": 180.0,
+  "max_s": 360.0
+ },
+ "sustained": true,
+ "capacity_vs_real_peak": 3.5,
+ "state_note": "window run: state starts empty, so state size is not comparable; use the 100x full-day runs for state size"
+}

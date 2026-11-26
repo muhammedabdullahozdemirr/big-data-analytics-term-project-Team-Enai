@@ -1,0 +1,211 @@
+{
+ "run": "f5_s20_100x_r1",
+ "mode": "live replay",
+ "speed": 100.0,
+ "session_mod_lt": 20,
+ "rep": 1,
+ "slice": {
+  "parquet": "test_sessions_full.parquet",
+  "start_h": 0.0,
+  "hours": 24.0,
+  "session_mod_lt": 20,
+  "ts_from": 1661119200,
+  "ts_to_excl": 1661205600,
+  "events": 367991,
+  "sessions": 56675
+ },
+ "trigger_s": 5.0,
+ "max_offsets_per_trigger": 0,
+ "cores": 4,
+ "kafka_partitions": 4,
+ "driver_mem": "4g",
+ "machine_before": {
+  "time": "2026-11-26T22:18:23",
+  "load_avg_1m_5m_15m": [
+   2.38,
+   3.18,
+   3.68
+  ],
+  "cpu_pct_sum_all_processes": 51.8,
+  "memory_free_pct": 65,
+  "swap_used_mb": 5622.75,
+  "top_cpu": [
+   {
+    "pid": 16498,
+    "cpu_pct": 35.1,
+    "rss_mb": 1452,
+    "cmd": "e.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine"
+   },
+   {
+    "pid": 879,
+    "cpu_pct": 4.1,
+    "rss_mb": 131,
+    "cmd": "/Frameworks/Metadata.framework/Versions/A/Support/mds_stores"
+   },
+   {
+    "pid": 555,
+    "cpu_pct": 2.4,
+    "rss_mb": 6,
+    "cmd": "A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd"
+   },
+   {
+    "pid": 615,
+    "cpu_pct": 2.1,
+    "rss_mb": 19,
+    "cmd": "/usr/sbin/bluetoothd"
+   },
+   {
+    "pid": 4071,
+    "cpu_pct": 1.4,
+    "rss_mb": 172,
+    "cmd": "e-code/2.1.330/4262a1273231/claude.app/Contents/MacOS/claude"
+   }
+  ],
+  "top_rss": [
+   {
+    "pid": 16498,
+    "cpu_pct": 35.1,
+    "rss_mb": 1452,
+    "cmd": "e.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine"
+   },
+   {
+    "pid": 1487,
+    "cpu_pct": 0.0,
+    "rss_mb": 615,
+    "cmd": "elper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)"
+   },
+   {
+    "pid": 1388,
+    "cpu_pct": 0.1,
+    "rss_mb": 279,
+    "cmd": "/Applications/Claude.app/Contents/MacOS/Claude"
+   },
+   {
+    "pid": 21291,
+    "cpu_pct": 0.0,
+    "rss_mb": 274,
+    "cmd": "e-code/2.1.330/4262a1273231/claude.app/Contents/MacOS/claude"
+   },
+   {
+    "pid": 1502,
+    "cpu_pct": 0.0,
+    "rss_mb": 210,
+    "cmd": "ts/Frameworks/Claude Helper.app/Contents/MacOS/Claude Helper"
+   }
+  ],
+  "warnings": []
+ },
+ "machine_after": {
+  "time": "2026-11-26T22:33:17",
+  "load_avg_1m_5m_15m": [
+   4.29,
+   4.63,
+   4.06
+  ],
+  "cpu_pct_sum_all_processes": 31.5,
+  "memory_free_pct": 62,
+  "swap_used_mb": 5614.75,
+  "top_cpu": [
+   {
+    "pid": 603,
+    "cpu_pct": 7.8,
+    "rss_mb": 16,
+    "cmd": "/usr/libexec/dasd"
+   },
+   {
+    "pid": 615,
+    "cpu_pct": 3.7,
+    "rss_mb": 23,
+    "cmd": "/usr/sbin/bluetoothd"
+   },
+   {
+    "pid": 16498,
+    "cpu_pct": 3.1,
+    "rss_mb": 1224,
+    "cmd": "e.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine"
+   },
+   {
+    "pid": 761,
+    "cpu_pct": 2.1,
+    "rss_mb": 42,
+    "cmd": "DriverKit-AppleBCMWLAN.dext/com.apple.DriverKit-AppleBCMWLAN"
+   },
+   {
+    "pid": 625,
+    "cpu_pct": 1.9,
+    "rss_mb": 4,
+    "cmd": "/usr/sbin/cfprefsd"
+   }
+  ],
+  "top_rss": [
+   {
+    "pid": 16498,
+    "cpu_pct": 3.1,
+    "rss_mb": 1224,
+    "cmd": "e.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine"
+   },
+   {
+    "pid": 1487,
+    "cpu_pct": 0.0,
+    "rss_mb": 549,
+    "cmd": "elper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)"
+   },
+   {
+    "pid": 837,
+    "cpu_pct": 0.0,
+    "rss_mb": 303,
+    "cmd": "ations/Cloudflare WARP.app/Contents/Resources/CloudflareWARP"
+   },
+   {
+    "pid": 1388,
+    "cpu_pct": 0.1,
+    "rss_mb": 264,
+    "cmd": "/Applications/Claude.app/Contents/MacOS/Claude"
+   },
+   {
+    "pid": 21291,
+    "cpu_pct": 0.8,
+    "rss_mb": 233,
+    "cmd": "e-code/2.1.330/4262a1273231/claude.app/Contents/MacOS/claude"
+   }
+  ],
+  "warnings": []
+ },
+ "machine_note": "before: warns on load average > 3, free memory < 30%, other busy processes (waited 0 s for idle); after: taken 10 s after the run, load average includes this run",
+ "load_flag": false,
+ "swap_growth_mb": -8.0,
+ "input_rows": 367991,
+ "rows_dropped_by_watermark": 0,
+ "pairs_total": 5666050,
+ "offered_events_per_s": 425.9,
+ "processed_events_per_s_wall": 426.5,
+ "capacity_events_per_s": 2569.9,
+ "batches": 174,
+ "batch_ms_median": 811.0,
+ "batch_ms_p95": 1043,
+ "batch_ms_max": 1193,
+ "state_rows_max": 56675,
+ "state_rows_last": 56675,
+ "state_memory_bytes_max": 67639815,
+ "state_dir_mb": 169.9,
+ "checkpoint_dir_mb": 170.0,
+ "batches_over_trigger": 0,
+ "batches_over_trigger_pct": 0.0,
+ "peak_batch_input_events_per_s": 970.6,
+ "catch_up_after_producer_end_s": 2.78,
+ "latency_kafka_to_delta": {
+  "events": 367991,
+  "mean_s": 3.369,
+  "p50_s": 3.366,
+  "p95_s": 5.625,
+  "p99_s": 5.859,
+  "max_s": 6.196
+ },
+ "refresh_wait_derived": {
+  "note": "top-20 refreshes at the end of each event hour; wall wait = remaining event time / speed",
+  "mean_s": 18.0,
+  "max_s": 36.0
+ },
+ "sustained": true,
+ "capacity_vs_real_peak": 4.68
+}

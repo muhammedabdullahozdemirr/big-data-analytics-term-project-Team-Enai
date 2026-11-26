@@ -1,0 +1,127 @@
+{
+ "tag": "f5p",
+ "start_h": 20.0,
+ "hours": 2.0,
+ "trigger_s": 5.0,
+ "real_peak_events_per_s": 549.0,
+ "state_note": "window run: state starts empty; use the 100x full-day runs for state size",
+ "sustained_rule": "p95 batch time <= trigger interval and stream finishes within 2 trigger intervals after the producer",
+ "refresh_timing": null,
+ "configs": [
+  {
+   "session_mod_lt": 100,
+   "speed": 10.0,
+   "reps": 3,
+   "events": 314643,
+   "runs_with_load_flag": [
+    "f5p_s100_10x_r3"
+   ],
+   "swap_growth_mb_max": 0.0,
+   "offered_events_per_s": {
+    "median": 437.1,
+    "min": 437.1,
+    "max": 437.1,
+    "n": 3
+   },
+   "processed_events_per_s_wall": {
+    "median": 437.0,
+    "min": 434.5,
+    "max": 438.4,
+    "n": 3
+   },
+   "capacity_events_per_s": {
+    "median": 1922.6,
+    "min": 1866.9,
+    "max": 1968.0,
+    "n": 3
+   },
+   "capacity_vs_real_peak": {
+    "median": 3.5,
+    "min": 3.4,
+    "max": 3.58,
+    "n": 3
+   },
+   "batch_ms_median": {
+    "median": 1127,
+    "min": 1107,
+    "max": 1132.0,
+    "n": 3
+   },
+   "batch_ms_p95": {
+    "median": 1207,
+    "min": 1163,
+    "max": 1213,
+    "n": 3
+   },
+   "batches_over_trigger_pct": {
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "peak_batch_input_events_per_s": {
+    "median": 486.4,
+    "min": 480.8,
+    "max": 488.6,
+    "n": 3
+   },
+   "catch_up_after_producer_end_s": {
+    "median": 4.13,
+    "min": 1.89,
+    "max": 4.29,
+    "n": 3
+   },
+   "state_rows_max": {
+    "median": 58893,
+    "min": 58893,
+    "max": 58893,
+    "n": 3
+   },
+   "state_memory_bytes_max": {
+    "median": 68077013,
+    "min": 68070451,
+    "max": 68087624,
+    "n": 3
+   },
+   "state_dir_mb": {
+    "median": 242.0,
+    "min": 241.3,
+    "max": 243.2,
+    "n": 3
+   },
+   "latency_kafka_to_delta_mean_s": {
+    "median": 3.655,
+    "min": 3.569,
+    "max": 3.667,
+    "n": 3
+   },
+   "latency_kafka_to_delta_p50_s": {
+    "median": 3.661,
+    "min": 3.562,
+    "max": 3.666,
+    "n": 3
+   },
+   "latency_kafka_to_delta_p95_s": {
+    "median": 5.893,
+    "min": 5.828,
+    "max": 5.911,
+    "n": 3
+   },
+   "latency_kafka_to_delta_max_s": {
+    "median": 6.339,
+    "min": 6.299,
+    "max": 6.485,
+    "n": 3
+   },
+   "sustained_reps": 3
+  }
+ ],
+ "sustainable": {
+  "100": {
+   "highest_sustained_speed": 10.0,
+   "highest_sustained_offered_events_per_s": 437.1,
+   "capacity_events_per_s_best": 1922.6,
+   "capacity_vs_real_peak": 3.5
+  }
+ }
+}

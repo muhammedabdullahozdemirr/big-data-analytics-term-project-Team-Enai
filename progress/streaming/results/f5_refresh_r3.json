@@ -1,0 +1,292 @@
+{
+ "base": "base_counts_20pct.parquet",
+ "run": "d1_s20_100x",
+ "k": 20,
+ "order": "count desc, aid_b asc (same as snapshots.rank_top)",
+ "refreshes": 24,
+ "delta_pairs_total": 5666050,
+ "delta_keys_total": 2432456,
+ "final_check": {
+  "incremental_rows": 24860666,
+  "direct_rows": 24860666,
+  "equal": true
+ },
+ "snapshots": {
+  "dir": "/Users/muhammedabdullahozdemir/data/otto/streaming/bench_snapshots",
+  "count": 25,
+  "first_t_k": 1661119200,
+  "last_t_k": 1661205600,
+  "max_t_avail": "upper bound t_k - 1 (deltas are bucketed by event hour)",
+  "last_info": {
+   "t_k": 1661205600,
+   "max_t_avail": 1661205599
+  },
+  "last_read_back_equal": true
+ },
+ "per_refresh": [
+  {
+   "hour": 461422,
+   "delta_pairs": 64782,
+   "delta_keys": 30762,
+   "items_recomputed": 3881,
+   "lists_changed": 1615,
+   "top_rows": 24762912,
+   "items_with_list": 1456021,
+   "refresh_s": 0.617,
+   "snapshot_write_s": 1.646
+  },
+  {
+   "hour": 461423,
+   "delta_pairs": 74546,
+   "delta_keys": 33514,
+   "items_recomputed": 3375,
+   "lists_changed": 1515,
+   "top_rows": 24764050,
+   "items_with_list": 1456076,
+   "refresh_s": 0.556,
+   "snapshot_write_s": 1.562
+  },
+  {
+   "hour": 461424,
+   "delta_pairs": 36136,
+   "delta_keys": 16474,
+   "items_recomputed": 1900,
+   "lists_changed": 794,
+   "top_rows": 24764697,
+   "items_with_list": 1456112,
+   "refresh_s": 0.557,
+   "snapshot_write_s": 1.716
+  },
+  {
+   "hour": 461425,
+   "delta_pairs": 25740,
+   "delta_keys": 10694,
+   "items_recomputed": 1150,
+   "lists_changed": 495,
+   "top_rows": 24765015,
+   "items_with_list": 1456131,
+   "refresh_s": 0.462,
+   "snapshot_write_s": 1.679
+  },
+  {
+   "hour": 461426,
+   "delta_pairs": 23970,
+   "delta_keys": 11142,
+   "items_recomputed": 1169,
+   "lists_changed": 472,
+   "top_rows": 24765414,
+   "items_with_list": 1456148,
+   "refresh_s": 0.462,
+   "snapshot_write_s": 1.69
+  },
+  {
+   "hour": 461427,
+   "delta_pairs": 30344,
+   "delta_keys": 17322,
+   "items_recomputed": 1577,
+   "lists_changed": 642,
+   "top_rows": 24766059,
+   "items_with_list": 1456185,
+   "refresh_s": 0.575,
+   "snapshot_write_s": 1.8
+  },
+  {
+   "hour": 461428,
+   "delta_pairs": 40728,
+   "delta_keys": 21720,
+   "items_recomputed": 2663,
+   "lists_changed": 1086,
+   "top_rows": 24767132,
+   "items_with_list": 1456243,
+   "refresh_s": 0.511,
+   "snapshot_write_s": 1.966
+  },
+  {
+   "hour": 461429,
+   "delta_pairs": 65814,
+   "delta_keys": 31514,
+   "items_recomputed": 4296,
+   "lists_changed": 1779,
+   "top_rows": 24768526,
+   "items_with_list": 1456306,
+   "refresh_s": 0.623,
+   "snapshot_write_s": 1.719
+  },
+  {
+   "hour": 461430,
+   "delta_pairs": 101764,
+   "delta_keys": 53198,
+   "items_recomputed": 6613,
+   "lists_changed": 2910,
+   "top_rows": 24770663,
+   "items_with_list": 1456445,
+   "refresh_s": 0.73,
+   "snapshot_write_s": 1.836
+  },
+  {
+   "hour": 461431,
+   "delta_pairs": 187536,
+   "delta_keys": 90688,
+   "items_recomputed": 10049,
+   "lists_changed": 4570,
+   "top_rows": 24774641,
+   "items_with_list": 1456683,
+   "refresh_s": 0.926,
+   "snapshot_write_s": 1.719
+  },
+  {
+   "hour": 461432,
+   "delta_pairs": 211992,
+   "delta_keys": 104972,
+   "items_recomputed": 11665,
+   "lists_changed": 5242,
+   "top_rows": 24779144,
+   "items_with_list": 1456935,
+   "refresh_s": 1.023,
+   "snapshot_write_s": 1.873
+  },
+  {
+   "hour": 461433,
+   "delta_pairs": 261288,
+   "delta_keys": 128518,
+   "items_recomputed": 13730,
+   "lists_changed": 6210,
+   "top_rows": 24784050,
+   "items_with_list": 1457226,
+   "refresh_s": 1.183,
+   "snapshot_write_s": 1.734
+  },
+  {
+   "hour": 461434,
+   "delta_pairs": 263580,
+   "delta_keys": 126600,
+   "items_recomputed": 14208,
+   "lists_changed": 6359,
+   "top_rows": 24789835,
+   "items_with_list": 1457503,
+   "refresh_s": 1.209,
+   "snapshot_write_s": 1.686
+  },
+  {
+   "hour": 461435,
+   "delta_pairs": 280582,
+   "delta_keys": 134106,
+   "items_recomputed": 15110,
+   "lists_changed": 6844,
+   "top_rows": 24794752,
+   "items_with_list": 1457783,
+   "refresh_s": 1.264,
+   "snapshot_write_s": 1.528
+  },
+  {
+   "hour": 461436,
+   "delta_pairs": 323590,
+   "delta_keys": 167928,
+   "items_recomputed": 16293,
+   "lists_changed": 7221,
+   "top_rows": 24800852,
+   "items_with_list": 1458103,
+   "refresh_s": 1.32,
+   "snapshot_write_s": 1.402
+  },
+  {
+   "hour": 461437,
+   "delta_pairs": 350154,
+   "delta_keys": 172374,
+   "items_recomputed": 17176,
+   "lists_changed": 7890,
+   "top_rows": 24806614,
+   "items_with_list": 1458399,
+   "refresh_s": 1.393,
+   "snapshot_write_s": 1.467
+  },
+  {
+   "hour": 461438,
+   "delta_pairs": 329616,
+   "delta_keys": 163510,
+   "items_recomputed": 17098,
+   "lists_changed": 7736,
+   "top_rows": 24812097,
+   "items_with_list": 1458706,
+   "refresh_s": 1.424,
+   "snapshot_write_s": 1.521
+  },
+  {
+   "hour": 461439,
+   "delta_pairs": 367026,
+   "delta_keys": 181822,
+   "items_recomputed": 18008,
+   "lists_changed": 8295,
+   "top_rows": 24818054,
+   "items_with_list": 1459055,
+   "refresh_s": 1.44,
+   "snapshot_write_s": 1.541
+  },
+  {
+   "hour": 461440,
+   "delta_pairs": 334374,
+   "delta_keys": 153092,
+   "items_recomputed": 18111,
+   "lists_changed": 8154,
+   "top_rows": 24823785,
+   "items_with_list": 1459372,
+   "refresh_s": 1.464,
+   "snapshot_write_s": 1.647
+  },
+  {
+   "hour": 461441,
+   "delta_pairs": 437360,
+   "delta_keys": 194418,
+   "items_recomputed": 19980,
+   "lists_changed": 9394,
+   "top_rows": 24830326,
+   "items_with_list": 1459773,
+   "refresh_s": 1.574,
+   "snapshot_write_s": 1.524
+  },
+  {
+   "hour": 461442,
+   "delta_pairs": 488404,
+   "delta_keys": 225926,
+   "items_recomputed": 23353,
+   "lists_changed": 10953,
+   "top_rows": 24839268,
+   "items_with_list": 1460278,
+   "refresh_s": 1.71,
+   "snapshot_write_s": 1.496
+  },
+  {
+   "hour": 461443,
+   "delta_pairs": 575700,
+   "delta_keys": 254446,
+   "items_recomputed": 25098,
+   "lists_changed": 12003,
+   "top_rows": 24848372,
+   "items_with_list": 1460771,
+   "refresh_s": 1.824,
+   "snapshot_write_s": 1.475
+  },
+  {
+   "hour": 461444,
+   "delta_pairs": 491636,
+   "delta_keys": 235384,
+   "items_recomputed": 22039,
+   "lists_changed": 10177,
+   "top_rows": 24856345,
+   "items_with_list": 1461207,
+   "refresh_s": 1.719,
+   "snapshot_write_s": 1.42
+  },
+  {
+   "hour": 461445,
+   "delta_pairs": 299388,
+   "delta_keys": 131358,
+   "items_recomputed": 12716,
+   "lists_changed": 5868,
+   "top_rows": 24860666,
+   "items_with_list": 1461423,
+   "refresh_s": 1.397,
+   "snapshot_write_s": 1.448
+  }
+ ]
+}
