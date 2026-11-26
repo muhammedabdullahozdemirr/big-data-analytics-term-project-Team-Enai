@@ -3,15 +3,17 @@
  "interval_s": 86400,
  "matrix_sample": "session % 100 < 20",
  "pair_rule": "sliding",
+ "delta_raw_pairs_total": 40057604,
+ "delta_raw_pairs_first_day": 5666050,
  "eval_sessions": "all",
  "n_snapshots": 7,
+ "snapshots_used": 7,
+ "pred_sessions": 1783737,
  "leakage_check": {
   "sessions_checked": 1783737,
   "violations": 0,
   "min_margin_s": 1
  },
- "snapshots_used": 7,
- "pred_sessions": 1783737,
  "recall20": {
   "clicks": 0.47494,
   "carts": 0.37726,
@@ -156,5 +158,5 @@
    }
   }
  },
- "peak_rss_gib": 3.34
+ "peak_rss_gib": 3.39
 }

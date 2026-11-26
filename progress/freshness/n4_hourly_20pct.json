@@ -4,6 +4,10 @@
  "matrix_sample": "session % 100 < 20",
  "pair_rule": "sliding",
  "base": "base_counts_20pct.parquet",
+ "alpha": 1,
+ "score": "base count + alpha * test-week count",
+ "delta_raw_pairs_total": 51058244,
+ "delta_raw_pairs_first_day": 5666050,
  "eval_sessions": "all",
  "n_snapshots": 168,
  "snapshots_used": 168,
@@ -157,5 +161,5 @@
    }
   }
  },
- "peak_rss_gib": 4.03
+ "peak_rss_gib": 2.6
 }
