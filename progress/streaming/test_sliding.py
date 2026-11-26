@@ -1,7 +1,7 @@
 import sys, json, os, random
 from collections import Counter
 import polars as pl
-from sliding import step
+from buffer import step
 from ref_sliding import session_pairs
 
 PQ = os.path.expanduser("~/data/otto/local_split/test_sessions_full.parquet")
