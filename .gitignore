@@ -1,0 +1,32 @@
+# veri ve büyük çıktılar (veri ~/data/otto altında durur, repoya girmez)
+*.parquet
+*.jsonl
+*.jsonl.gz
+*.zip
+data/
+eda/pilots/c1_pred_*.csv
+progress/results/eventlogs/
+
+# Spark / Kafka çalışma klasörleri
+spark-warehouse/
+metastore_db/
+derby.log
+checkpoint/
+checkpoints/
+*checkpoint*/
+kafka-logs/
+kafka-data/
+
+# log dosyaları (yerel Spark log'ları dahil)
+*.log
+
+# geçici ve sistem dosyaları
+.DS_Store
+__pycache__/
+*.pyc
+*.partial
+*.nohup
+
+# gizli bilgiler
+.env
+.env.*
