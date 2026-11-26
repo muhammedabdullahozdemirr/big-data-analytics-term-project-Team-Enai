@@ -1,0 +1,46 @@
+{
+ "train_sessions": {
+  "events": 163441169,
+  "sessions": 10584517,
+  "aids": 1825325,
+  "ts_min": 1659304800,
+  "ts_max": 1661119199,
+  "ts_min_iso": "2022-07-31T22:00:00",
+  "ts_max_iso": "2022-08-21T21:59:59",
+  "clicks": 146894533,
+  "carts": 12681489,
+  "orders": 3865147
+ },
+ "test_sessions_full": {
+  "events": 15160611,
+  "sessions": 1783737,
+  "aids": 1116346,
+  "ts_min": 1661119200,
+  "ts_max": 1661723999,
+  "ts_min_iso": "2022-08-21T22:00:00",
+  "ts_max_iso": "2022-08-28T21:59:59",
+  "clicks": 13472591,
+  "carts": 1283696,
+  "orders": 404324
+ },
+ "test_sessions": {
+  "events": 7580968,
+  "sessions": 1783737,
+  "aids": 856089,
+  "ts_min": 1661119200,
+  "ts_max": 1661723998,
+  "ts_min_iso": "2022-08-21T22:00:00",
+  "ts_max_iso": "2022-08-28T21:59:58",
+  "clicks": 6870182,
+  "carts": 636893,
+  "orders": 73893
+ },
+ "test_labels": {
+  "sessions": 1783737,
+  "with_clicks": 1737968,
+  "with_carts": 301057,
+  "with_orders": 150179,
+  "cart_labels": 569697,
+  "order_labels": 311649
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "runs": [
+  {
+   "pct": 1,
+   "sessions": 128998,
+   "events": 2167072,
+   "events_after_cap": 1345978,
+   "raw_pairs": 13585918,
+   "distinct_pairs": 6103354,
+   "pairs_per_session": 105.32,
+   "t_count_raw_s": 0.4,
+   "t_groupby_s": 0.5,
+   "t_total_s": 1.3,
+   "peak_rss_mb": 1298.0
+  },
+  {
+   "pct": 5,
+   "sessions": 644990,
+   "events": 10830425,
+   "events_after_cap": 6733910,
+   "raw_pairs": 68166540,
+   "distinct_pairs": 28039072,
+   "pairs_per_session": 105.69,
+   "t_count_raw_s": 0.8,
+   "t_groupby_s": 1.7,
+   "t_total_s": 3.3,
+   "peak_rss_mb": 2984.0
+  },
+  {
+   "pct": 10,
+   "sessions": 1289980,
+   "events": 21677442,
+   "events_after_cap": 13473005,
+   "raw_pairs": 136420206,
+   "distinct_pairs": 53012168,
+   "pairs_per_session": 105.75,
+   "t_count_raw_s": 1.3,
+   "t_groupby_s": 4.2,
+   "t_total_s": 6.6,
+   "peak_rss_mb": 3417.0
+  },
+  {
+   "pct": 25,
+   "sessions": 3224950,
+   "events": 54183600,
+   "events_after_cap": 33676934,
+   "raw_pairs": 340473724,
+   "distinct_pairs": 120723018,
+   "pairs_per_session": 105.57,
+   "t_count_raw_s": 3.0,
+   "t_groupby_s": 13.0,
+   "t_total_s": 18.5,
+   "peak_rss_mb": 8254.0
+  },
+  {
+   "pct": 50,
+   "sessions": 6449900,
+   "events": 108424893,
+   "events_after_cap": 67366523,
+   "raw_pairs": 680728228,
+   "distinct_pairs": 222003716,
+   "pairs_per_session": 105.5,
+   "t_count_raw_s": 5.7,
+   "t_groupby_s": 237.4,
+   "t_total_s": 247.1,
+   "peak_rss_mb": 7713.5,
+   "note": "mean of 2 reruns with other apps closed; raw/distinct counts differ by <400 between runs due to timestamp ties in the last-30 selection"
+  }
+ ],
+ "sessions_full": 12899779,
+ "pairs_per_session": 105.57,
+ "raw_pairs_full": 1361892985,
+ "distinct_exponent_fit": 0.919,
+ "distinct_pairs_full_fit": 430386018,
+ "distinct_exponent_last2": 0.879,
+ "distinct_pairs_full_last2": 408253373,
+ "raw_gb_8B": 10.9,
+ "raw_gb_12B": 16.3,
+ "raw_gb_24B": 32.7,
+ "distinct_gb_12B": 5.2,
+ "t_full_linear_s": 73.0,
+ "slowdown_25_to_50": 13.4
+}

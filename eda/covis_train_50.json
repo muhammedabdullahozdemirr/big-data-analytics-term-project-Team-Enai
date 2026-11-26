@@ -1,0 +1,14 @@
+{
+ "pct": 50,
+ "sessions": 6449900,
+ "events": 108424893,
+ "events_after_cap": 67366523,
+ "raw_pairs": 680728228,
+ "distinct_pairs": 222003716,
+ "pairs_per_session": 105.5,
+ "t_count_raw_s": 5.7,
+ "t_groupby_s": 237.4,
+ "t_total_s": 247.1,
+ "peak_rss_mb": 7713.5,
+ "note": "mean of 2 reruns with other apps closed; raw/distinct counts differ by <400 between runs due to timestamp ties in the last-30 selection"
+}
