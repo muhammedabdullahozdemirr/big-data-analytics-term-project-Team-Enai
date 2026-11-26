@@ -1,0 +1,491 @@
+{
+ "label": "e1_w3_e2std2_p25_r1",
+ "args": {
+  "data": "gs://big-data-term-project-otto/data/train.parquet",
+  "pct": 25,
+  "shuffle_partitions": 64,
+  "aqe": "off",
+  "cache": "parquet",
+  "matrices": "count",
+  "out": "hdfs:///tmp/covis/e1_w3_e2std2_p25_r1",
+  "topk": 20,
+  "label": "e1_w3_e2std2_p25_r1",
+  "json": null,
+  "master": null,
+  "driver_memory": null,
+  "eventlog": null,
+  "cleanup": true
+ },
+ "spark_version": "4.1.2",
+ "python": "3.12.13",
+ "app_id": "application_1795139335357_0001",
+ "conf": {
+  "master": "yarn",
+  "default_parallelism": 6,
+  "spark.executor.memory": "2893m",
+  "spark.executor.cores": "1",
+  "spark.executor.instances": "2",
+  "spark.driver.memory": "2048m",
+  "spark.dynamicAllocation.enabled": "true",
+  "spark.executor.memoryOverhead": null,
+  "spark.eventLog.dir": "gs://big-data-term-project-otto/eventlogs",
+  "shuffle_partitions": "64",
+  "aqe": "false",
+  "executors_seen": 7
+ },
+ "ts_range": null,
+ "t_start_epoch": 1795139544.8,
+ "t_end_epoch": 1795140074.8,
+ "timings": {
+  "session_s": 123.34,
+  "matrix_write_s": 235.2,
+  "fingerprint_s": 10.42,
+  "topk_count_s": 131.08,
+  "total_s": 528.99
+ },
+ "fingerprint": {
+  "rows": 120723432,
+  "sum_count": 340473688,
+  "s1": 316265398121228,
+  "s2": 316265398121228,
+  "h": 60418005717257852
+ },
+ "topk": {
+  "count": {
+   "rows": 23272886,
+   "items": 1498096,
+   "sum_aid_b": 19288888722643,
+   "h": 11636784039419539
+  }
+ },
+ "cluster": {
+  "name": "otto-w3",
+  "image": "3.0.4-debian13",
+  "master_type": "e2-standard-2",
+  "master_disk_gb": 30,
+  "num_workers": 3,
+  "worker_type": "e2-standard-2",
+  "worker_disk_gb": 40
+ },
+ "submit_wall_s": 658,
+ "eventlog": {
+  "path": "/Users/muhammedabdullahozdemir/Desktop/big data analtyics/term project/progress/results/eventlogs/application_1795139335357_0001",
+  "app_wall_s": 524.3,
+  "executors": {
+   "1": {
+    "host": "otto-w3-w-0.us-central1-c.c.big-data-term-project.internal",
+    "cores": 1,
+    "added_epoch": 1795139631.3
+   },
+   "2": {
+    "host": "otto-w3-w-2.us-central1-c.c.big-data-term-project.internal",
+    "cores": 1,
+    "added_epoch": 1795139631.3
+   },
+   "4": {
+    "host": "otto-w3-w-0.us-central1-c.c.big-data-term-project.internal",
+    "cores": 1,
+    "added_epoch": 1795139715.6
+   },
+   "3": {
+    "host": "otto-w3-w-2.us-central1-c.c.big-data-term-project.internal",
+    "cores": 1,
+    "added_epoch": 1795139715.7
+   },
+   "5": {
+    "host": "otto-w3-w-2.us-central1-c.c.big-data-term-project.internal",
+    "cores": 1,
+    "added_epoch": 1795139717.9
+   },
+   "7": {
+    "host": "otto-w3-w-1.us-central1-c.c.big-data-term-project.internal",
+    "cores": 1,
+    "added_epoch": 1795139728.4
+   },
+   "6": {
+    "host": "otto-w3-w-1.us-central1-c.c.big-data-term-project.internal",
+    "cores": 1,
+    "added_epoch": 1795139728.5
+   }
+  },
+  "jobs": {
+   "0": {
+    "wall_s": 4.98,
+    "stages": [
+     0
+    ]
+   },
+   "1": {
+    "wall_s": 223.79,
+    "stages": [
+     1,
+     2,
+     3
+    ]
+   },
+   "2": {
+    "wall_s": 0.46,
+    "stages": [
+     4
+    ]
+   },
+   "3": {
+    "wall_s": 7.17,
+    "stages": [
+     5,
+     6
+    ]
+   },
+   "4": {
+    "wall_s": 130.22,
+    "stages": [
+     7,
+     8
+    ]
+   },
+   "5": {
+    "wall_s": 0.11,
+    "stages": [
+     9
+    ]
+   },
+   "6": {
+    "wall_s": 6.68,
+    "stages": [
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "stages": {
+   "0": {
+    "name": "parquet at NativeMethodAccessorImpl.java:0",
+    "tasks": 1,
+    "wall_s": 4.79,
+    "task_sum_s": 3.4,
+    "task_max_ms": 3380,
+    "task_median_ms": 3380,
+    "max_over_median": 1.0,
+    "shuffle_write_bytes": 0,
+    "shuffle_read_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 0,
+    "gc_ms": 69
+   },
+   "1": {
+    "name": "parquet at NativeMethodAccessorImpl.java:0",
+    "tasks": 13,
+    "wall_s": 69.73,
+    "task_sum_s": 260.8,
+    "task_max_ms": 33437,
+    "task_median_ms": 15564,
+    "max_over_median": 2.15,
+    "shuffle_write_bytes": 552454871,
+    "shuffle_read_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 1595773138,
+    "gc_ms": 6918
+   },
+   "2": {
+    "name": "parquet at NativeMethodAccessorImpl.java:0",
+    "tasks": 64,
+    "wall_s": 92.51,
+    "task_sum_s": 507.4,
+    "task_max_ms": 17962,
+    "task_median_ms": 6812.5,
+    "max_over_median": 2.64,
+    "shuffle_write_bytes": 2156857755,
+    "shuffle_read_bytes": 1104909742,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 0,
+    "gc_ms": 6968
+   },
+   "3": {
+    "name": "parquet at NativeMethodAccessorImpl.java:0",
+    "tasks": 64,
+    "wall_s": 61.43,
+    "task_sum_s": 351.0,
+    "task_max_ms": 11687,
+    "task_median_ms": 4957.0,
+    "max_over_median": 2.36,
+    "shuffle_write_bytes": 0,
+    "shuffle_read_bytes": 2156857755,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 0,
+    "gc_ms": 6846
+   },
+   "4": {
+    "name": "parquet at NativeMethodAccessorImpl.java:0",
+    "tasks": 1,
+    "wall_s": 0.45,
+    "task_sum_s": 0.3,
+    "task_max_ms": 309,
+    "task_median_ms": 309,
+    "max_over_median": 1.0,
+    "shuffle_write_bytes": 0,
+    "shuffle_read_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 0,
+    "gc_ms": 0
+   },
+   "5": {
+    "name": "collect at /tmp/c27a125dfd4f48a49c4627d76b905977/covis_job.p",
+    "tasks": 11,
+    "wall_s": 6.85,
+    "task_sum_s": 37.3,
+    "task_max_ms": 4774,
+    "task_median_ms": 3320,
+    "max_over_median": 1.44,
+    "shuffle_write_bytes": 977,
+    "shuffle_read_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 1053316318,
+    "gc_ms": 839
+   },
+   "6": {
+    "name": "collect at /tmp/c27a125dfd4f48a49c4627d76b905977/covis_job.p",
+    "tasks": 1,
+    "wall_s": 0.28,
+    "task_sum_s": 0.2,
+    "task_max_ms": 244,
+    "task_median_ms": 244,
+    "max_over_median": 1.0,
+    "shuffle_write_bytes": 0,
+    "shuffle_read_bytes": 977,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 0,
+    "gc_ms": 0
+   },
+   "7": {
+    "name": "parquet at NativeMethodAccessorImpl.java:0",
+    "tasks": 11,
+    "wall_s": 98.52,
+    "task_sum_s": 530.2,
+    "task_max_ms": 59509,
+    "task_median_ms": 57054,
+    "max_over_median": 1.04,
+    "shuffle_write_bytes": 853536691,
+    "shuffle_read_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 1053316318,
+    "gc_ms": 8422
+   },
+   "8": {
+    "name": "parquet at NativeMethodAccessorImpl.java:0",
+    "tasks": 64,
+    "wall_s": 31.62,
+    "task_sum_s": 183.7,
+    "task_max_ms": 4284,
+    "task_median_ms": 2728.5,
+    "max_over_median": 1.57,
+    "shuffle_write_bytes": 0,
+    "shuffle_read_bytes": 853536691,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 0,
+    "gc_ms": 2881
+   },
+   "9": {
+    "name": "parquet at NativeMethodAccessorImpl.java:0",
+    "tasks": 1,
+    "wall_s": 0.1,
+    "task_sum_s": 0.1,
+    "task_max_ms": 67,
+    "task_median_ms": 67,
+    "max_over_median": 1.0,
+    "shuffle_write_bytes": 0,
+    "shuffle_read_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 0,
+    "gc_ms": 0
+   },
+   "10": {
+    "name": "collect at /tmp/c27a125dfd4f48a49c4627d76b905977/covis_job.p",
+    "tasks": 6,
+    "wall_s": 4.32,
+    "task_sum_s": 22.9,
+    "task_max_ms": 4295,
+    "task_median_ms": 4185.5,
+    "max_over_median": 1.03,
+    "shuffle_write_bytes": 29617934,
+    "shuffle_read_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 109793379,
+    "gc_ms": 591
+   },
+   "11": {
+    "name": "collect at /tmp/c27a125dfd4f48a49c4627d76b905977/covis_job.p",
+    "tasks": 64,
+    "wall_s": 1.77,
+    "task_sum_s": 9.7,
+    "task_max_ms": 526,
+    "task_median_ms": 119.0,
+    "max_over_median": 4.42,
+    "shuffle_write_bytes": 5247,
+    "shuffle_read_bytes": 29617934,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 0,
+    "gc_ms": 0
+   },
+   "12": {
+    "name": "collect at /tmp/c27a125dfd4f48a49c4627d76b905977/covis_job.p",
+    "tasks": 1,
+    "wall_s": 0.5,
+    "task_sum_s": 0.4,
+    "task_max_ms": 447,
+    "task_median_ms": 447,
+    "max_over_median": 1.0,
+    "shuffle_write_bytes": 0,
+    "shuffle_read_bytes": 5247,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 0,
+    "gc_ms": 0
+   }
+  },
+  "totals": {
+   "shuffle_write_gb": 3.592,
+   "shuffle_read_gb": 4.145,
+   "memory_spill_gb": 0.0,
+   "disk_spill_gb": 0.0,
+   "task_time_s": 1907.4,
+   "gc_s": 33.5,
+   "heaviest_stage_max_over_median": 1.04,
+   "heaviest_stage_task_max_ms": 59509,
+   "heaviest_stage_task_median_ms": 57054
+  },
+  "executor_peak_gib": {
+   "1": {
+    "JVMHeapMemory": 1.695,
+    "JVMOffHeapMemory": 0.147,
+    "OnHeapExecutionMemory": 1.187,
+    "OnHeapStorageMemory": 0.003,
+    "OffHeapExecutionMemory": 0.0,
+    "ProcessTreeJVMRSSMemory": 2.137,
+    "ProcessTreePythonRSSMemory": 0.0,
+    "ProcessTreeOtherRSSMemory": 0.0
+   },
+   "3": {
+    "JVMHeapMemory": 1.696,
+    "JVMOffHeapMemory": 0.145,
+    "OnHeapExecutionMemory": 1.187,
+    "OnHeapStorageMemory": 0.002,
+    "OffHeapExecutionMemory": 0.0,
+    "ProcessTreeJVMRSSMemory": 2.11,
+    "ProcessTreePythonRSSMemory": 0.0,
+    "ProcessTreeOtherRSSMemory": 0.0
+   },
+   "4": {
+    "JVMHeapMemory": 1.718,
+    "JVMOffHeapMemory": 0.145,
+    "OnHeapExecutionMemory": 0.937,
+    "OnHeapStorageMemory": 0.002,
+    "OffHeapExecutionMemory": 0.0,
+    "ProcessTreeJVMRSSMemory": 2.174,
+    "ProcessTreePythonRSSMemory": 0.0,
+    "ProcessTreeOtherRSSMemory": 0.0
+   },
+   "5": {
+    "JVMHeapMemory": 1.727,
+    "JVMOffHeapMemory": 0.143,
+    "OnHeapExecutionMemory": 0.937,
+    "OnHeapStorageMemory": 0.002,
+    "OffHeapExecutionMemory": 0.0,
+    "ProcessTreeJVMRSSMemory": 2.149,
+    "ProcessTreePythonRSSMemory": 0.0,
+    "ProcessTreeOtherRSSMemory": 0.0
+   },
+   "6": {
+    "JVMHeapMemory": 1.686,
+    "JVMOffHeapMemory": 0.142,
+    "OnHeapExecutionMemory": 0.937,
+    "OnHeapStorageMemory": 0.002,
+    "OffHeapExecutionMemory": 0.0,
+    "ProcessTreeJVMRSSMemory": 2.113,
+    "ProcessTreePythonRSSMemory": 0.0,
+    "ProcessTreeOtherRSSMemory": 0.0
+   },
+   "7": {
+    "JVMHeapMemory": 1.694,
+    "JVMOffHeapMemory": 0.143,
+    "OnHeapExecutionMemory": 0.937,
+    "OnHeapStorageMemory": 0.002,
+    "OffHeapExecutionMemory": 0.0,
+    "ProcessTreeJVMRSSMemory": 2.101,
+    "ProcessTreePythonRSSMemory": 0.0,
+    "ProcessTreeOtherRSSMemory": 0.0
+   },
+   "driver": {
+    "JVMHeapMemory": 0.437,
+    "JVMOffHeapMemory": 0.241,
+    "OnHeapExecutionMemory": 0.0,
+    "OnHeapStorageMemory": 0.002,
+    "OffHeapExecutionMemory": 0.0,
+    "ProcessTreeJVMRSSMemory": 0.863,
+    "ProcessTreePythonRSSMemory": 0.138,
+    "ProcessTreeOtherRSSMemory": 0.0
+   }
+  },
+  "peak_summary_gib": {
+   "JVMHeapMemory": 1.727,
+   "JVMOffHeapMemory": 0.241,
+   "OnHeapExecutionMemory": 1.187,
+   "OnHeapStorageMemory": 0.003,
+   "OffHeapExecutionMemory": 0.0,
+   "ProcessTreeJVMRSSMemory": 2.174,
+   "ProcessTreePythonRSSMemory": 0.138,
+   "ProcessTreeOtherRSSMemory": 0.0
+  }
+ },
+ "node_usage": {
+  "otto-w3-m": {
+   "samples": 83,
+   "mem_total_gib": 7.76,
+   "mem_used_peak_gib": 5.53,
+   "mem_used_start_gib": 4.76,
+   "disk_total_gib": 29.3,
+   "disk_used_start_gib": 16.17,
+   "disk_used_peak_gib": 16.17
+  },
+  "otto-w3-w-0": {
+   "samples": 95,
+   "mem_total_gib": 7.76,
+   "mem_used_peak_gib": 6.59,
+   "mem_used_start_gib": 1.47,
+   "disk_total_gib": 39.14,
+   "disk_used_start_gib": 15.86,
+   "disk_used_peak_gib": 17.84
+  },
+  "otto-w3-w-1": {
+   "samples": 96,
+   "mem_total_gib": 7.76,
+   "mem_used_peak_gib": 7.17,
+   "mem_used_start_gib": 1.46,
+   "disk_total_gib": 39.14,
+   "disk_used_start_gib": 15.86,
+   "disk_used_peak_gib": 17.56
+  },
+  "otto-w3-w-2": {
+   "samples": 94,
+   "mem_total_gib": 7.76,
+   "mem_used_peak_gib": 5.83,
+   "mem_used_start_gib": 1.47,
+   "disk_total_gib": 39.14,
+   "disk_used_start_gib": 15.86,
+   "disk_used_peak_gib": 17.79
+  }
+ },
+ "executor_warmup_s": 60.4
+}

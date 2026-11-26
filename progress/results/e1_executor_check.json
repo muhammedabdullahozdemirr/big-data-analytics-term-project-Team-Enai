@@ -1,0 +1,776 @@
+{
+ "e1_w2_e2std2_p100_r1": {
+  "executors_added": 4,
+  "executors_removed": 0,
+  "removed": [],
+  "added_s_after_app_start": [
+   32.9,
+   34.0,
+   85.0,
+   86.6
+  ],
+  "hosts": {
+   "otto-smoke-w-0": 2,
+   "otto-smoke-w-1": 2
+  },
+  "task_end_reasons": {
+   "Success": 342
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 49.1,
+  "app_start_minus_t_start_s": 1.4,
+  "session_s": 43.53,
+  "all_executors_ready_s_after_session_end": 44.5
+ },
+ "e1_w2_e2std2_p100_r2": {
+  "executors_added": 4,
+  "executors_removed": 0,
+  "removed": [],
+  "added_s_after_app_start": [
+   35.5,
+   35.5,
+   84.5,
+   86.3
+  ],
+  "hosts": {
+   "otto-w2-w-0": 2,
+   "otto-w2-w-1": 2
+  },
+  "task_end_reasons": {
+   "Success": 342
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 51.0,
+  "app_start_minus_t_start_s": 4.3,
+  "session_s": 52.71,
+  "all_executors_ready_s_after_session_end": 37.9
+ },
+ "e1_w2_e2std2_p100_r3": {
+  "executors_added": 4,
+  "executors_removed": 0,
+  "removed": [],
+  "added_s_after_app_start": [
+   46.4,
+   46.4,
+   96.2,
+   96.3
+  ],
+  "hosts": {
+   "otto-w2-w-0": 2,
+   "otto-w2-w-1": 2
+  },
+  "task_end_reasons": {
+   "Success": 342
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 54.5,
+  "app_start_minus_t_start_s": 3.3,
+  "session_s": 51.62,
+  "all_executors_ready_s_after_session_end": 48.0
+ },
+ "e1_w2_e2std2_p25_r1": {
+  "executors_added": 4,
+  "executors_removed": 0,
+  "removed": [],
+  "added_s_after_app_start": [
+   71.5,
+   71.6,
+   141.8,
+   142.5
+  ],
+  "hosts": {
+   "otto-w2-w-0": 2,
+   "otto-w2-w-1": 2
+  },
+  "task_end_reasons": {
+   "Success": 300
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 107.6,
+  "app_start_minus_t_start_s": 6.5,
+  "session_s": 109.82,
+  "all_executors_ready_s_after_session_end": 39.2
+ },
+ "e1_w2_e2std2_p25_r2": {
+  "executors_added": 4,
+  "executors_removed": 0,
+  "removed": [],
+  "added_s_after_app_start": [
+   54.2,
+   54.2,
+   99.7,
+   102.0
+  ],
+  "hosts": {
+   "otto-w2-w-0": 2,
+   "otto-w2-w-1": 2
+  },
+  "task_end_reasons": {
+   "Success": 300
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 67.9,
+  "app_start_minus_t_start_s": 5.6,
+  "session_s": 65.0,
+  "all_executors_ready_s_after_session_end": 42.6
+ },
+ "e1_w2_e2std2_p25_r3": {
+  "executors_added": 4,
+  "executors_removed": 0,
+  "removed": [],
+  "added_s_after_app_start": [
+   33.9,
+   34.7,
+   83.8,
+   85.9
+  ],
+  "hosts": {
+   "otto-w2-w-0": 2,
+   "otto-w2-w-1": 2
+  },
+  "task_end_reasons": {
+   "Success": 300
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 50.5,
+  "app_start_minus_t_start_s": 1.3,
+  "session_s": 46.64,
+  "all_executors_ready_s_after_session_end": 40.6
+ },
+ "e1_w3_e2std2_p100_r1": {
+  "executors_added": 6,
+  "executors_removed": 0,
+  "removed": [],
+  "added_s_after_app_start": [
+   41.8,
+   41.8,
+   119.5,
+   122.8,
+   122.9,
+   123.6
+  ],
+  "hosts": {
+   "otto-w3-w-0": 2,
+   "otto-w3-w-2": 2,
+   "otto-w3-w-1": 2
+  },
+  "task_end_reasons": {
+   "Success": 344
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 69.3,
+  "app_start_minus_t_start_s": 6.4,
+  "session_s": 67.17,
+  "all_executors_ready_s_after_session_end": 62.8
+ },
+ "e1_w3_e2std2_p100_r2": {
+  "executors_added": 6,
+  "executors_removed": 0,
+  "removed": [],
+  "added_s_after_app_start": [
+   33.7,
+   33.9,
+   91.3,
+   92.8,
+   93.5,
+   93.6
+  ],
+  "hosts": {
+   "otto-w3-w-1": 2,
+   "otto-w3-w-0": 2,
+   "otto-w3-w-2": 2
+  },
+  "task_end_reasons": {
+   "Success": 344
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 53.7,
+  "app_start_minus_t_start_s": 1.1,
+  "session_s": 51.5,
+  "all_executors_ready_s_after_session_end": 43.2
+ },
+ "e1_w3_e2std2_p100_r3": {
+  "executors_added": 6,
+  "executors_removed": 0,
+  "removed": [],
+  "added_s_after_app_start": [
+   31.5,
+   32.3,
+   89.8,
+   91.2,
+   91.4,
+   91.7
+  ],
+  "hosts": {
+   "otto-w3-w-2": 2,
+   "otto-w3-w-0": 2,
+   "otto-w3-w-1": 2
+  },
+  "task_end_reasons": {
+   "Success": 344
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 49.8,
+  "app_start_minus_t_start_s": 4.0,
+  "session_s": 46.83,
+  "all_executors_ready_s_after_session_end": 48.9
+ },
+ "e1_w3_e2std2_p25_r1": {
+  "executors_added": 7,
+  "executors_removed": 1,
+  "removed": [
+   {
+    "id": "2",
+    "s_after_app_start": 142.7,
+    "reason": "Executor killed by driver."
+   }
+  ],
+  "added_s_after_app_start": [
+   80.7,
+   80.7,
+   165.0,
+   165.1,
+   167.2,
+   177.8,
+   177.9
+  ],
+  "hosts": {
+   "otto-w3-w-0": 2,
+   "otto-w3-w-2": 3,
+   "otto-w3-w-1": 2
+  },
+  "task_end_reasons": {
+   "Success": 302
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 124.4,
+  "app_start_minus_t_start_s": 5.8,
+  "session_s": 123.34,
+  "all_executors_ready_s_after_session_end": 60.4
+ },
+ "e1_w3_e2std2_p25_r2": {
+  "executors_added": 6,
+  "executors_removed": 0,
+  "removed": [],
+  "added_s_after_app_start": [
+   42.9,
+   43.0,
+   101.4,
+   103.4,
+   104.4,
+   104.4
+  ],
+  "hosts": {
+   "otto-w3-w-1": 2,
+   "otto-w3-w-2": 2,
+   "otto-w3-w-0": 2
+  },
+  "task_end_reasons": {
+   "Success": 302
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 60.9,
+  "app_start_minus_t_start_s": 0.8,
+  "session_s": 53.9,
+  "all_executors_ready_s_after_session_end": 51.3
+ },
+ "e1_w3_e2std2_p25_r3": {
+  "executors_added": 6,
+  "executors_removed": 0,
+  "removed": [],
+  "added_s_after_app_start": [
+   53.6,
+   53.6,
+   111.3,
+   113.4,
+   114.3,
+   114.3
+  ],
+  "hosts": {
+   "otto-w3-w-0": 2,
+   "otto-w3-w-1": 2,
+   "otto-w3-w-2": 2
+  },
+  "task_end_reasons": {
+   "Success": 302
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 74.0,
+  "app_start_minus_t_start_s": 0.9,
+  "session_s": 68.1,
+  "all_executors_ready_s_after_session_end": 47.1
+ },
+ "e1_w4_e2std2_p100_r1": {
+  "executors_added": 9,
+  "executors_removed": 1,
+  "removed": [
+   {
+    "id": "1",
+    "s_after_app_start": 111.7,
+    "reason": "Executor killed by driver."
+   }
+  ],
+  "added_s_after_app_start": [
+   47.5,
+   47.5,
+   131.0,
+   131.8,
+   131.8,
+   133.0,
+   133.8,
+   135.3,
+   135.3
+  ],
+  "hosts": {
+   "otto-w4-w-3": 2,
+   "otto-w4-w-1": 3,
+   "otto-w4-w-2": 2,
+   "otto-w4-w-0": 2
+  },
+  "task_end_reasons": {
+   "Success": 346
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 87.9,
+  "app_start_minus_t_start_s": 7.4,
+  "session_s": 83.74,
+  "all_executors_ready_s_after_session_end": 59.0
+ },
+ "e1_w4_e2std2_p100_r2": {
+  "executors_added": 8,
+  "executors_removed": 0,
+  "removed": [],
+  "added_s_after_app_start": [
+   34.5,
+   35.2,
+   89.7,
+   89.8,
+   91.4,
+   91.4,
+   93.1,
+   93.2
+  ],
+  "hosts": {
+   "otto-w4-w-3": 2,
+   "otto-w4-w-1": 2,
+   "otto-w4-w-2": 2,
+   "otto-w4-w-0": 2
+  },
+  "task_end_reasons": {
+   "Success": 346
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 51.4,
+  "app_start_minus_t_start_s": 2.8,
+  "session_s": 49.38,
+  "all_executors_ready_s_after_session_end": 46.6
+ },
+ "e1_w4_e2std2_p100_r3": {
+  "executors_added": 8,
+  "executors_removed": 0,
+  "removed": [],
+  "added_s_after_app_start": [
+   43.2,
+   43.3,
+   116.1,
+   117.0,
+   118.3,
+   118.7,
+   118.7,
+   119.4
+  ],
+  "hosts": {
+   "otto-w4-w-3": 2,
+   "otto-w4-w-0": 2,
+   "otto-w4-w-2": 2,
+   "otto-w4-w-1": 2
+  },
+  "task_end_reasons": {
+   "Success": 346
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 73.3,
+  "app_start_minus_t_start_s": 2.3,
+  "session_s": 70.11,
+  "all_executors_ready_s_after_session_end": 51.6
+ },
+ "e1_w4_e2std2_p25_r1": {
+  "executors_added": 9,
+  "executors_removed": 1,
+  "removed": [
+   {
+    "id": "1",
+    "s_after_app_start": 151.8,
+    "reason": "Executor killed by driver."
+   }
+  ],
+  "added_s_after_app_start": [
+   87.6,
+   87.6,
+   215.5,
+   217.7,
+   218.0,
+   221.0,
+   221.1,
+   221.9,
+   221.9
+  ],
+  "hosts": {
+   "otto-w4-w-0": 3,
+   "otto-w4-w-3": 2,
+   "otto-w4-w-1": 2,
+   "otto-w4-w-2": 2
+  },
+  "task_end_reasons": {
+   "Success": 304
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 177.0,
+  "app_start_minus_t_start_s": 9.4,
+  "session_s": 173.72,
+  "all_executors_ready_s_after_session_end": 57.6
+ },
+ "e1_w4_e2std2_p25_r2": {
+  "executors_added": 8,
+  "executors_removed": 0,
+  "removed": [],
+  "added_s_after_app_start": [
+   35.9,
+   35.9,
+   94.9,
+   95.5,
+   95.5,
+   96.7,
+   97.8,
+   97.9
+  ],
+  "hosts": {
+   "otto-w4-w-0": 2,
+   "otto-w4-w-3": 2,
+   "otto-w4-w-1": 2,
+   "otto-w4-w-2": 2
+  },
+  "task_end_reasons": {
+   "Success": 304
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 56.2,
+  "app_start_minus_t_start_s": 0.9,
+  "session_s": 51.59,
+  "all_executors_ready_s_after_session_end": 47.2
+ },
+ "e1_w4_e2std2_p25_r3": {
+  "executors_added": 8,
+  "executors_removed": 0,
+  "removed": [],
+  "added_s_after_app_start": [
+   32.6,
+   32.6,
+   98.4,
+   99.2,
+   99.2,
+   100.0,
+   103.2,
+   103.2
+  ],
+  "hosts": {
+   "otto-w4-w-2": 2,
+   "otto-w4-w-3": 2,
+   "otto-w4-w-1": 2,
+   "otto-w4-w-0": 2
+  },
+  "task_end_reasons": {
+   "Success": 304
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 57.8,
+  "app_start_minus_t_start_s": 2.3,
+  "session_s": 53.54,
+  "all_executors_ready_s_after_session_end": 52.0
+ },
+ "e1_w5_e2std2_p100_r1": {
+  "executors_added": 11,
+  "executors_removed": 1,
+  "removed": [
+   {
+    "id": "1",
+    "s_after_app_start": 115.6,
+    "reason": "Executor killed by driver."
+   }
+  ],
+  "added_s_after_app_start": [
+   53.3,
+   53.3,
+   161.5,
+   164.4,
+   166.1,
+   166.9,
+   167.0,
+   168.4,
+   168.5,
+   169.2,
+   169.2
+  ],
+  "hosts": {
+   "otto-w5-w-4": 3,
+   "otto-w5-w-0": 2,
+   "otto-w5-w-3": 2,
+   "otto-w5-w-1": 2,
+   "otto-w5-w-2": 2
+  },
+  "task_end_reasons": {
+   "Success": 348
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 104.2,
+  "app_start_minus_t_start_s": 6.2,
+  "session_s": 99.82,
+  "all_executors_ready_s_after_session_end": 75.6
+ },
+ "e1_w5_e2std2_p100_r2": {
+  "executors_added": 10,
+  "executors_removed": 0,
+  "removed": [],
+  "added_s_after_app_start": [
+   37.8,
+   38.2,
+   94.4,
+   94.5,
+   95.4,
+   97.8,
+   97.8,
+   97.8,
+   100.4,
+   100.4
+  ],
+  "hosts": {
+   "otto-w5-w-4": 2,
+   "otto-w5-w-0": 2,
+   "otto-w5-w-1": 2,
+   "otto-w5-w-2": 2,
+   "otto-w5-w-3": 2
+  },
+  "task_end_reasons": {
+   "Success": 348
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 58.8,
+  "app_start_minus_t_start_s": 0.8,
+  "session_s": 51.65,
+  "all_executors_ready_s_after_session_end": 49.6
+ },
+ "e1_w5_e2std2_p100_r3": {
+  "executors_added": 10,
+  "executors_removed": 0,
+  "removed": [],
+  "added_s_after_app_start": [
+   37.1,
+   37.1,
+   99.3,
+   101.5,
+   103.0,
+   103.3,
+   103.3,
+   103.8,
+   104.2,
+   104.2
+  ],
+  "hosts": {
+   "otto-w5-w-3": 2,
+   "otto-w5-w-1": 2,
+   "otto-w5-w-4": 2,
+   "otto-w5-w-0": 2,
+   "otto-w5-w-2": 2
+  },
+  "task_end_reasons": {
+   "Success": 348
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 61.2,
+  "app_start_minus_t_start_s": 3.9,
+  "session_s": 62.81,
+  "all_executors_ready_s_after_session_end": 45.3
+ },
+ "e1_w5_e2std2_p25_r1": {
+  "executors_added": 11,
+  "executors_removed": 1,
+  "removed": [
+   {
+    "id": "1",
+    "s_after_app_start": 229.7,
+    "reason": "Executor killed by driver."
+   }
+  ],
+  "added_s_after_app_start": [
+   159.7,
+   159.7,
+   363.2,
+   363.7,
+   365.1,
+   367.1,
+   367.1,
+   369.2,
+   369.2,
+   370.7,
+   370.8
+  ],
+  "hosts": {
+   "otto-w5-w-1": 3,
+   "otto-w5-w-4": 2,
+   "otto-w5-w-2": 2,
+   "otto-w5-w-3": 2,
+   "otto-w5-w-0": 2
+  },
+  "task_end_reasons": {
+   "Success": 306
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 296.1,
+  "app_start_minus_t_start_s": 22.7,
+  "session_s": 312.65,
+  "all_executors_ready_s_after_session_end": 80.9
+ },
+ "e1_w5_e2std2_p25_r2": {
+  "executors_added": 10,
+  "executors_removed": 0,
+  "removed": [],
+  "added_s_after_app_start": [
+   44.0,
+   44.0,
+   110.0,
+   110.1,
+   112.8,
+   112.8,
+   113.7,
+   113.8,
+   113.9,
+   114.0
+  ],
+  "hosts": {
+   "otto-w5-w-0": 2,
+   "otto-w5-w-2": 2,
+   "otto-w5-w-3": 2,
+   "otto-w5-w-1": 2,
+   "otto-w5-w-4": 2
+  },
+  "task_end_reasons": {
+   "Success": 306
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 70.3,
+  "app_start_minus_t_start_s": 5.0,
+  "session_s": 66.85,
+  "all_executors_ready_s_after_session_end": 52.2
+ },
+ "e1_w5_e2std2_p25_r3": {
+  "executors_added": 11,
+  "executors_removed": 1,
+  "removed": [
+   {
+    "id": "2",
+    "s_after_app_start": 97.4,
+    "reason": "Executor killed by driver."
+   }
+  ],
+  "added_s_after_app_start": [
+   34.6,
+   35.2,
+   120.8,
+   122.5,
+   122.9,
+   123.0,
+   123.7,
+   124.1,
+   124.1,
+   125.0,
+   125.0
+  ],
+  "hosts": {
+   "otto-w5-w-3": 2,
+   "otto-w5-w-1": 3,
+   "otto-w5-w-4": 2,
+   "otto-w5-w-0": 2,
+   "otto-w5-w-2": 2
+  },
+  "task_end_reasons": {
+   "Success": 306
+  },
+  "task_retries": 0,
+  "speculative_tasks": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "first_task_launch_s_after_app_start": 78.5,
+  "app_start_minus_t_start_s": 0.8,
+  "session_s": 49.86,
+  "all_executors_ready_s_after_session_end": 75.9
+ }
+}

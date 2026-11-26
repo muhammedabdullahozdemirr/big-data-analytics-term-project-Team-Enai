@@ -1,0 +1,129 @@
+[
+ {
+  "name": "otto-smoke",
+  "workers": 2,
+  "worker_type": "e2-standard-2",
+  "usd_per_h": 0.261,
+  "created": 1795101888.0,
+  "deleted": 1795104809.0,
+  "verified_deleted": true,
+  "note": "duman testi; zamanlar komut ciktilarindan"
+ },
+ {
+  "name": "otto-w2",
+  "workers": 2,
+  "worker_type": "e2-standard-2",
+  "usd_per_h": 0.261,
+  "created": 1795133642.924782,
+  "deleted": 1795139122.38833,
+  "verified_deleted": true
+ },
+ {
+  "name": "otto-w3",
+  "workers": 3,
+  "worker_type": "e2-standard-2",
+  "usd_per_h": 0.348,
+  "created": 1795139122.389243,
+  "deleted": 1795145650.9128299,
+  "verified_deleted": true
+ },
+ {
+  "name": "otto-w4",
+  "workers": 4,
+  "worker_type": "e2-standard-2",
+  "usd_per_h": 0.4351,
+  "created": 1795145650.914179,
+  "deleted": 1795150588.1658702,
+  "verified_deleted": true
+ },
+ {
+  "name": "otto-w5",
+  "workers": 5,
+  "worker_type": "e2-standard-2",
+  "usd_per_h": 0.5221,
+  "created": 1795150588.167424,
+  "deleted": 1795155572.97106,
+  "verified_deleted": true
+ },
+ {
+  "name": "otto-hm4",
+  "workers": 4,
+  "worker_type": "e2-highmem-2",
+  "usd_per_h": 0.5286,
+  "created": 1795212800.976939,
+  "deleted": 1795217685.646626,
+  "verified_deleted": true
+ },
+ {
+  "name": "otto-n2x4",
+  "workers": 4,
+  "worker_type": "n2-standard-2",
+  "usd_per_h": 0.5555,
+  "created": 1795217685.647467,
+  "deleted": 1795222028.1393359,
+  "verified_deleted": true
+ },
+ {
+  "name": "otto-e4x2",
+  "workers": 2,
+  "worker_type": "e2-standard-4",
+  "usd_per_h": 0.4351,
+  "created": 1795222028.140796,
+  "deleted": 1795226612.8357399,
+  "verified_deleted": true
+ },
+ {
+  "name": "otto-s8",
+  "workers": 0,
+  "worker_type": "e2-standard-8",
+  "usd_per_h": 0.348,
+  "created": 1795226612.836576,
+  "deleted": 1795228908.831228,
+  "verified_deleted": true
+ },
+ {
+  "name": "otto-e3a",
+  "workers": 4,
+  "worker_type": "e2-standard-2",
+  "usd_per_h": 0.4351,
+  "created": 1795647910.853981,
+  "deleted": 1795655267.4894521,
+  "verified_deleted": true
+ },
+ {
+  "name": "otto-e3b",
+  "workers": 4,
+  "worker_type": "e2-standard-2",
+  "usd_per_h": 0.4351,
+  "created": 1795655267.4904919,
+  "deleted": 1795661663.4394162,
+  "verified_deleted": true
+ },
+ {
+  "name": "otto-e5r1",
+  "workers": 4,
+  "worker_type": "e2-standard-2",
+  "usd_per_h": 0.4351,
+  "created": 1795661663.440768,
+  "deleted": 1795668806.077468,
+  "verified_deleted": true
+ },
+ {
+  "name": "otto-e5r2",
+  "workers": 4,
+  "worker_type": "e2-standard-2",
+  "usd_per_h": 0.4351,
+  "created": 1795668806.0787,
+  "deleted": 1795676152.932846,
+  "verified_deleted": true
+ },
+ {
+  "name": "otto-e5r3",
+  "workers": 4,
+  "worker_type": "e2-standard-2",
+  "usd_per_h": 0.4351,
+  "created": 1795676152.934081,
+  "deleted": 1795682930.7620952,
+  "verified_deleted": true
+ }
+]

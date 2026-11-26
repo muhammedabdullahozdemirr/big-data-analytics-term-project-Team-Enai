@@ -1,0 +1,78 @@
+{
+ "job": "/Users/muhammedabdullahozdemir/Desktop/big data analtyics/term project/progress/results/smoke_w2_p1.json",
+ "ref": "/Users/muhammedabdullahozdemir/Desktop/big data analtyics/term project/progress/results/local/ref_polars_1pct.json",
+ "checks": {
+  "matrix": {
+   "rows": {
+    "job": 6103496,
+    "ref": 6103496,
+    "equal": true
+   },
+   "sum_count": {
+    "job": 13585920,
+    "ref": 13585920,
+    "equal": true
+   },
+   "s1": {
+    "job": 12607495910425,
+    "ref": 12607495910425,
+    "equal": true
+   },
+   "s2": {
+    "job": 12607495910425,
+    "ref": 12607495910425,
+    "equal": true
+   },
+   "h": {
+    "job": 3056790190801386,
+    "ref": 3056790190801386,
+    "equal": true
+   }
+  },
+  "topk_count": {
+   "rows": {
+    "job": 3698332,
+    "ref": 3698332,
+    "equal": true
+   },
+   "items": {
+    "job": 322731,
+    "ref": 322731,
+    "equal": true
+   },
+   "sum_aid_b": {
+    "job": 3184016127827,
+    "ref": 3184016127827,
+    "equal": true
+   },
+   "h": {
+    "job": 1849544431515227,
+    "ref": 1849544431515227,
+    "equal": true
+   }
+  },
+  "old_polars_fingerprint": {
+   "rows": {
+    "job": 6103496,
+    "old": 6103496,
+    "equal": true
+   },
+   "sum_count": {
+    "job": 13585920,
+    "old": 13585920,
+    "equal": true
+   },
+   "s1": {
+    "job": 12607495910425,
+    "old": 12607495910425,
+    "equal": true
+   },
+   "s2": {
+    "job": 12607495910425,
+    "old": 12607495910425,
+    "equal": true
+   }
+  }
+ },
+ "identical": true
+}

@@ -1,0 +1,553 @@
+{
+ "e3_w4_e2std2_p100_sp16_aqeoff_r1": {
+  "executors_added": 11,
+  "removed": [
+   [
+    135,
+    "Executor killed by driver."
+   ],
+   [
+    515,
+    "Container from a bad node: container_1795648120049_0001_01_000009 on host: otto-e3a-w-3.us-central1-c.c.big-da"
+   ],
+   [
+    515,
+    "Container from a bad node: container_1795648120049_0001_01_000009 on host: otto-e3a-w-3.us-central1-c.c.big-da"
+   ],
+   [
+    735,
+    "Executor killed by driver."
+   ]
+  ],
+  "task_end_reasons": {
+   "Success": 124,
+   "ExecutorLostFailure": 1
+  },
+  "task_retries": 1,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 1
+ },
+ "e3_w4_e2std2_p100_sp16_aqeoff_r2": {
+  "executors_added": 14,
+  "removed": [
+   [
+    648,
+    "Executor killed by driver."
+   ],
+   [
+    652,
+    "Executor killed by driver."
+   ],
+   [
+    652,
+    "Executor killed by driver."
+   ],
+   [
+    656,
+    "Executor killed by driver."
+   ],
+   [
+    660,
+    "Executor killed by driver."
+   ],
+   [
+    670,
+    "Executor killed by driver."
+   ]
+  ],
+  "task_end_reasons": {
+   "Success": 124
+  },
+  "task_retries": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 0
+ },
+ "e3_w4_e2std2_p100_sp16_aqeoff_r3": {
+  "executors_added": 23,
+  "removed": [
+   [
+    272,
+    "Container from a bad node: container_1795648120049_0005_01_000003 on host: otto-e3a-w-3.us-central1-c.c.big-da"
+   ],
+   [
+    272,
+    "Container from a bad node: container_1795648120049_0005_01_000003 on host: otto-e3a-w-3.us-central1-c.c.big-da"
+   ],
+   [
+    408,
+    "Container from a bad node: container_1795648120049_0005_01_000004 on host: otto-e3a-w-3.us-central1-c.c.big-da"
+   ],
+   [
+    408,
+    "Container from a bad node: container_1795648120049_0005_01_000004 on host: otto-e3a-w-3.us-central1-c.c.big-da"
+   ],
+   [
+    476,
+    "Container from a bad node: container_1795648120049_0005_01_000008 on host: otto-e3a-w-2.us-central1-c.c.big-da"
+   ],
+   [
+    476,
+    "Container from a bad node: container_1795648120049_0005_01_000008 on host: otto-e3a-w-2.us-central1-c.c.big-da"
+   ],
+   [
+    531,
+    "Container from a bad node: container_1795648120049_0005_01_000009 on host: otto-e3a-w-3.us-central1-c.c.big-da"
+   ],
+   [
+    531,
+    "Container from a bad node: container_1795648120049_0005_01_000009 on host: otto-e3a-w-3.us-central1-c.c.big-da"
+   ],
+   [
+    659,
+    "Executor killed by driver."
+   ],
+   [
+    660,
+    "Container from a bad node: container_1795648120049_0005_01_000012 on host: otto-e3a-w-3.us-central1-c.c.big-da"
+   ],
+   [
+    660,
+    "Container from a bad node: container_1795648120049_0005_01_000012 on host: otto-e3a-w-3.us-central1-c.c.big-da"
+   ],
+   [
+    720,
+    "Executor killed by driver."
+   ],
+   [
+    730,
+    "Executor killed by driver."
+   ],
+   [
+    739,
+    "Executor killed by driver."
+   ],
+   [
+    773,
+    "Executor killed by driver."
+   ],
+   [
+    777,
+    "Executor killed by driver."
+   ],
+   [
+    1057,
+    "Executor killed by driver."
+   ],
+   [
+    1093,
+    "Executor killed by driver."
+   ],
+   [
+    1100,
+    "Executor killed by driver."
+   ],
+   [
+    1100,
+    "Executor killed by driver."
+   ]
+  ],
+  "task_end_reasons": {
+   "Success": 124,
+   "ExecutorLostFailure": 5
+  },
+  "task_retries": 5,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 5
+ },
+ "e3_w4_e2std2_p100_sp200_aqeoff_r1": {
+  "executors_added": 8,
+  "removed": [],
+  "task_end_reasons": {
+   "Success": 894
+  },
+  "task_retries": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 0
+ },
+ "e3_w4_e2std2_p100_sp200_aqeoff_r2": {
+  "executors_added": 8,
+  "removed": [],
+  "task_end_reasons": {
+   "Success": 894
+  },
+  "task_retries": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 0
+ },
+ "e3_w4_e2std2_p100_sp200_aqeoff_r3": {
+  "executors_added": 8,
+  "removed": [],
+  "task_end_reasons": {
+   "Success": 894
+  },
+  "task_retries": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 0
+ },
+ "e3_w4_e2std2_p100_sp200_aqeon_r1": {
+  "executors_added": 8,
+  "removed": [],
+  "task_end_reasons": {
+   "Success": 454
+  },
+  "task_retries": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 0
+ },
+ "e3_w4_e2std2_p100_sp200_aqeon_r2": {
+  "executors_added": 8,
+  "removed": [],
+  "task_end_reasons": {
+   "Success": 454
+  },
+  "task_retries": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 0
+ },
+ "e3_w4_e2std2_p100_sp200_aqeon_r3": {
+  "executors_added": 9,
+  "removed": [
+   [
+    98,
+    "Executor killed by driver."
+   ]
+  ],
+  "task_end_reasons": {
+   "Success": 454
+  },
+  "task_retries": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 0
+ },
+ "e3_w4_e2std2_p100_sp512_aqeoff_r1": {
+  "executors_added": 8,
+  "removed": [],
+  "task_end_reasons": {
+   "Success": 2170
+  },
+  "task_retries": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 0
+ },
+ "e3_w4_e2std2_p100_sp512_aqeoff_r2": {
+  "executors_added": 8,
+  "removed": [],
+  "task_end_reasons": {
+   "Success": 2170
+  },
+  "task_retries": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 0
+ },
+ "e3_w4_e2std2_p100_sp512_aqeoff_r3": {
+  "executors_added": 8,
+  "removed": [],
+  "task_end_reasons": {
+   "Success": 2170
+  },
+  "task_retries": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 0
+ },
+ "e5_w4_e2std2_p100_memory_r1": {
+  "executors_added": 12,
+  "removed": [
+   [
+    1236,
+    "Container from a bad node: container_1795661841455_0002_01_000007 on host: otto-e5r1-w-1.us-central1-c.c.big-d"
+   ],
+   [
+    1236,
+    "Container from a bad node: container_1795661841455_0002_01_000007 on host: otto-e5r1-w-1.us-central1-c.c.big-d"
+   ],
+   [
+    1467,
+    "Container from a bad node: container_1795661841455_0002_01_000004 on host: otto-e5r1-w-3.us-central1-c.c.big-d"
+   ],
+   [
+    1467,
+    "Container from a bad node: container_1795661841455_0002_01_000004 on host: otto-e5r1-w-3.us-central1-c.c.big-d"
+   ],
+   [
+    1473,
+    "Container from a bad node: container_1795661841455_0002_01_000001 on host: otto-e5r1-w-0.us-central1-c.c.big-d"
+   ],
+   [
+    1474,
+    "Container from a bad node: container_1795661841455_0002_01_000001 on host: otto-e5r1-w-0.us-central1-c.c.big-d"
+   ],
+   [
+    1496,
+    "Container from a bad node: container_1795661841455_0002_01_000008 on host: otto-e5r1-w-2.us-central1-c.c.big-d"
+   ],
+   [
+    1496,
+    "Container from a bad node: container_1795661841455_0002_01_000008 on host: otto-e5r1-w-2.us-central1-c.c.big-d"
+   ]
+  ],
+  "task_end_reasons": {
+   "Success": 965,
+   "ExecutorLostFailure": 4
+  },
+  "task_retries": 4,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 4
+ },
+ "e5_w4_e2std2_p100_memory_r2": {
+  "executors_added": 14,
+  "removed": [
+   [
+    644,
+    "Container from a bad node: container_1795669001269_0001_01_000001 on host: otto-e5r2-w-3.us-central1-c.c.big-d"
+   ],
+   [
+    644,
+    "Container from a bad node: container_1795669001269_0001_01_000001 on host: otto-e5r2-w-3.us-central1-c.c.big-d"
+   ],
+   [
+    1004,
+    "Container from a bad node: container_1795669001269_0001_01_000004 on host: otto-e5r2-w-3.us-central1-c.c.big-d"
+   ],
+   [
+    1004,
+    "Container from a bad node: container_1795669001269_0001_01_000004 on host: otto-e5r2-w-3.us-central1-c.c.big-d"
+   ],
+   [
+    1015,
+    "Container from a bad node: container_1795669001269_0001_01_000002 on host: otto-e5r2-w-0.us-central1-c.c.big-d"
+   ],
+   [
+    1015,
+    "Container from a bad node: container_1795669001269_0001_01_000002 on host: otto-e5r2-w-0.us-central1-c.c.big-d"
+   ],
+   [
+    1136,
+    "Container from a bad node: container_1795669001269_0001_01_000008 on host: otto-e5r2-w-1.us-central1-c.c.big-d"
+   ],
+   [
+    1136,
+    "Container from a bad node: container_1795669001269_0001_01_000008 on host: otto-e5r2-w-1.us-central1-c.c.big-d"
+   ],
+   [
+    1158,
+    "Container from a bad node: container_1795669001269_0001_01_000006 on host: otto-e5r2-w-2.us-central1-c.c.big-d"
+   ],
+   [
+    1158,
+    "Container from a bad node: container_1795669001269_0001_01_000006 on host: otto-e5r2-w-2.us-central1-c.c.big-d"
+   ],
+   [
+    1655,
+    "Container from a bad node: container_1795669001269_0001_01_000003 on host: otto-e5r2-w-0.us-central1-c.c.big-d"
+   ],
+   [
+    1655,
+    "Container from a bad node: container_1795669001269_0001_01_000003 on host: otto-e5r2-w-0.us-central1-c.c.big-d"
+   ],
+   [
+    1895,
+    "Container from a bad node: container_1795669001269_0001_01_000009 on host: otto-e5r2-w-3.us-central1-c.c.big-d"
+   ],
+   [
+    1895,
+    "Container from a bad node: container_1795669001269_0001_01_000009 on host: otto-e5r2-w-3.us-central1-c.c.big-d"
+   ]
+  ],
+  "task_end_reasons": {
+   "Success": 964,
+   "ExecutorLostFailure": 6
+  },
+  "task_retries": 6,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 7
+ },
+ "e5_w4_e2std2_p100_memory_r3": {
+  "executors_added": 13,
+  "removed": [
+   [
+    578,
+    "Container from a bad node: container_1795676345997_0003_01_000002 on host: otto-e5r3-w-2.us-central1-f.c.big-d"
+   ],
+   [
+    578,
+    "Container from a bad node: container_1795676345997_0003_01_000002 on host: otto-e5r3-w-2.us-central1-f.c.big-d"
+   ],
+   [
+    912,
+    "Container from a bad node: container_1795676345997_0003_01_000008 on host: otto-e5r3-w-0.us-central1-f.c.big-d"
+   ],
+   [
+    912,
+    "Container from a bad node: container_1795676345997_0003_01_000008 on host: otto-e5r3-w-0.us-central1-f.c.big-d"
+   ],
+   [
+    916,
+    "Container from a bad node: container_1795676345997_0003_01_000001 on host: otto-e5r3-w-3.us-central1-f.c.big-d"
+   ],
+   [
+    916,
+    "Container from a bad node: container_1795676345997_0003_01_000001 on host: otto-e5r3-w-3.us-central1-f.c.big-d"
+   ],
+   [
+    1022,
+    "Container from a bad node: container_1795676345997_0003_01_000003 on host: otto-e5r3-w-2.us-central1-f.c.big-d"
+   ],
+   [
+    1022,
+    "Container from a bad node: container_1795676345997_0003_01_000003 on host: otto-e5r3-w-2.us-central1-f.c.big-d"
+   ],
+   [
+    1025,
+    "Container from a bad node: container_1795676345997_0003_01_000005 on host: otto-e5r3-w-1.us-central1-f.c.big-d"
+   ],
+   [
+    1025,
+    "Container from a bad node: container_1795676345997_0003_01_000005 on host: otto-e5r3-w-1.us-central1-f.c.big-d"
+   ]
+  ],
+  "task_end_reasons": {
+   "Success": 965,
+   "ExecutorLostFailure": 3
+  },
+  "task_retries": 3,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 5
+ },
+ "e5_w4_e2std2_p100_none_r1": {
+  "executors_added": 9,
+  "removed": [
+   [
+    2772,
+    "Container from a bad node: container_1795661841455_0003_01_000006 on host: otto-e5r1-w-2.us-central1-c.c.big-d"
+   ],
+   [
+    2772,
+    "Container from a bad node: container_1795661841455_0003_01_000006 on host: otto-e5r1-w-2.us-central1-c.c.big-d"
+   ]
+  ],
+  "task_end_reasons": {
+   "Success": 1286,
+   "ExecutorLostFailure": 1
+  },
+  "task_retries": 1,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 1
+ },
+ "e5_w4_e2std2_p100_none_r2": {
+  "executors_added": 11,
+  "removed": [
+   [
+    273,
+    "Container from a bad node: container_1795669001269_0002_01_000004 on host: otto-e5r2-w-0.us-central1-c.c.big-d"
+   ],
+   [
+    273,
+    "Container from a bad node: container_1795669001269_0002_01_000004 on host: otto-e5r2-w-0.us-central1-c.c.big-d"
+   ],
+   [
+    694,
+    "Container from a bad node: container_1795669001269_0002_01_000001 on host: otto-e5r2-w-3.us-central1-c.c.big-d"
+   ],
+   [
+    694,
+    "Container from a bad node: container_1795669001269_0002_01_000001 on host: otto-e5r2-w-3.us-central1-c.c.big-d"
+   ],
+   [
+    2097,
+    "Container from a bad node: container_1795669001269_0002_01_000009 on host: otto-e5r2-w-0.us-central1-c.c.big-d"
+   ],
+   [
+    2097,
+    "Container from a bad node: container_1795669001269_0002_01_000009 on host: otto-e5r2-w-0.us-central1-c.c.big-d"
+   ]
+  ],
+  "task_end_reasons": {
+   "Success": 1286,
+   "ExecutorLostFailure": 3
+  },
+  "task_retries": 3,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 3
+ },
+ "e5_w4_e2std2_p100_none_r3": {
+  "executors_added": 9,
+  "removed": [
+   [
+    1400,
+    "Container from a bad node: container_1795676345997_0001_01_000006 on host: otto-e5r3-w-2.us-central1-f.c.big-d"
+   ],
+   [
+    1400,
+    "Container from a bad node: container_1795676345997_0001_01_000006 on host: otto-e5r3-w-2.us-central1-f.c.big-d"
+   ]
+  ],
+  "task_end_reasons": {
+   "Success": 1286,
+   "ExecutorLostFailure": 1
+  },
+  "task_retries": 1,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 1
+ },
+ "e5_w4_e2std2_p100_parquet_r1": {
+  "executors_added": 9,
+  "removed": [
+   [
+    459,
+    "Container from a bad node: container_1795661841455_0001_01_000008 on host: otto-e5r1-w-2.us-central1-c.c.big-d"
+   ],
+   [
+    459,
+    "Container from a bad node: container_1795661841455_0001_01_000008 on host: otto-e5r1-w-2.us-central1-c.c.big-d"
+   ]
+  ],
+  "task_end_reasons": {
+   "Success": 1030,
+   "ExecutorLostFailure": 1
+  },
+  "task_retries": 1,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 1
+ },
+ "e5_w4_e2std2_p100_parquet_r2": {
+  "executors_added": 8,
+  "removed": [],
+  "task_end_reasons": {
+   "Success": 1030
+  },
+  "task_retries": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 0
+ },
+ "e5_w4_e2std2_p100_parquet_r3": {
+  "executors_added": 8,
+  "removed": [],
+  "task_end_reasons": {
+   "Success": 1030
+  },
+  "task_retries": 0,
+  "failed_stages": 0,
+  "stage_reattempts": 0,
+  "executors_lost_container_killed": 0
+ }
+}
