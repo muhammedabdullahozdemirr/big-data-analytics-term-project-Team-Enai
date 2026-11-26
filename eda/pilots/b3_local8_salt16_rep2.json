@@ -1,0 +1,74 @@
+{
+ "app_id": "local-1792505260331",
+ "pct": 10,
+ "master": "local[8]",
+ "salt": 16,
+ "shuffle_partitions": 64,
+ "driver_mem": "8g",
+ "raw_pairs": 136420196,
+ "distinct_pairs": 53012922,
+ "t_total_s": 42.6,
+ "t_compute_s": 36.8,
+ "t_startup_s": 5.8,
+ "shuffle_write_bytes": 3559309385,
+ "shuffle_read_bytes": 3781103158,
+ "shuffle_write_gb": 3.559,
+ "jvm_peak_rss_gib": 5.46,
+ "stages": {
+  "0": {
+   "name": "parquet at NativeMethodAccessorImpl.java:0",
+   "tasks": 1,
+   "max_ms": 236,
+   "median_ms": 236,
+   "p90_ms": 236,
+   "max_over_median": 1.0,
+   "sum_ms": 236
+  },
+  "1": {
+   "name": "collect at /Users/muhammedabdullahozdemir/Desktop/big data a",
+   "tasks": 13,
+   "max_ms": 2975,
+   "median_ms": 2684,
+   "p90_ms": 2955,
+   "max_over_median": 1.11,
+   "sum_ms": 28123
+  },
+  "2": {
+   "name": "collect at /Users/muhammedabdullahozdemir/Desktop/big data a",
+   "tasks": 64,
+   "max_ms": 2364,
+   "median_ms": 1453.5,
+   "p90_ms": 2315,
+   "max_over_median": 1.63,
+   "sum_ms": 100618
+  },
+  "3": {
+   "name": "collect at /Users/muhammedabdullahozdemir/Desktop/big data a",
+   "tasks": 64,
+   "max_ms": 1899,
+   "median_ms": 1609.5,
+   "p90_ms": 1823,
+   "max_over_median": 1.18,
+   "sum_ms": 105058
+  },
+  "4": {
+   "name": "collect at /Users/muhammedabdullahozdemir/Desktop/big data a",
+   "tasks": 64,
+   "max_ms": 840,
+   "median_ms": 671.5,
+   "p90_ms": 775,
+   "max_over_median": 1.25,
+   "sum_ms": 44158
+  },
+  "5": {
+   "name": "collect at /Users/muhammedabdullahozdemir/Desktop/big data a",
+   "tasks": 1,
+   "max_ms": 14,
+   "median_ms": 14,
+   "p90_ms": 14,
+   "max_over_median": 1.0,
+   "sum_ms": 14
+  }
+ },
+ "event_log": "/Users/muhammedabdullahozdemir/data/otto/pilot_out/spark-events/local-1792505260331"
+}

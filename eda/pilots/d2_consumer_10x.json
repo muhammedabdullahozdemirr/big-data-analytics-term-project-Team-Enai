@@ -1,0 +1,1060 @@
+{
+ "trigger": "5 seconds",
+ "run_s": 395.0,
+ "progress": [
+  {
+   "batchId": 0,
+   "numInputRows": 0,
+   "inputRowsPerSecond": 0.0,
+   "processedRowsPerSecond": 0.0,
+   "triggerExecution_ms": 2042,
+   "addBatch_ms": 1224
+  },
+  {
+   "batchId": 1,
+   "numInputRows": 119,
+   "inputRowsPerSecond": 23.8,
+   "processedRowsPerSecond": 103.7,
+   "triggerExecution_ms": 1147,
+   "addBatch_ms": 994
+  },
+  {
+   "batchId": 2,
+   "numInputRows": 323,
+   "inputRowsPerSecond": 64.6,
+   "processedRowsPerSecond": 554.0,
+   "triggerExecution_ms": 583,
+   "addBatch_ms": 433
+  },
+  {
+   "batchId": 3,
+   "numInputRows": 344,
+   "inputRowsPerSecond": 68.8,
+   "processedRowsPerSecond": 730.4,
+   "triggerExecution_ms": 470,
+   "addBatch_ms": 322
+  },
+  {
+   "batchId": 4,
+   "numInputRows": 389,
+   "inputRowsPerSecond": 77.8,
+   "processedRowsPerSecond": 610.7,
+   "triggerExecution_ms": 637,
+   "addBatch_ms": 497
+  },
+  {
+   "batchId": 5,
+   "numInputRows": 397,
+   "inputRowsPerSecond": 79.4,
+   "processedRowsPerSecond": 908.5,
+   "triggerExecution_ms": 437,
+   "addBatch_ms": 285
+  },
+  {
+   "batchId": 6,
+   "numInputRows": 421,
+   "inputRowsPerSecond": 84.2,
+   "processedRowsPerSecond": 965.6,
+   "triggerExecution_ms": 436,
+   "addBatch_ms": 288
+  },
+  {
+   "batchId": 7,
+   "numInputRows": 424,
+   "inputRowsPerSecond": 84.9,
+   "processedRowsPerSecond": 1194.4,
+   "triggerExecution_ms": 355,
+   "addBatch_ms": 213
+  },
+  {
+   "batchId": 8,
+   "numInputRows": 411,
+   "inputRowsPerSecond": 82.2,
+   "processedRowsPerSecond": 659.7,
+   "triggerExecution_ms": 623,
+   "addBatch_ms": 444
+  },
+  {
+   "batchId": 9,
+   "numInputRows": 534,
+   "inputRowsPerSecond": 106.7,
+   "processedRowsPerSecond": 1259.4,
+   "triggerExecution_ms": 424,
+   "addBatch_ms": 290
+  },
+  {
+   "batchId": 10,
+   "numInputRows": 514,
+   "inputRowsPerSecond": 102.8,
+   "processedRowsPerSecond": 1631.7,
+   "triggerExecution_ms": 315,
+   "addBatch_ms": 179
+  },
+  {
+   "batchId": 11,
+   "numInputRows": 490,
+   "inputRowsPerSecond": 98.0,
+   "processedRowsPerSecond": 1215.9,
+   "triggerExecution_ms": 402,
+   "addBatch_ms": 258
+  },
+  {
+   "batchId": 12,
+   "numInputRows": 508,
+   "inputRowsPerSecond": 101.7,
+   "processedRowsPerSecond": 1592.5,
+   "triggerExecution_ms": 319,
+   "addBatch_ms": 180
+  },
+  {
+   "batchId": 13,
+   "numInputRows": 506,
+   "inputRowsPerSecond": 101.2,
+   "processedRowsPerSecond": 1763.1,
+   "triggerExecution_ms": 287,
+   "addBatch_ms": 154
+  },
+  {
+   "batchId": 14,
+   "numInputRows": 529,
+   "inputRowsPerSecond": 105.9,
+   "processedRowsPerSecond": 1769.2,
+   "triggerExecution_ms": 299,
+   "addBatch_ms": 168
+  },
+  {
+   "batchId": 15,
+   "numInputRows": 506,
+   "inputRowsPerSecond": 101.1,
+   "processedRowsPerSecond": 1721.1,
+   "triggerExecution_ms": 294,
+   "addBatch_ms": 164
+  },
+  {
+   "batchId": 16,
+   "numInputRows": 478,
+   "inputRowsPerSecond": 95.6,
+   "processedRowsPerSecond": 1189.1,
+   "triggerExecution_ms": 402,
+   "addBatch_ms": 266
+  },
+  {
+   "batchId": 17,
+   "numInputRows": 495,
+   "inputRowsPerSecond": 99.0,
+   "processedRowsPerSecond": 1730.8,
+   "triggerExecution_ms": 286,
+   "addBatch_ms": 155
+  },
+  {
+   "batchId": 18,
+   "numInputRows": 512,
+   "inputRowsPerSecond": 102.4,
+   "processedRowsPerSecond": 1532.9,
+   "triggerExecution_ms": 334,
+   "addBatch_ms": 196
+  },
+  {
+   "batchId": 19,
+   "numInputRows": 500,
+   "inputRowsPerSecond": 100.0,
+   "processedRowsPerSecond": 1562.5,
+   "triggerExecution_ms": 320,
+   "addBatch_ms": 167
+  },
+  {
+   "batchId": 20,
+   "numInputRows": 604,
+   "inputRowsPerSecond": 120.8,
+   "processedRowsPerSecond": 1469.6,
+   "triggerExecution_ms": 411,
+   "addBatch_ms": 254
+  },
+  {
+   "batchId": 21,
+   "numInputRows": 536,
+   "inputRowsPerSecond": 107.1,
+   "processedRowsPerSecond": 1353.5,
+   "triggerExecution_ms": 396,
+   "addBatch_ms": 250
+  },
+  {
+   "batchId": 22,
+   "numInputRows": 509,
+   "inputRowsPerSecond": 101.8,
+   "processedRowsPerSecond": 1128.6,
+   "triggerExecution_ms": 451,
+   "addBatch_ms": 291
+  },
+  {
+   "batchId": 23,
+   "numInputRows": 505,
+   "inputRowsPerSecond": 100.9,
+   "processedRowsPerSecond": 1797.2,
+   "triggerExecution_ms": 281,
+   "addBatch_ms": 156
+  },
+  {
+   "batchId": 24,
+   "numInputRows": 516,
+   "inputRowsPerSecond": 103.2,
+   "processedRowsPerSecond": 1883.2,
+   "triggerExecution_ms": 273,
+   "addBatch_ms": 143
+  },
+  {
+   "batchId": 25,
+   "numInputRows": 495,
+   "inputRowsPerSecond": 99.0,
+   "processedRowsPerSecond": 1767.9,
+   "triggerExecution_ms": 280,
+   "addBatch_ms": 150
+  },
+  {
+   "batchId": 26,
+   "numInputRows": 530,
+   "inputRowsPerSecond": 106.0,
+   "processedRowsPerSecond": 1380.2,
+   "triggerExecution_ms": 384,
+   "addBatch_ms": 240
+  },
+  {
+   "batchId": 27,
+   "numInputRows": 466,
+   "inputRowsPerSecond": 93.2,
+   "processedRowsPerSecond": 935.7,
+   "triggerExecution_ms": 498,
+   "addBatch_ms": 343
+  },
+  {
+   "batchId": 28,
+   "numInputRows": 501,
+   "inputRowsPerSecond": 100.2,
+   "processedRowsPerSecond": 1262.0,
+   "triggerExecution_ms": 397,
+   "addBatch_ms": 225
+  },
+  {
+   "batchId": 29,
+   "numInputRows": 495,
+   "inputRowsPerSecond": 99.0,
+   "processedRowsPerSecond": 1153.8,
+   "triggerExecution_ms": 429,
+   "addBatch_ms": 276
+  },
+  {
+   "batchId": 30,
+   "numInputRows": 536,
+   "inputRowsPerSecond": 107.3,
+   "processedRowsPerSecond": 1861.1,
+   "triggerExecution_ms": 287,
+   "addBatch_ms": 150
+  },
+  {
+   "batchId": 31,
+   "numInputRows": 565,
+   "inputRowsPerSecond": 112.9,
+   "processedRowsPerSecond": 2025.1,
+   "triggerExecution_ms": 278,
+   "addBatch_ms": 141
+  },
+  {
+   "batchId": 32,
+   "numInputRows": 532,
+   "inputRowsPerSecond": 106.4,
+   "processedRowsPerSecond": 1755.8,
+   "triggerExecution_ms": 303,
+   "addBatch_ms": 180
+  },
+  {
+   "batchId": 33,
+   "numInputRows": 510,
+   "inputRowsPerSecond": 102.0,
+   "processedRowsPerSecond": 1650.5,
+   "triggerExecution_ms": 309,
+   "addBatch_ms": 161
+  },
+  {
+   "batchId": 34,
+   "numInputRows": 487,
+   "inputRowsPerSecond": 97.4,
+   "processedRowsPerSecond": 1176.3,
+   "triggerExecution_ms": 413,
+   "addBatch_ms": 180
+  },
+  {
+   "batchId": 35,
+   "numInputRows": 503,
+   "inputRowsPerSecond": 100.6,
+   "processedRowsPerSecond": 1758.7,
+   "triggerExecution_ms": 286,
+   "addBatch_ms": 146
+  },
+  {
+   "batchId": 36,
+   "numInputRows": 496,
+   "inputRowsPerSecond": 99.1,
+   "processedRowsPerSecond": 1083.0,
+   "triggerExecution_ms": 458,
+   "addBatch_ms": 285
+  },
+  {
+   "batchId": 37,
+   "numInputRows": 488,
+   "inputRowsPerSecond": 97.6,
+   "processedRowsPerSecond": 1559.1,
+   "triggerExecution_ms": 313,
+   "addBatch_ms": 173
+  },
+  {
+   "batchId": 38,
+   "numInputRows": 493,
+   "inputRowsPerSecond": 98.7,
+   "processedRowsPerSecond": 901.3,
+   "triggerExecution_ms": 547,
+   "addBatch_ms": 384
+  },
+  {
+   "batchId": 39,
+   "numInputRows": 458,
+   "inputRowsPerSecond": 91.5,
+   "processedRowsPerSecond": 1653.4,
+   "triggerExecution_ms": 277,
+   "addBatch_ms": 144
+  },
+  {
+   "batchId": 40,
+   "numInputRows": 480,
+   "inputRowsPerSecond": 96.0,
+   "processedRowsPerSecond": 1649.5,
+   "triggerExecution_ms": 291,
+   "addBatch_ms": 159
+  },
+  {
+   "batchId": 41,
+   "numInputRows": 478,
+   "inputRowsPerSecond": 95.6,
+   "processedRowsPerSecond": 1689.0,
+   "triggerExecution_ms": 283,
+   "addBatch_ms": 142
+  },
+  {
+   "batchId": 42,
+   "numInputRows": 448,
+   "inputRowsPerSecond": 89.6,
+   "processedRowsPerSecond": 846.9,
+   "triggerExecution_ms": 529,
+   "addBatch_ms": 376
+  },
+  {
+   "batchId": 43,
+   "numInputRows": 473,
+   "inputRowsPerSecond": 94.5,
+   "processedRowsPerSecond": 925.6,
+   "triggerExecution_ms": 511,
+   "addBatch_ms": 361
+  },
+  {
+   "batchId": 44,
+   "numInputRows": 491,
+   "inputRowsPerSecond": 98.1,
+   "processedRowsPerSecond": 1265.5,
+   "triggerExecution_ms": 388,
+   "addBatch_ms": 247
+  },
+  {
+   "batchId": 45,
+   "numInputRows": 492,
+   "inputRowsPerSecond": 98.5,
+   "processedRowsPerSecond": 1557.0,
+   "triggerExecution_ms": 316,
+   "addBatch_ms": 170
+  },
+  {
+   "batchId": 46,
+   "numInputRows": 505,
+   "inputRowsPerSecond": 101.1,
+   "processedRowsPerSecond": 1549.1,
+   "triggerExecution_ms": 326,
+   "addBatch_ms": 183
+  },
+  {
+   "batchId": 47,
+   "numInputRows": 469,
+   "inputRowsPerSecond": 93.8,
+   "processedRowsPerSecond": 1645.6,
+   "triggerExecution_ms": 285,
+   "addBatch_ms": 153
+  },
+  {
+   "batchId": 48,
+   "numInputRows": 526,
+   "inputRowsPerSecond": 105.1,
+   "processedRowsPerSecond": 1080.1,
+   "triggerExecution_ms": 487,
+   "addBatch_ms": 338
+  },
+  {
+   "batchId": 49,
+   "numInputRows": 455,
+   "inputRowsPerSecond": 91.1,
+   "processedRowsPerSecond": 1642.6,
+   "triggerExecution_ms": 277,
+   "addBatch_ms": 146
+  },
+  {
+   "batchId": 50,
+   "numInputRows": 449,
+   "inputRowsPerSecond": 89.8,
+   "processedRowsPerSecond": 1620.9,
+   "triggerExecution_ms": 277,
+   "addBatch_ms": 149
+  },
+  {
+   "batchId": 51,
+   "numInputRows": 469,
+   "inputRowsPerSecond": 93.7,
+   "processedRowsPerSecond": 1669.0,
+   "triggerExecution_ms": 280,
+   "addBatch_ms": 144
+  },
+  {
+   "batchId": 52,
+   "numInputRows": 425,
+   "inputRowsPerSecond": 85.0,
+   "processedRowsPerSecond": 1416.7,
+   "triggerExecution_ms": 300,
+   "addBatch_ms": 175
+  },
+  {
+   "batchId": 53,
+   "numInputRows": 427,
+   "inputRowsPerSecond": 85.4,
+   "processedRowsPerSecond": 1056.9,
+   "triggerExecution_ms": 404,
+   "addBatch_ms": 282
+  },
+  {
+   "batchId": 54,
+   "numInputRows": 467,
+   "inputRowsPerSecond": 93.4,
+   "processedRowsPerSecond": 1656.0,
+   "triggerExecution_ms": 282,
+   "addBatch_ms": 148
+  },
+  {
+   "batchId": 55,
+   "numInputRows": 433,
+   "inputRowsPerSecond": 86.6,
+   "processedRowsPerSecond": 1145.5,
+   "triggerExecution_ms": 378,
+   "addBatch_ms": 255
+  },
+  {
+   "batchId": 56,
+   "numInputRows": 406,
+   "inputRowsPerSecond": 81.2,
+   "processedRowsPerSecond": 828.6,
+   "triggerExecution_ms": 490,
+   "addBatch_ms": 361
+  },
+  {
+   "batchId": 57,
+   "numInputRows": 455,
+   "inputRowsPerSecond": 91.1,
+   "processedRowsPerSecond": 1188.0,
+   "triggerExecution_ms": 383,
+   "addBatch_ms": 244
+  },
+  {
+   "batchId": 58,
+   "numInputRows": 388,
+   "inputRowsPerSecond": 77.6,
+   "processedRowsPerSecond": 1405.8,
+   "triggerExecution_ms": 275,
+   "addBatch_ms": 144
+  },
+  {
+   "batchId": 59,
+   "numInputRows": 450,
+   "inputRowsPerSecond": 89.9,
+   "processedRowsPerSecond": 1666.7,
+   "triggerExecution_ms": 270,
+   "addBatch_ms": 131
+  },
+  {
+   "batchId": 60,
+   "numInputRows": 438,
+   "inputRowsPerSecond": 87.6,
+   "processedRowsPerSecond": 1646.6,
+   "triggerExecution_ms": 266,
+   "addBatch_ms": 128
+  },
+  {
+   "batchId": 61,
+   "numInputRows": 417,
+   "inputRowsPerSecond": 83.4,
+   "processedRowsPerSecond": 1094.5,
+   "triggerExecution_ms": 381,
+   "addBatch_ms": 243
+  },
+  {
+   "batchId": 62,
+   "numInputRows": 385,
+   "inputRowsPerSecond": 77.0,
+   "processedRowsPerSecond": 797.1,
+   "triggerExecution_ms": 483,
+   "addBatch_ms": 350
+  },
+  {
+   "batchId": 63,
+   "numInputRows": 401,
+   "inputRowsPerSecond": 80.2,
+   "processedRowsPerSecond": 1063.7,
+   "triggerExecution_ms": 377,
+   "addBatch_ms": 235
+  },
+  {
+   "batchId": 64,
+   "numInputRows": 406,
+   "inputRowsPerSecond": 81.2,
+   "processedRowsPerSecond": 1054.5,
+   "triggerExecution_ms": 385,
+   "addBatch_ms": 245
+  },
+  {
+   "batchId": 65,
+   "numInputRows": 401,
+   "inputRowsPerSecond": 80.2,
+   "processedRowsPerSecond": 968.6,
+   "triggerExecution_ms": 414,
+   "addBatch_ms": 269
+  },
+  {
+   "batchId": 66,
+   "numInputRows": 385,
+   "inputRowsPerSecond": 77.1,
+   "processedRowsPerSecond": 1360.4,
+   "triggerExecution_ms": 283,
+   "addBatch_ms": 143
+  },
+  {
+   "batchId": 67,
+   "numInputRows": 418,
+   "inputRowsPerSecond": 83.5,
+   "processedRowsPerSecond": 1531.1,
+   "triggerExecution_ms": 272,
+   "addBatch_ms": 132
+  },
+  {
+   "batchId": 68,
+   "numInputRows": 390,
+   "inputRowsPerSecond": 78.0,
+   "processedRowsPerSecond": 1029.0,
+   "triggerExecution_ms": 379,
+   "addBatch_ms": 241
+  },
+  {
+   "batchId": 69,
+   "numInputRows": 426,
+   "inputRowsPerSecond": 85.1,
+   "processedRowsPerSecond": 1626.0,
+   "triggerExecution_ms": 262,
+   "addBatch_ms": 130
+  },
+  {
+   "batchId": 70,
+   "numInputRows": 435,
+   "inputRowsPerSecond": 87.0,
+   "processedRowsPerSecond": 1129.9,
+   "triggerExecution_ms": 385,
+   "addBatch_ms": 234
+  },
+  {
+   "batchId": 71,
+   "numInputRows": 447,
+   "inputRowsPerSecond": 89.4,
+   "processedRowsPerSecond": 1655.6,
+   "triggerExecution_ms": 270,
+   "addBatch_ms": 129
+  },
+  {
+   "batchId": 72,
+   "numInputRows": 457,
+   "inputRowsPerSecond": 91.5,
+   "processedRowsPerSecond": 1171.8,
+   "triggerExecution_ms": 390,
+   "addBatch_ms": 257
+  },
+  {
+   "batchId": 73,
+   "numInputRows": 184,
+   "inputRowsPerSecond": 36.8,
+   "processedRowsPerSecond": 233.2,
+   "triggerExecution_ms": 789,
+   "addBatch_ms": 644
+  },
+  {
+   "batchId": 74,
+   "numInputRows": 0,
+   "inputRowsPerSecond": 0.0,
+   "processedRowsPerSecond": 0.0,
+   "triggerExecution_ms": 13,
+   "addBatch_ms": null
+  }
+ ],
+ "foreach_batch": [
+  {
+   "batch": 0,
+   "events": 0,
+   "distinct_pairs": 0,
+   "foreach_batch_s": 0.94
+  },
+  {
+   "batch": 1,
+   "events": 119,
+   "distinct_pairs": 14,
+   "foreach_batch_s": 0.99
+  },
+  {
+   "batch": 2,
+   "events": 323,
+   "distinct_pairs": 390,
+   "foreach_batch_s": 0.42
+  },
+  {
+   "batch": 3,
+   "events": 344,
+   "distinct_pairs": 144,
+   "foreach_batch_s": 0.31
+  },
+  {
+   "batch": 4,
+   "events": 389,
+   "distinct_pairs": 184,
+   "foreach_batch_s": 0.49
+  },
+  {
+   "batch": 5,
+   "events": 397,
+   "distinct_pairs": 178,
+   "foreach_batch_s": 0.28
+  },
+  {
+   "batch": 6,
+   "events": 421,
+   "distinct_pairs": 176,
+   "foreach_batch_s": 0.28
+  },
+  {
+   "batch": 7,
+   "events": 424,
+   "distinct_pairs": 230,
+   "foreach_batch_s": 0.21
+  },
+  {
+   "batch": 8,
+   "events": 411,
+   "distinct_pairs": 180,
+   "foreach_batch_s": 0.44
+  },
+  {
+   "batch": 9,
+   "events": 534,
+   "distinct_pairs": 296,
+   "foreach_batch_s": 0.28
+  },
+  {
+   "batch": 10,
+   "events": 514,
+   "distinct_pairs": 268,
+   "foreach_batch_s": 0.17
+  },
+  {
+   "batch": 11,
+   "events": 490,
+   "distinct_pairs": 202,
+   "foreach_batch_s": 0.25
+  },
+  {
+   "batch": 12,
+   "events": 508,
+   "distinct_pairs": 294,
+   "foreach_batch_s": 0.17
+  },
+  {
+   "batch": 13,
+   "events": 506,
+   "distinct_pairs": 220,
+   "foreach_batch_s": 0.15
+  },
+  {
+   "batch": 14,
+   "events": 529,
+   "distinct_pairs": 214,
+   "foreach_batch_s": 0.16
+  },
+  {
+   "batch": 15,
+   "events": 506,
+   "distinct_pairs": 292,
+   "foreach_batch_s": 0.16
+  },
+  {
+   "batch": 16,
+   "events": 478,
+   "distinct_pairs": 200,
+   "foreach_batch_s": 0.26
+  },
+  {
+   "batch": 17,
+   "events": 495,
+   "distinct_pairs": 278,
+   "foreach_batch_s": 0.15
+  },
+  {
+   "batch": 18,
+   "events": 512,
+   "distinct_pairs": 246,
+   "foreach_batch_s": 0.19
+  },
+  {
+   "batch": 19,
+   "events": 500,
+   "distinct_pairs": 300,
+   "foreach_batch_s": 0.16
+  },
+  {
+   "batch": 20,
+   "events": 604,
+   "distinct_pairs": 498,
+   "foreach_batch_s": 0.25
+  },
+  {
+   "batch": 21,
+   "events": 536,
+   "distinct_pairs": 280,
+   "foreach_batch_s": 0.24
+  },
+  {
+   "batch": 22,
+   "events": 509,
+   "distinct_pairs": 290,
+   "foreach_batch_s": 0.28
+  },
+  {
+   "batch": 23,
+   "events": 505,
+   "distinct_pairs": 218,
+   "foreach_batch_s": 0.15
+  },
+  {
+   "batch": 24,
+   "events": 516,
+   "distinct_pairs": 244,
+   "foreach_batch_s": 0.14
+  },
+  {
+   "batch": 25,
+   "events": 495,
+   "distinct_pairs": 300,
+   "foreach_batch_s": 0.14
+  },
+  {
+   "batch": 26,
+   "events": 530,
+   "distinct_pairs": 354,
+   "foreach_batch_s": 0.23
+  },
+  {
+   "batch": 27,
+   "events": 466,
+   "distinct_pairs": 224,
+   "foreach_batch_s": 0.33
+  },
+  {
+   "batch": 28,
+   "events": 501,
+   "distinct_pairs": 282,
+   "foreach_batch_s": 0.22
+  },
+  {
+   "batch": 29,
+   "events": 495,
+   "distinct_pairs": 334,
+   "foreach_batch_s": 0.27
+  },
+  {
+   "batch": 30,
+   "events": 536,
+   "distinct_pairs": 290,
+   "foreach_batch_s": 0.15
+  },
+  {
+   "batch": 31,
+   "events": 565,
+   "distinct_pairs": 694,
+   "foreach_batch_s": 0.14
+  },
+  {
+   "batch": 32,
+   "events": 532,
+   "distinct_pairs": 296,
+   "foreach_batch_s": 0.18
+  },
+  {
+   "batch": 33,
+   "events": 510,
+   "distinct_pairs": 310,
+   "foreach_batch_s": 0.15
+  },
+  {
+   "batch": 34,
+   "events": 487,
+   "distinct_pairs": 212,
+   "foreach_batch_s": 0.17
+  },
+  {
+   "batch": 35,
+   "events": 503,
+   "distinct_pairs": 288,
+   "foreach_batch_s": 0.14
+  },
+  {
+   "batch": 36,
+   "events": 496,
+   "distinct_pairs": 300,
+   "foreach_batch_s": 0.28
+  },
+  {
+   "batch": 37,
+   "events": 488,
+   "distinct_pairs": 254,
+   "foreach_batch_s": 0.16
+  },
+  {
+   "batch": 38,
+   "events": 493,
+   "distinct_pairs": 222,
+   "foreach_batch_s": 0.37
+  },
+  {
+   "batch": 39,
+   "events": 458,
+   "distinct_pairs": 208,
+   "foreach_batch_s": 0.14
+  },
+  {
+   "batch": 40,
+   "events": 480,
+   "distinct_pairs": 276,
+   "foreach_batch_s": 0.15
+  },
+  {
+   "batch": 41,
+   "events": 478,
+   "distinct_pairs": 286,
+   "foreach_batch_s": 0.14
+  },
+  {
+   "batch": 42,
+   "events": 448,
+   "distinct_pairs": 234,
+   "foreach_batch_s": 0.37
+  },
+  {
+   "batch": 43,
+   "events": 473,
+   "distinct_pairs": 190,
+   "foreach_batch_s": 0.35
+  },
+  {
+   "batch": 44,
+   "events": 491,
+   "distinct_pairs": 338,
+   "foreach_batch_s": 0.24
+  },
+  {
+   "batch": 45,
+   "events": 492,
+   "distinct_pairs": 252,
+   "foreach_batch_s": 0.16
+  },
+  {
+   "batch": 46,
+   "events": 505,
+   "distinct_pairs": 248,
+   "foreach_batch_s": 0.18
+  },
+  {
+   "batch": 47,
+   "events": 469,
+   "distinct_pairs": 266,
+   "foreach_batch_s": 0.15
+  },
+  {
+   "batch": 48,
+   "events": 526,
+   "distinct_pairs": 290,
+   "foreach_batch_s": 0.33
+  },
+  {
+   "batch": 49,
+   "events": 455,
+   "distinct_pairs": 250,
+   "foreach_batch_s": 0.14
+  },
+  {
+   "batch": 50,
+   "events": 449,
+   "distinct_pairs": 222,
+   "foreach_batch_s": 0.14
+  },
+  {
+   "batch": 51,
+   "events": 469,
+   "distinct_pairs": 258,
+   "foreach_batch_s": 0.14
+  },
+  {
+   "batch": 52,
+   "events": 425,
+   "distinct_pairs": 204,
+   "foreach_batch_s": 0.17
+  },
+  {
+   "batch": 53,
+   "events": 427,
+   "distinct_pairs": 208,
+   "foreach_batch_s": 0.24
+  },
+  {
+   "batch": 54,
+   "events": 467,
+   "distinct_pairs": 248,
+   "foreach_batch_s": 0.14
+  },
+  {
+   "batch": 55,
+   "events": 433,
+   "distinct_pairs": 208,
+   "foreach_batch_s": 0.25
+  },
+  {
+   "batch": 56,
+   "events": 406,
+   "distinct_pairs": 166,
+   "foreach_batch_s": 0.36
+  },
+  {
+   "batch": 57,
+   "events": 455,
+   "distinct_pairs": 260,
+   "foreach_batch_s": 0.24
+  },
+  {
+   "batch": 58,
+   "events": 388,
+   "distinct_pairs": 232,
+   "foreach_batch_s": 0.14
+  },
+  {
+   "batch": 59,
+   "events": 450,
+   "distinct_pairs": 262,
+   "foreach_batch_s": 0.13
+  },
+  {
+   "batch": 60,
+   "events": 438,
+   "distinct_pairs": 206,
+   "foreach_batch_s": 0.12
+  },
+  {
+   "batch": 61,
+   "events": 417,
+   "distinct_pairs": 272,
+   "foreach_batch_s": 0.24
+  },
+  {
+   "batch": 62,
+   "events": 385,
+   "distinct_pairs": 142,
+   "foreach_batch_s": 0.34
+  },
+  {
+   "batch": 63,
+   "events": 401,
+   "distinct_pairs": 224,
+   "foreach_batch_s": 0.23
+  },
+  {
+   "batch": 64,
+   "events": 406,
+   "distinct_pairs": 250,
+   "foreach_batch_s": 0.24
+  },
+  {
+   "batch": 65,
+   "events": 401,
+   "distinct_pairs": 204,
+   "foreach_batch_s": 0.26
+  },
+  {
+   "batch": 66,
+   "events": 385,
+   "distinct_pairs": 174,
+   "foreach_batch_s": 0.14
+  },
+  {
+   "batch": 67,
+   "events": 418,
+   "distinct_pairs": 240,
+   "foreach_batch_s": 0.13
+  },
+  {
+   "batch": 68,
+   "events": 390,
+   "distinct_pairs": 186,
+   "foreach_batch_s": 0.24
+  },
+  {
+   "batch": 69,
+   "events": 426,
+   "distinct_pairs": 238,
+   "foreach_batch_s": 0.13
+  },
+  {
+   "batch": 70,
+   "events": 435,
+   "distinct_pairs": 276,
+   "foreach_batch_s": 0.23
+  },
+  {
+   "batch": 71,
+   "events": 447,
+   "distinct_pairs": 220,
+   "foreach_batch_s": 0.12
+  },
+  {
+   "batch": 72,
+   "events": 457,
+   "distinct_pairs": 276,
+   "foreach_batch_s": 0.25
+  },
+  {
+   "batch": 73,
+   "events": 184,
+   "distinct_pairs": 96,
+   "foreach_batch_s": 0.64
+  }
+ ],
+ "summary": {
+  "batches_with_data": 73,
+  "total_input_rows": 33401,
+  "max_input_rows_per_s": 120.8,
+  "mean_processed_rows_per_s": 1316.7,
+  "median_trigger_ms": 377,
+  "max_trigger_ms": 1147
+ }
+}

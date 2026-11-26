@@ -1,0 +1,51 @@
+{
+ "matrix_sample_pct": 20,
+ "topk_neighbours": 20,
+ "history_aids_used": 10,
+ "popularity_top20": [
+  29735,
+  1460571,
+  1733943,
+  108125,
+  832192,
+  231487,
+  1502122,
+  166037,
+  1603001,
+  184976,
+  986164,
+  1083665,
+  554660,
+  673407,
+  322370,
+  756588,
+  1196256,
+  1236775,
+  95488,
+  332654
+ ],
+ "matrix_sessions": 2116689,
+ "matrix_raw_pairs": 224480678,
+ "matrix_distinct_pairs": 82637716,
+ "neighbour_rows": 19168885,
+ "items_with_neighbours": 1288962,
+ "t_matrix_s": 9.0,
+ "matrix_peak_rss_gib": 8.33,
+ "submission_rows_covis": 5351211,
+ "submission_rows_pop": 5351211,
+ "t_recs_s": 24.7,
+ "recall20_covis": {
+  "clicks": 0.47144,
+  "carts": 0.37543,
+  "orders": 0.57338,
+  "total": 0.5038
+ },
+ "recall20_popularity": {
+  "clicks": 0.00827,
+  "carts": 0.00648,
+  "orders": 0.00496,
+  "total": 0.00575
+ },
+ "t_total_s": 108.3,
+ "peak_rss_gib": 8.33
+}

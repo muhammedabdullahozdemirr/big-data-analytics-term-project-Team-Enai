@@ -1,0 +1,18 @@
+{
+ "engine": "pandas",
+ "pct": 5,
+ "status": "completed",
+ "phase": "groupby",
+ "events": 10830425,
+ "sessions": 644990,
+ "t_load_s": 0.3,
+ "events_after_cap": 6733910,
+ "t_cap_s": 3.9,
+ "raw_pairs": 68166568,
+ "t_join_s": 8.4,
+ "distinct_pairs": 28039358,
+ "t_compute_s": 13.1,
+ "peak_rss_gib_before_write": 5.94,
+ "t_total_s": 14.5,
+ "peak_rss_gib": 5.94
+}

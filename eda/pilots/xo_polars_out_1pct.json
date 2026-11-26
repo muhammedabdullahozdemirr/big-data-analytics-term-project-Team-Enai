@@ -1,0 +1,13 @@
+{
+ "pct": 1,
+ "sessions": 128998,
+ "events": 2167072,
+ "events_after_cap": 1345978,
+ "raw_pairs": 13585920,
+ "distinct_pairs": 6103496,
+ "pairs_per_session": 105.32,
+ "t_count_raw_s": 0.6,
+ "t_groupby_s": 0.4,
+ "t_total_s": 1.4,
+ "peak_rss_mb": 1303.0
+}

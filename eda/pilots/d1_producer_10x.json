@@ -1,0 +1,11 @@
+{
+ "speed": 10.0,
+ "hours": 1.0,
+ "events": 33401,
+ "sessions": 6303,
+ "data_span_s": 3599,
+ "wall_s": 359.9,
+ "produced_events_per_s": 92.8,
+ "nominal_target_events_per_s": 92.8,
+ "delivery_errors": 0
+}

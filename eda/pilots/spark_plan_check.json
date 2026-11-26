@@ -1,0 +1,68 @@
+{
+ "app_id": "local-1792524752940",
+ "pct": 10,
+ "wall_s": 18.9,
+ "raw_pairs": 136420196,
+ "distinct_pairs": 53012922,
+ "exchange_lines": [
+  "+- Exchange (21)",
+  "            :              +- Exchange (6)",
+  "                           +- ReusedExchange (12)",
+  "(6) Exchange",
+  "(12) ReusedExchange [Reuses operator id: 6]",
+  "(21) Exchange"
+ ],
+ "exchange_arguments": [
+  "hashpartitioning(session#0, 64), ENSURE_REQUIREMENTS, [plan_id=138]",
+  "hashpartitioning(aid#1, aid_b#8, 64), ENSURE_REQUIREMENTS, [plan_id=213]"
+ ],
+ "hash_aggregate_functions": [
+  "partial_count(1)",
+  "count(1)"
+ ],
+ "plan_file": "/Users/muhammedabdullahozdemir/Desktop/big data analtyics/term project/eda/pilots/spark_plan_10pct.txt",
+ "stages": {
+  "0": {
+   "name": "parquet at NativeMethodAccessorImpl.java:0",
+   "tasks": 1,
+   "shuffle_write_gb": 0.0,
+   "shuffle_read_gb": 0.0,
+   "median_task_ms": 226,
+   "max_task_ms": 226
+  },
+  "1": {
+   "name": "collect at /Users/muhammedabdullahozdemir/Desktop/",
+   "tasks": 13,
+   "shuffle_write_gb": 0.222,
+   "shuffle_read_gb": 0.0,
+   "median_task_ms": 4032,
+   "max_task_ms": 4464
+  },
+  "2": {
+   "name": "collect at /Users/muhammedabdullahozdemir/Desktop/",
+   "tasks": 64,
+   "shuffle_write_gb": 0.878,
+   "shuffle_read_gb": 0.444,
+   "median_task_ms": 965.5,
+   "max_task_ms": 2029
+  },
+  "3": {
+   "name": "collect at /Users/muhammedabdullahozdemir/Desktop/",
+   "tasks": 64,
+   "shuffle_write_gb": 0.0,
+   "shuffle_read_gb": 0.878,
+   "median_task_ms": 375.5,
+   "max_task_ms": 552
+  },
+  "4": {
+   "name": "collect at /Users/muhammedabdullahozdemir/Desktop/",
+   "tasks": 1,
+   "shuffle_write_gb": 0.0,
+   "shuffle_read_gb": 0.0,
+   "median_task_ms": 14,
+   "max_task_ms": 14
+  }
+ },
+ "total_shuffle_write_gb": 1.1,
+ "total_shuffle_read_gb": 1.321
+}

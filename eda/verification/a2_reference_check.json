@@ -1,0 +1,69 @@
+{
+ "sessions": 2000,
+ "seed": 42,
+ "events": 35607,
+ "ref_raw": 217840,
+ "polars_raw": 217840,
+ "ref_distinct": 105722,
+ "polars_distinct": 105722,
+ "pairs_only_in_reference": 0,
+ "pairs_only_in_polars": 0,
+ "pairs_with_different_count": 0,
+ "identical": true,
+ "example_pairs_ref": [
+  {
+   "aid_a": 4,
+   "aid_b": 217897,
+   "count": 2
+  },
+  {
+   "aid_a": 4,
+   "aid_b": 343148,
+   "count": 1
+  },
+  {
+   "aid_a": 4,
+   "aid_b": 446319,
+   "count": 1
+  },
+  {
+   "aid_a": 4,
+   "aid_b": 706794,
+   "count": 1
+  },
+  {
+   "aid_a": 4,
+   "aid_b": 726864,
+   "count": 2
+  }
+ ],
+ "example_pairs_polars": [
+  {
+   "aid_a": 4,
+   "aid_b": 217897,
+   "count": 2
+  },
+  {
+   "aid_a": 4,
+   "aid_b": 343148,
+   "count": 1
+  },
+  {
+   "aid_a": 4,
+   "aid_b": 446319,
+   "count": 1
+  },
+  {
+   "aid_a": 4,
+   "aid_b": 706794,
+   "count": 1
+  },
+  {
+   "aid_a": 4,
+   "aid_b": 726864,
+   "count": 2
+  }
+ ],
+ "t_reference_s": 0.3,
+ "examples_of_mismatch": []
+}

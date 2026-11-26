@@ -1,0 +1,86 @@
+{
+ "app_id": "local-1792519783062",
+ "pct": 50,
+ "master": "local[8]",
+ "salt": 0,
+ "shuffle_partitions": 64,
+ "driver_mem": "8g",
+ "raw_pairs": 680728350,
+ "distinct_pairs": 222003718,
+ "t_total_s": 88.6,
+ "t_compute_s": 84.2,
+ "t_startup_s": 4.5,
+ "shuffle_write_bytes": 4998167574,
+ "shuffle_read_bytes": 6100800355,
+ "shuffle_write_gb": 4.998,
+ "memory_bytes_spilled": 41909472736,
+ "disk_bytes_spilled": 4212094260,
+ "disk_spilled_gb": 4.212,
+ "jvm_peak_rss_gib": 8.4,
+ "stages": {
+  "0": {
+   "name": "parquet at NativeMethodAccessorImpl.java:0",
+   "tasks": 1,
+   "max_ms": 172,
+   "median_ms": 172,
+   "p90_ms": 172,
+   "max_over_median": 1.0,
+   "sum_ms": 172
+  },
+  "1": {
+   "name": "parquet at NativeMethodAccessorImpl.java:0",
+   "tasks": 13,
+   "max_ms": 6423,
+   "median_ms": 5140,
+   "p90_ms": 6149,
+   "max_over_median": 1.25,
+   "sum_ms": 56978
+  },
+  "2": {
+   "name": "parquet at NativeMethodAccessorImpl.java:0",
+   "tasks": 64,
+   "max_ms": 8404,
+   "median_ms": 6328.0,
+   "p90_ms": 7342,
+   "max_over_median": 1.33,
+   "sum_ms": 409502
+  },
+  "3": {
+   "name": "parquet at NativeMethodAccessorImpl.java:0",
+   "tasks": 64,
+   "max_ms": 3582,
+   "median_ms": 2679.5,
+   "p90_ms": 3547,
+   "max_over_median": 1.34,
+   "sum_ms": 176884
+  },
+  "4": {
+   "name": "parquet at NativeMethodAccessorImpl.java:0",
+   "tasks": 1,
+   "max_ms": 6,
+   "median_ms": 6,
+   "p90_ms": 6,
+   "max_over_median": 1.0,
+   "sum_ms": 6
+  },
+  "5": {
+   "name": "collect at /Users/muhammedabdullahozdemir/Desktop/big data a",
+   "tasks": 16,
+   "max_ms": 290,
+   "median_ms": 261.5,
+   "p90_ms": 289,
+   "max_over_median": 1.11,
+   "sum_ms": 4173
+  },
+  "6": {
+   "name": "collect at /Users/muhammedabdullahozdemir/Desktop/big data a",
+   "tasks": 1,
+   "max_ms": 10,
+   "median_ms": 10,
+   "p90_ms": 10,
+   "max_over_median": 1.0,
+   "sum_ms": 10
+  }
+ },
+ "event_log": "/Users/muhammedabdullahozdemir/data/otto/pilot_out/spark-events/local-1792519783062"
+}

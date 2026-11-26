@@ -1,0 +1,166 @@
+{
+ "trigger": "5 seconds",
+ "run_s": 90.0,
+ "progress": [
+  {
+   "batchId": 0,
+   "numInputRows": 0,
+   "inputRowsPerSecond": 0.0,
+   "processedRowsPerSecond": 0.0,
+   "triggerExecution_ms": 1867,
+   "addBatch_ms": 1115
+  },
+  {
+   "batchId": 1,
+   "numInputRows": 0,
+   "inputRowsPerSecond": 0.0,
+   "processedRowsPerSecond": 0.0,
+   "triggerExecution_ms": 15,
+   "addBatch_ms": null
+  },
+  {
+   "batchId": 1,
+   "numInputRows": 8078,
+   "inputRowsPerSecond": 1615.6,
+   "processedRowsPerSecond": 5892.0,
+   "triggerExecution_ms": 1371,
+   "addBatch_ms": 1200
+  },
+  {
+   "batchId": 2,
+   "numInputRows": 31402,
+   "inputRowsPerSecond": 6279.1,
+   "processedRowsPerSecond": 38109.2,
+   "triggerExecution_ms": 824,
+   "addBatch_ms": 670
+  },
+  {
+   "batchId": 3,
+   "numInputRows": 33774,
+   "inputRowsPerSecond": 6754.8,
+   "processedRowsPerSecond": 59045.5,
+   "triggerExecution_ms": 572,
+   "addBatch_ms": 439
+  },
+  {
+   "batchId": 4,
+   "numInputRows": 34494,
+   "inputRowsPerSecond": 6902.9,
+   "processedRowsPerSecond": 72466.4,
+   "triggerExecution_ms": 476,
+   "addBatch_ms": 341
+  },
+  {
+   "batchId": 5,
+   "numInputRows": 33683,
+   "inputRowsPerSecond": 6735.3,
+   "processedRowsPerSecond": 74851.1,
+   "triggerExecution_ms": 450,
+   "addBatch_ms": 312
+  },
+  {
+   "batchId": 6,
+   "numInputRows": 33618,
+   "inputRowsPerSecond": 6720.9,
+   "processedRowsPerSecond": 74706.7,
+   "triggerExecution_ms": 449,
+   "addBatch_ms": 305
+  },
+  {
+   "batchId": 7,
+   "numInputRows": 32793,
+   "inputRowsPerSecond": 6561.2,
+   "processedRowsPerSecond": 72231.3,
+   "triggerExecution_ms": 454,
+   "addBatch_ms": 302
+  },
+  {
+   "batchId": 8,
+   "numInputRows": 27276,
+   "inputRowsPerSecond": 5456.3,
+   "processedRowsPerSecond": 28382.9,
+   "triggerExecution_ms": 961,
+   "addBatch_ms": 797
+  },
+  {
+   "batchId": 9,
+   "numInputRows": 0,
+   "inputRowsPerSecond": 0.0,
+   "processedRowsPerSecond": 0.0,
+   "triggerExecution_ms": 16,
+   "addBatch_ms": null
+  },
+  {
+   "batchId": 9,
+   "numInputRows": 0,
+   "inputRowsPerSecond": 0.0,
+   "processedRowsPerSecond": 0.0,
+   "triggerExecution_ms": 8,
+   "addBatch_ms": null
+  }
+ ],
+ "foreach_batch": [
+  {
+   "batch": 0,
+   "events": 0,
+   "distinct_pairs": 0,
+   "foreach_batch_s": 0.87
+  },
+  {
+   "batch": 1,
+   "events": 8078,
+   "distinct_pairs": 11872,
+   "foreach_batch_s": 1.19
+  },
+  {
+   "batch": 2,
+   "events": 31402,
+   "distinct_pairs": 81016,
+   "foreach_batch_s": 0.66
+  },
+  {
+   "batch": 3,
+   "events": 33774,
+   "distinct_pairs": 90156,
+   "foreach_batch_s": 0.43
+  },
+  {
+   "batch": 4,
+   "events": 34494,
+   "distinct_pairs": 92398,
+   "foreach_batch_s": 0.33
+  },
+  {
+   "batch": 5,
+   "events": 33683,
+   "distinct_pairs": 88170,
+   "foreach_batch_s": 0.31
+  },
+  {
+   "batch": 6,
+   "events": 33618,
+   "distinct_pairs": 89598,
+   "foreach_batch_s": 0.3
+  },
+  {
+   "batch": 7,
+   "events": 32793,
+   "distinct_pairs": 87530,
+   "foreach_batch_s": 0.3
+  },
+  {
+   "batch": 8,
+   "events": 27276,
+   "distinct_pairs": 65774,
+   "foreach_batch_s": 0.79
+  }
+ ],
+ "summary": {
+  "batches_with_data": 8,
+  "total_input_rows": 235118,
+  "max_input_rows_per_s": 6902.9,
+  "mean_processed_rows_per_s": 53210.6,
+  "median_trigger_ms": 572,
+  "max_trigger_ms": 1371
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "spark_rows": 28039358,
+ "polars_rows": 28039358,
+ "spark_sum": 68166568,
+ "polars_sum": 68166568,
+ "mismatching_rows": 0,
+ "identical": true,
+ "mismatch_examples": []
+}

@@ -1,0 +1,20 @@
+{
+ "run1": {
+  "raw_pairs": 136420196,
+  "distinct_pairs": 53012922,
+  "rows": 53012922,
+  "sum_counts": 136420196,
+  "sha256_sorted_table": "9c1c75ec02e03b1472d1e60a2a010dc998c46af7b6d2b6f9a5f2d8dde2f83b89",
+  "t_total_s": 7.3
+ },
+ "run2": {
+  "raw_pairs": 136420196,
+  "distinct_pairs": 53012922,
+  "rows": 53012922,
+  "sum_counts": 136420196,
+  "sha256_sorted_table": "9c1c75ec02e03b1472d1e60a2a010dc998c46af7b6d2b6f9a5f2d8dde2f83b89",
+  "t_total_s": 7.1
+ },
+ "identical_frames": true,
+ "identical_hash": true
+}

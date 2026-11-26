@@ -1,0 +1,61 @@
+{
+ "basic": {
+  "events": 216716096,
+  "sessions": 12899779,
+  "aids": 1855603,
+  "ts_min": 1659304800,
+  "ts_max": 1661723999,
+  "ts_min_iso": "2022-08-01 01:00:00+03",
+  "ts_max_iso": "2022-08-29 00:59:59+03"
+ },
+ "types": {
+  "carts": {
+   "count": 16896191,
+   "share": 0.07796
+  },
+  "clicks": {
+   "count": 194720954,
+   "share": 0.89851
+  },
+  "orders": {
+   "count": 5098951,
+   "share": 0.02353
+  }
+ },
+ "session_len": {
+  "mean": 16.8,
+  "median": 6.0,
+  "p90": 39.0,
+  "p99": 176.0,
+  "max": 500,
+  "share_gt_30": 0.1301,
+  "events_beyond_30_share": 0.3784,
+  "sessions_len_1": 0
+ },
+ "item_pop": {
+  "top1pct_share": 0.3821,
+  "top5pct_share": 0.6425,
+  "top10pct_share": 0.757,
+  "top100_share": 0.0249,
+  "max": 129004,
+  "median": 20.0,
+  "p90": 183.0,
+  "p99": 1678.0,
+  "mean": 116.79,
+  "items": 1855603
+ },
+ "time": {
+  "days": 28,
+  "daily_mean": 7739860.6,
+  "daily_min": 6533841,
+  "daily_max": 10525036,
+  "hourly_mean": 322494.2,
+  "hourly_max": 739156,
+  "eps_mean_over_span": 89.58,
+  "eps_peak_hour_avg": 205.32,
+  "eps_peak_minute_avg": 223.65,
+  "eps_peak_second": 549,
+  "eps_p99_second": 201.0
+ },
+ "elapsed_s": 9.2
+}

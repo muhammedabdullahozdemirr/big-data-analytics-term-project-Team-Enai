@@ -1,0 +1,13 @@
+{
+ "window": "busiest",
+ "window_start_ts": 1661713200,
+ "speed": 100.0,
+ "hours": 1.0,
+ "events": 235118,
+ "sessions": 44727,
+ "data_span_s": 3599,
+ "wall_s": 36.0,
+ "produced_events_per_s": 6527.7,
+ "nominal_target_events_per_s": 6531.1,
+ "delivery_errors": 0
+}

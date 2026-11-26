@@ -1,0 +1,771 @@
+{
+ "n_claims": 85,
+ "n_mismatch": 10,
+ "claims": [
+  {
+   "section": "\u00a71",
+   "claim": "train JSONL 11.31 GB",
+   "report_value": 11.31,
+   "remeasured": 11.31,
+   "source": "unzip -l (bytes 11307535945)",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a71",
+   "claim": "train Parquet 1.56 GB (original, without idx)",
+   "report_value": 1.56,
+   "remeasured": 1.56,
+   "source": "ls at first conversion (1555416656 B); current file with idx column",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a71",
+   "claim": "train Parquet with idx column (current file)",
+   "report_value": 1.56,
+   "remeasured": 1.61,
+   "source": "os.path.getsize train.parquet (now includes idx)",
+   "kind": "measured",
+   "status": "MISMATCH"
+  },
+  {
+   "section": "\u00a71",
+   "claim": "test JSONL 0.40 GB / Parquet 0.05 GB",
+   "report_value": 0.4,
+   "remeasured": 0.4,
+   "source": "unzip -l",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a71",
+   "claim": "train events 216,716,096",
+   "report_value": 216716096,
+   "remeasured": 216716096,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a71",
+   "claim": "train sessions 12,899,779",
+   "report_value": 12899779,
+   "remeasured": 12899779,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a71",
+   "claim": "conversion 130 s (first run); reconversion with idx",
+   "report_value": 130,
+   "remeasured": 132.4,
+   "source": "reconvert_log.txt (second run 132.4 s; first run 130.2 s from /usr/bin/time)",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a72",
+   "claim": "distinct items 1,855,603",
+   "report_value": 1855603,
+   "remeasured": 1855603,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a72",
+   "claim": "clicks count",
+   "report_value": 194720954,
+   "remeasured": 194720954,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a72",
+   "claim": "carts count",
+   "report_value": 16896191,
+   "remeasured": 16896191,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a72",
+   "claim": "orders count",
+   "report_value": 5098951,
+   "remeasured": 5098951,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a72",
+   "claim": "clicks share 89.85 %",
+   "report_value": 89.85,
+   "remeasured": 89.85,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a72",
+   "claim": "carts share 7.80 %",
+   "report_value": 7.8,
+   "remeasured": 7.8,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a72",
+   "claim": "orders share 2.35 %",
+   "report_value": 2.35,
+   "remeasured": 2.35,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a72",
+   "claim": "span 28 days, ts_min 1659304800 = 2022-08-01 00:00 CEST",
+   "report_value": "2022-08-01 00:00",
+   "remeasured": "2022-08-01 00:00",
+   "source": "a1_duckdb_train.json ts_min",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a72",
+   "claim": "ts_max = 2022-08-28 23:59 CEST",
+   "report_value": "2022-08-28 23:59",
+   "remeasured": "2022-08-28 23:59",
+   "source": "a1_duckdb_train.json ts_max",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a72",
+   "claim": "README official counts match (events/sessions/items)",
+   "report_value": "216716096/12899779/1855603",
+   "remeasured": "216716096/12899779/1855603",
+   "source": "sources.md (README Dataset Statistics)",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a73",
+   "claim": "session length mean",
+   "report_value": 16.8,
+   "remeasured": 16.8,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a73",
+   "claim": "session length median",
+   "report_value": 6,
+   "remeasured": 6.0,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a73",
+   "claim": "session length p90",
+   "report_value": 39,
+   "remeasured": 39.0,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a73",
+   "claim": "session length p99",
+   "report_value": 176,
+   "remeasured": 176.0,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a73",
+   "claim": "session length max",
+   "report_value": 500,
+   "remeasured": 500,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a73",
+   "claim": "sessions > 30 events 13.0 %",
+   "report_value": 13.0,
+   "remeasured": 13.0,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a73",
+   "claim": "events beyond 30-cap 37.8 %",
+   "report_value": 37.8,
+   "remeasured": 37.8,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a73",
+   "claim": "30\u00d729 = 870 ordered pairs max per session",
+   "report_value": 870,
+   "remeasured": 870,
+   "source": "arithmetic",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a74",
+   "claim": "events per item mean",
+   "report_value": 116.8,
+   "remeasured": 116.79,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a74",
+   "claim": "events per item median",
+   "report_value": 20,
+   "remeasured": 20.0,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a74",
+   "claim": "events per item p90",
+   "report_value": 183,
+   "remeasured": 183.0,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a74",
+   "claim": "events per item p99",
+   "report_value": 1678,
+   "remeasured": 1678.0,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a74",
+   "claim": "events per item max",
+   "report_value": 129004,
+   "remeasured": 129004,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a74",
+   "claim": "top 1 % items share 38.2 %",
+   "report_value": 38.2,
+   "remeasured": 38.2,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a74",
+   "claim": "top 5 % share 64.3 %",
+   "report_value": 64.3,
+   "remeasured": 64.2,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "MISMATCH"
+  },
+  {
+   "section": "\u00a74",
+   "claim": "top 10 % share 75.7 %",
+   "report_value": 75.7,
+   "remeasured": 75.7,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a74",
+   "claim": "top 100 items 2.5 %",
+   "report_value": 2.5,
+   "remeasured": 2.5,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a74",
+   "claim": "items with \u22645 events 5.7 %",
+   "report_value": 5.7,
+   "remeasured": 5.7,
+   "source": "stats_train.json (Polars only, not re-derived in DuckDB)",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a74",
+   "claim": "'18.5 K most popular items' = 1 % of items",
+   "report_value": 18500,
+   "remeasured": 18556,
+   "source": "arithmetic 1 % \u00d7 1,855,603 = 18,556",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a75",
+   "claim": "daily mean 7.74 M",
+   "report_value": 7.74,
+   "remeasured": 7.74,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a75",
+   "claim": "daily min 6.53 M",
+   "report_value": 6.53,
+   "remeasured": 6.53,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a75",
+   "claim": "daily max 10.53 M",
+   "report_value": 10.53,
+   "remeasured": 10.53,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a75",
+   "claim": "peak day is 2022-08-14 and it is a Sunday",
+   "report_value": "2022-08-14 Sunday",
+   "remeasured": "2022-08-14 Sunday",
+   "source": "stats_train.json daily list + calendar",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a75",
+   "claim": "hourly mean 322 K",
+   "report_value": 322,
+   "remeasured": 322,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a75",
+   "claim": "hourly max 739 K",
+   "report_value": 739,
+   "remeasured": 739,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a75",
+   "claim": "mean events/s 89.6",
+   "report_value": 89.6,
+   "remeasured": 89.6,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a75",
+   "claim": "busiest hour 205 events/s",
+   "report_value": 205,
+   "remeasured": 205,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a75",
+   "claim": "busiest minute 224 events/s",
+   "report_value": 224,
+   "remeasured": 224,
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a75",
+   "claim": "p99 second 201 / max second 549",
+   "report_value": "201/549",
+   "remeasured": "201/549",
+   "source": "a1_duckdb_train.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a75",
+   "claim": "night floor \u2248 10 events/s (min hour-of-day average)",
+   "report_value": 10,
+   "remeasured": 11,
+   "source": "stats_train.json hour_of_day_cest / 28 days / 3600",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a75",
+   "claim": "evening peak \u2248 150\u2013205 events/s (max hour-of-day average)",
+   "report_value": "150-205",
+   "remeasured": "164 (28-day average of busiest hour-of-day; 205 is the single busiest hour)",
+   "source": "stats_train.json hour_of_day_cest",
+   "kind": "measured",
+   "status": "MISMATCH"
+  },
+  {
+   "section": "\u00a75 Kafka",
+   "claim": "100\u00d7 replay of 28 days = 6.7",
+   "report_value": 6.7,
+   "remeasured": 6.72,
+   "source": "arithmetic 28\u00b724/100 h",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a75 Kafka",
+   "claim": "100\u00d7 replay of 7 days = 1.7",
+   "report_value": 1.7,
+   "remeasured": 1.68,
+   "source": "arithmetic 7\u00b724/100 h",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a75 Kafka",
+   "claim": "1000\u00d7 replay of 28 days = 40 min",
+   "report_value": 0.6666666666666666,
+   "remeasured": 0.67,
+   "source": "arithmetic 28\u00b724/1000 h",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a75 Kafka",
+   "claim": "1000\u00d7 replay of 7 days = 10 min",
+   "report_value": 0.16666666666666666,
+   "remeasured": 0.168,
+   "source": "arithmetic 7\u00b724/1000 h",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a75 Kafka",
+   "claim": "100\u00d7 avg rate 9.0 K/s",
+   "report_value": 9.0,
+   "remeasured": 8.96,
+   "source": "arithmetic 89.58\u00d7100",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a75 Kafka",
+   "claim": "100\u00d7 peak rate 54.9 K/s",
+   "report_value": 54.9,
+   "remeasured": 54.9,
+   "source": "arithmetic 549\u00d7100",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a75 Kafka",
+   "claim": "1000\u00d7 avg 89.6 K/s, peak 549 K/s",
+   "report_value": "89.6/549",
+   "remeasured": "90/549",
+   "source": "arithmetic",
+   "kind": "measured",
+   "status": "MISMATCH"
+  },
+  {
+   "section": "\u00a75 Kafka",
+   "claim": "24 h window at 100\u00d7 = 14.4 min",
+   "report_value": 14.4,
+   "remeasured": 14.4,
+   "source": "arithmetic",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a75 Kafka",
+   "claim": "28-day log = 2,419,200 s; week = 604,800 s",
+   "report_value": "2419200/604800",
+   "remeasured": "2419200/604800",
+   "source": "arithmetic",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a76",
+   "claim": "1 % raw pairs",
+   "report_value": 13585918,
+   "remeasured": 13585918,
+   "source": "covis_train_1.json (same file, pre-determinism run)",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a76",
+   "claim": "5 % raw pairs",
+   "report_value": 68166540,
+   "remeasured": 68166540,
+   "source": "covis_train_5.json (same file, pre-determinism run)",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a76",
+   "claim": "10 % raw pairs",
+   "report_value": 136420206,
+   "remeasured": 136420206,
+   "source": "covis_train_10.json (same file, pre-determinism run)",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a76",
+   "claim": "25 % raw pairs",
+   "report_value": 340473724,
+   "remeasured": 340473724,
+   "source": "covis_train_25.json (same file, pre-determinism run)",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a76",
+   "claim": "10 % raw pairs after deterministic tie-break",
+   "report_value": 136420206,
+   "remeasured": 136420196,
+   "source": "s0_determinism.json (differs by ties)",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a76",
+   "claim": "10 % distinct pairs after deterministic tie-break",
+   "report_value": 53012168,
+   "remeasured": 53012922,
+   "source": "s0_determinism.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a76",
+   "claim": "50 % wall time 247.1 s = mean(247.2, 247.1)",
+   "report_value": 247.1,
+   "remeasured": 247.1,
+   "source": "covis_train_50_rerun{1,2}.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a76",
+   "claim": "50 % peak RSS 7.7 GB = mean(6.9, 8.5)",
+   "report_value": 7.7,
+   "remeasured": 7.5,
+   "source": "covis_train_50_rerun{1,2}.json (ru_maxrss, MiB\u2192GiB; report labels it GB)",
+   "kind": "measured",
+   "status": "MISMATCH"
+  },
+  {
+   "section": "\u00a76",
+   "claim": "pairs/session 105.6 constant",
+   "report_value": 105.6,
+   "remeasured": 105.57,
+   "source": "covis_extrapolation.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a76 estimate",
+   "claim": "raw pairs full \u2248 1.36 B (estimate)",
+   "report_value": 1.36,
+   "remeasured": 1.36,
+   "source": "covis_extrapolation.json",
+   "kind": "estimate",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a76 estimate",
+   "claim": "distinct pairs full \u2248 0.41\u20130.43 B (estimate)",
+   "report_value": "0.41-0.43",
+   "remeasured": "0.41-0.43",
+   "source": "covis_extrapolation.json",
+   "kind": "estimate",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a76 estimate",
+   "claim": "exponent 0.92 / 0.88",
+   "report_value": "0.92/0.88",
+   "remeasured": "0.92/0.88",
+   "source": "covis_extrapolation.json",
+   "kind": "estimate",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a76 estimate",
+   "claim": "raw 8 B/pair = 10.9 GB",
+   "report_value": 10.9,
+   "remeasured": 10.9,
+   "source": "covis_extrapolation.json",
+   "kind": "estimate",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a76 estimate",
+   "claim": "raw 12 B/pair = 16.3 GB",
+   "report_value": 16.3,
+   "remeasured": 16.3,
+   "source": "covis_extrapolation.json",
+   "kind": "estimate",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a76 estimate",
+   "claim": "raw 24 B/pair \u2248 33 GB",
+   "report_value": 33,
+   "remeasured": 33,
+   "source": "covis_extrapolation.json",
+   "kind": "estimate",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a76 estimate",
+   "claim": "distinct 12 B = 5.2 GB",
+   "report_value": 5.2,
+   "remeasured": 5.2,
+   "source": "covis_extrapolation.json",
+   "kind": "estimate",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a76 estimate",
+   "claim": "'7\u201320\u00d7 the input' (10.9\u201332.7 GB / 1.56 GB)",
+   "report_value": "7-20",
+   "remeasured": "7-21",
+   "source": "arithmetic",
+   "kind": "estimate",
+   "status": "MISMATCH"
+  },
+  {
+   "section": "\u00a77",
+   "claim": "25 % wall 18.5 s / peak 8.3 GB",
+   "report_value": "18.5/8.3",
+   "remeasured": "18.5/8.1",
+   "source": "covis_train_25.json",
+   "kind": "measured",
+   "status": "MISMATCH"
+  },
+  {
+   "section": "\u00a77",
+   "claim": "25\u219250 % slowdown 13.4\u00d7",
+   "report_value": 13.4,
+   "remeasured": 13.4,
+   "source": "covis_extrapolation.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a77 estimate",
+   "claim": "linear-fit 100 % \u2248 73 s (estimate)",
+   "report_value": 73,
+   "remeasured": 73.0,
+   "source": "covis_extrapolation.json",
+   "kind": "estimate",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a77",
+   "claim": "50 % throughput 2.8 M pairs/s",
+   "report_value": 2.8,
+   "remeasured": 2.8,
+   "source": "covis_train_50.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a71b",
+   "claim": "local train sessions/events",
+   "report_value": "10584517/163441169",
+   "remeasured": "10584517/163441169",
+   "source": "local_split_stats.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a71b",
+   "claim": "local test_full sessions/events",
+   "report_value": "1783737/15160611",
+   "remeasured": "1783737/15160611",
+   "source": "local_split_stats.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a71b",
+   "claim": "local test truncated events 7,580,968",
+   "report_value": 7580968,
+   "remeasured": 7580968,
+   "source": "local_split_stats.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a71b",
+   "claim": "labels: 1.74 M click / 301 K cart sessions (570 K aids) / 150 K order sessions (312 K aids)",
+   "report_value": "1737968/301057/569697/150179/311649",
+   "remeasured": "1737968/301057/569697/150179/311649",
+   "source": "local_split_stats.json",
+   "kind": "measured",
+   "status": "verified"
+  },
+  {
+   "section": "\u00a71b",
+   "claim": "split run 34 min, 9.2 GB RSS",
+   "report_value": "34 min / 9.2 GB",
+   "remeasured": "34.1 min / 9.2 GB (8.6 GiB)",
+   "source": "/usr/bin/time -l output of testset.py (2046.87 real, 9224454144 maxrss)",
+   "kind": "measured",
+   "status": "MISMATCH"
+  },
+  {
+   "section": "\u00a71b",
+   "claim": "local test \u2248 2\u00d7 Kaggle test week (15.2 M vs 6.9 M)",
+   "report_value": 2,
+   "remeasured": 2.2,
+   "source": "local_split_stats.json / stats_test.json",
+   "kind": "measured",
+   "status": "MISMATCH"
+  },
+  {
+   "section": "\u00a71b",
+   "claim": "train_sessions JSONL 9.55 GB / Parquet 1.16 GB (pre-idx)",
+   "report_value": "9.55/1.16",
+   "remeasured": "9.55/1.2 (Parquet now with idx)",
+   "source": "os.path.getsize",
+   "kind": "measured",
+   "status": "MISMATCH"
+  }
+ ]
+}
