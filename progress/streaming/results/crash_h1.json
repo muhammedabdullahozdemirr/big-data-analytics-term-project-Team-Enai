@@ -1,0 +1,63 @@
+{
+ "run": "h1_crash",
+ "topic": "otto_h1_crash3",
+ "hours": 1.0,
+ "session_mod_lt": 100,
+ "speed": 100.0,
+ "kill": {
+  "signal": "SIGKILL to the whole process group (python driver, JVM, python workers)",
+  "exit_code": -9,
+  "batches_committed": 3,
+  "last_committed_batch": 2,
+  "events_consumed_by_committed_batches": 14186,
+  "batches_planned_not_committed": [
+   3
+  ],
+  "delta_dirs_before_restart": 4,
+  "uncommitted_delta_before_restart": {
+   "3": {
+    "dir_exists": true,
+    "write_complete": true,
+    "pairs": 62262
+   }
+  }
+ },
+ "after_restart": {
+  "first_batch_after_restart": 3,
+  "first_batch_input_rows": 4995,
+  "batches_reprocessed": [
+   3
+  ],
+  "reprocessed_offsets_unchanged": true,
+  "reprocessed_delta_after_restart": {
+   "3": {
+    "dir_exists": true,
+    "write_complete": true,
+    "pairs": 62262
+   }
+  },
+  "last_committed_batch": 7,
+  "delta_dirs": 8,
+  "delta_batch_ids_are_0_to_last_committed": true,
+  "input_rows_after_restart": 19215,
+  "input_rows_before_plus_after": 33401,
+  "events_in_slice": 33401,
+  "rows_dropped_by_watermark_after_restart": 0,
+  "pairs_total": 395332,
+  "distinct_keys": 186562,
+  "pairs_total_if_sink_appended_instead_of_overwriting": 457594
+ },
+ "vs_uninterrupted_run": {
+  "run": "h1_single",
+  "compared_on": [
+   "aid_a",
+   "aid_b"
+  ],
+  "rows": 186562,
+  "rows_base": 186562,
+  "pairs": 395332,
+  "pairs_base": 395332,
+  "rows_differing": 0,
+  "equal": true
+ }
+}
