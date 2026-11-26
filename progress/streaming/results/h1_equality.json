@@ -11,7 +11,7 @@
  },
  "rule": "sliding: i = max(0, j-30) .. j-1, ts_j - ts_i <= 86400, aid_i != aid_j, both ordered pairs",
  "reference": {
-  "impl": "ref_sliding.py (pure Python)",
+  "impl": "progress/freshness/sliding.py pair_counts (Polars)",
   "pairs_total": 395332,
   "distinct_keys": 186562
  },
@@ -60,6 +60,20 @@
    "keys_only_in_streaming": 0,
    "equal": true
   }
+ },
+ "reference_check": {
+  "python": {
+   "impl": "progress/streaming/ref_sliding.py (pure Python)",
+   "pairs_total": 395332,
+   "distinct_keys": 186562
+  },
+  "polars": {
+   "impl": "progress/freshness/sliding.py pair_counts (Polars)",
+   "pairs_total": 395332,
+   "distinct_keys": 186562
+  },
+  "keys_differing": 0,
+  "equal": true
  },
  "all_equal": true
 }
