@@ -1,0 +1,163 @@
+{
+ "variant": "hourly_alpha10",
+ "interval_s": 3600,
+ "matrix_sample": "session % 100 < 20",
+ "pair_rule": "sliding",
+ "base": "base_counts_20pct.parquet",
+ "alpha": 10,
+ "score": "base count + alpha * test-week count",
+ "eval_sessions": "all",
+ "n_snapshots": 168,
+ "snapshots_used": 168,
+ "pred_sessions": 1783737,
+ "leakage_check": {
+  "sessions_checked": 1783737,
+  "violations": 0,
+  "min_margin_s": 1
+ },
+ "recall20": {
+  "clicks": 0.47129,
+  "carts": 0.37405,
+  "orders": 0.5738,
+  "total": 0.50362
+ },
+ "hits": {
+  "clicks": 819089,
+  "carts": 211752,
+  "orders": 178396
+ },
+ "labels": {
+  "clicks": 1737968,
+  "carts": 566105,
+  "orders": 310905
+ },
+ "by_day": {
+  "0": {
+   "recall20": {
+    "clicks": 0.46844,
+    "carts": 0.37602,
+    "orders": 0.57034,
+    "total": 0.50185
+   },
+   "hits": {
+    "clicks": 112371,
+    "carts": 28956,
+    "orders": 25403
+   },
+   "labels": {
+    "clicks": 239885,
+    "carts": 77007,
+    "orders": 44540
+   }
+  },
+  "1": {
+   "recall20": {
+    "clicks": 0.47533,
+    "carts": 0.38687,
+    "orders": 0.57368,
+    "total": 0.5078
+   },
+   "hits": {
+    "clicks": 116828,
+    "carts": 30512,
+    "orders": 23923
+   },
+   "labels": {
+    "clicks": 245781,
+    "carts": 78869,
+    "orders": 41701
+   }
+  },
+  "2": {
+   "recall20": {
+    "clicks": 0.47617,
+    "carts": 0.38513,
+    "orders": 0.57433,
+    "total": 0.50776
+   },
+   "hits": {
+    "clicks": 114165,
+    "carts": 29908,
+    "orders": 23879
+   },
+   "labels": {
+    "clicks": 239756,
+    "carts": 77656,
+    "orders": 41577
+   }
+  },
+  "3": {
+   "recall20": {
+    "clicks": 0.47503,
+    "carts": 0.37733,
+    "orders": 0.58823,
+    "total": 0.51364
+   },
+   "hits": {
+    "clicks": 110188,
+    "carts": 26497,
+    "orders": 21641
+   },
+   "labels": {
+    "clicks": 231959,
+    "carts": 70223,
+    "orders": 36790
+   }
+  },
+  "4": {
+   "recall20": {
+    "clicks": 0.46826,
+    "carts": 0.36582,
+    "orders": 0.57832,
+    "total": 0.50356
+   },
+   "hits": {
+    "clicks": 106431,
+    "carts": 27342,
+    "orders": 22592
+   },
+   "labels": {
+    "clicks": 227289,
+    "carts": 74742,
+    "orders": 39065
+   }
+  },
+  "5": {
+   "recall20": {
+    "clicks": 0.46905,
+    "carts": 0.36257,
+    "orders": 0.5713,
+    "total": 0.49846
+   },
+   "hits": {
+    "clicks": 114430,
+    "carts": 29438,
+    "orders": 25404
+   },
+   "labels": {
+    "clicks": 243963,
+    "carts": 81193,
+    "orders": 44467
+   }
+  },
+  "6": {
+   "recall20": {
+    "clicks": 0.4677,
+    "carts": 0.36742,
+    "orders": 0.56646,
+    "total": 0.49687
+   },
+   "hits": {
+    "clicks": 144676,
+    "carts": 39099,
+    "orders": 35554
+   },
+   "labels": {
+    "clicks": 309335,
+    "carts": 106415,
+    "orders": 62765
+   }
+  }
+ },
+ "peak_rss_gib": 3.99
+}

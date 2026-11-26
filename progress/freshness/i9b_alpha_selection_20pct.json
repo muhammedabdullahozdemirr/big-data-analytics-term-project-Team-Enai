@@ -1,0 +1,110 @@
+{
+ "rule": "alpha chosen by weighted Recall@20 on days 0-2 only; days 3-6 reported for the chosen alpha and alpha=1",
+ "interval_s": 3600,
+ "matrix_sample": "session % 100 < 20",
+ "candidates": [
+  1,
+  2,
+  5,
+  10
+ ],
+ "dev_days_0_2": {
+  "1": {
+   "clicks": 0.47582,
+   "carts": 0.38475,
+   "orders": 0.5729,
+   "total": 0.50675
+  },
+  "2": {
+   "clicks": 0.47634,
+   "carts": 0.38502,
+   "orders": 0.57317,
+   "total": 0.50704
+  },
+  "5": {
+   "clicks": 0.47587,
+   "carts": 0.38479,
+   "orders": 0.57353,
+   "total": 0.50714
+  },
+  "10": {
+   "clicks": 0.47333,
+   "carts": 0.38271,
+   "orders": 0.57273,
+   "total": 0.50578
+  }
+ },
+ "chosen_alpha": 5,
+ "holdout_days_3_6": {
+  "alpha_1": {
+   "clicks": 0.47597,
+   "carts": 0.37271,
+   "orders": 0.5763,
+   "total": 0.50519
+  },
+  "alpha_5": {
+   "clicks": 0.47528,
+   "carts": 0.37182,
+   "orders": 0.57668,
+   "total": 0.50508
+  }
+ },
+ "holdout_by_day": {
+  "3": {
+   "alpha_1": {
+    "clicks": 0.47946,
+    "carts": 0.38208,
+    "orders": 0.59079,
+    "total": 0.51704
+   },
+   "alpha_5": {
+    "clicks": 0.47927,
+    "carts": 0.38097,
+    "orders": 0.59073,
+    "total": 0.51666
+   }
+  },
+  "4": {
+   "alpha_1": {
+    "clicks": 0.47442,
+    "carts": 0.37057,
+    "orders": 0.58006,
+    "total": 0.50665
+   },
+   "alpha_5": {
+    "clicks": 0.4738,
+    "carts": 0.36969,
+    "orders": 0.58006,
+    "total": 0.50632
+   }
+  },
+  "5": {
+   "alpha_1": {
+    "clicks": 0.47554,
+    "carts": 0.36726,
+    "orders": 0.57335,
+    "total": 0.50174
+   },
+   "alpha_5": {
+    "clicks": 0.4745,
+    "carts": 0.36639,
+    "orders": 0.57344,
+    "total": 0.50143
+   }
+  },
+  "6": {
+   "alpha_1": {
+    "clicks": 0.47483,
+    "carts": 0.37217,
+    "orders": 0.56756,
+    "total": 0.49967
+   },
+   "alpha_5": {
+    "clicks": 0.474,
+    "carts": 0.37142,
+    "orders": 0.56863,
+    "total": 0.5
+   }
+  }
+ }
+}
