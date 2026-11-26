@@ -11,13 +11,14 @@ def n_snapshots(interval):
     return -(-WEEK // interval) if interval else 1
 
 
-def iter_snapshots(split, base_path, base_stats_path, interval, pct, n_snap=None):
+def iter_snapshots(split, base_path, base_stats_path, interval, pct, n_snap=None, alpha=1):
     """Yield snapshots S_k at t_k = T0 + k * interval as dicts: t_k, max_t_avail, top, new_raw_pairs, touched_items.
 
-    S_k = base counts + sliding pairs of the sampled test-week sessions with t_avail < t_k.
+    S_k = base counts + alpha * sliding pairs of the sampled test-week sessions with t_avail < t_k (alpha: positive int).
     Only items that got new pairs in [t_k - interval, t_k) are re-ranked: their top-20 can only contain
     base top-20 rows or pairs that received test-week counts.
     """
+    assert isinstance(alpha, int) and alpha >= 1
     bs = json.load(open(base_stats_path))
     assert bs["sample"] == f"session % 100 < {pct}" and bs["max_t_avail"] < T0
     base = pl.scan_parquet(base_path)
@@ -45,7 +46,7 @@ def iter_snapshots(split, base_path, base_stats_path, interval, pct, n_snap=None
             cum = pl.concat([cum, dk.select(*KEY, "n")]).group_by(KEY).agg(pl.col("n").sum())
             touched = dk.select("aid_a").unique()
             cand = (cum.join(touched, on="aid_a", how="semi").join(base_for, on=KEY, how="left")
-                       .select(*KEY, (pl.col("n") + pl.col("count").fill_null(0)).alias("count")))
+                       .select(*KEY, (alpha * pl.col("n") + pl.col("count").fill_null(0)).alias("count")))
             old = s0.join(touched, on="aid_a", how="semi").join(cand, on=KEY, how="anti").select(*KEY, "count")
             top = pl.concat([top.join(touched, on="aid_a", how="anti"), rank_top(pl.concat([cand, old]))])
             max_ta = max(max_ta, dk["t_avail"].max())

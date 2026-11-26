@@ -13,12 +13,13 @@ ap.add_argument("--snap-dir", required=True)
 ap.add_argument("--out", required=True)
 ap.add_argument("--pct", type=int, default=20)
 ap.add_argument("--t-k", type=int, nargs="*")
+ap.add_argument("--alpha", type=int, default=1)
 a = ap.parse_args()
 
 base = pl.scan_parquet(a.base)
 hi = base.select(pl.col("aid_a").max()).collect().item() + 1
 ev = pl.scan_parquet(f"{a.split}/test_sessions_full.parquet").filter((pl.col("session") % 100) < a.pct).collect()
-R = {"method": "top-20 rebuilt from base counts plus sliding pairs of test events with ts < t_k, compared row by row", "snapshots": []}
+R = {"alpha": a.alpha, "method": "top-20 rebuilt from base counts plus alpha * sliding pairs of test events with ts < t_k, compared row by row", "snapshots": []}
 for t_k in a.t_k or list_snapshots(a.snap_dir):
     snap = read_snapshot(a.snap_dir, t_k)
     seen = ev.filter(pl.col("ts") < t_k)
@@ -28,7 +29,7 @@ for t_k in a.t_k or list_snapshots(a.snap_dir):
         rng = (pl.col("aid_a") >= lo) & (pl.col("aid_a") < lo + STEP)
         c = base.filter(rng).collect().with_columns(pl.col("count").cast(pl.Int64))
         if new is not None:
-            c = pl.concat([c, new.filter(rng).with_columns(pl.col("count").cast(pl.Int64))]).group_by(KEY).agg(pl.col("count").sum())
+            c = pl.concat([c, new.filter(rng).with_columns(pl.col("count").cast(pl.Int64) * a.alpha)]).group_by(KEY).agg(pl.col("count").sum())
         ref = rank_top(c); rows += ref.height
         j = ref.join(snap.filter(rng), on=["aid_a", "rank"], how="full", suffix="_s")
         diff += j.filter(pl.col("aid_b").is_null() | pl.col("aid_b_s").is_null() | (pl.col("aid_b") != pl.col("aid_b_s")) | (pl.col("count") != pl.col("count_s"))).height

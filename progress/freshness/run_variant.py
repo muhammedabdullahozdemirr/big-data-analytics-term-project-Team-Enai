@@ -16,6 +16,7 @@ ap.add_argument("--base", help="build snapshots on the fly instead of reading th
 ap.add_argument("--base-stats")
 ap.add_argument("--interval", type=int)
 ap.add_argument("--pct", type=int, default=20)
+ap.add_argument("--alpha", type=int, default=1, help="weight of test-week pair counts (on-the-fly mode)")
 a = ap.parse_args()
 
 
@@ -31,8 +32,9 @@ if a.snap_dir:
     st = json.load(open(a.snap_stats))
     snaps, R = stored(), {"variant": a.variant, "interval_s": st["interval_s"], "matrix_sample": st["matrix_sample"], "pair_rule": st["pair_rule"]}
 else:
-    snaps = iter_snapshots(a.split, a.base, a.base_stats, a.interval, a.pct)
-    R = {"variant": a.variant, "interval_s": a.interval, "matrix_sample": f"session % 100 < {a.pct}", "pair_rule": "sliding", "base": os.path.basename(a.base)}
+    snaps = iter_snapshots(a.split, a.base, a.base_stats, a.interval, a.pct, alpha=a.alpha)
+    R = {"variant": a.variant, "interval_s": a.interval, "matrix_sample": f"session % 100 < {a.pct}", "pair_rule": "sliding", "base": os.path.basename(a.base),
+         "alpha": a.alpha, "score": "base count + alpha * test-week count"}
 
 test = pl.read_parquet(f"{a.split}/test_sessions.parquet")
 sessions = test.group_by("session").agg(pl.col("ts").max().alias("t")).sort("t")
