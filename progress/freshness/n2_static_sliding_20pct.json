@@ -1,0 +1,34 @@
+{
+ "variant": "static",
+ "matrix_sample": "session % 100 < 20",
+ "topk_neighbours": 20,
+ "eval_sessions": "all",
+ "pair_rule": "sliding",
+ "matrix_raw_pairs": 626795140,
+ "matrix_distinct_pairs": 206430530,
+ "t_matrix_s": 155.0,
+ "neighbour_rows": 24762048,
+ "items_with_neighbours": 1455943,
+ "popularity_source": "train_sessions.parquet (local-train)",
+ "pred_sessions": 1783737,
+ "t_recs_s": 17.7,
+ "recall20": {
+  "clicks": 0.47177,
+  "carts": 0.37601,
+  "orders": 0.57384,
+  "total": 0.50428
+ },
+ "hits": {
+  "clicks": 819915,
+  "carts": 212861,
+  "orders": 178410
+ },
+ "labels": {
+  "clicks": 1737968,
+  "carts": 566105,
+  "orders": 310905
+ },
+ "t_eval_s": 38.4,
+ "t_total_s": 211.5,
+ "peak_rss_gib": 3.32
+}
