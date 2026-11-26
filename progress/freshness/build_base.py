@@ -7,9 +7,9 @@ ap.add_argument("--split", required=True)
 ap.add_argument("--out", required=True)
 ap.add_argument("--stats", required=True)
 ap.add_argument("--pct", type=int, default=20)
-ap.add_argument("--tmp", default=os.path.expanduser("~/data/otto/freshness_tmp"))
+ap.add_argument("--tmp", default=os.path.expanduser("~/data/otto/freshness_tmp/base"))
+ap.add_argument("--step", type=int, default=250_000, help="aid_a range per merge partition; lower it for larger samples")
 a = ap.parse_args()
-STEP = 250_000
 t0 = time.time()
 train = pl.scan_parquet(f"{a.split}/train_sessions.parquet").filter((pl.col("session") % 100) < a.pct)
 st = train.select(pl.len().alias("events"), pl.col("session").n_unique().alias("sessions"), pl.col("ts").max().alias("max_ts")).collect(engine="streaming").row(0, named=True)
@@ -18,7 +18,7 @@ raw = 0
 for b in range(a.pct):
     c = pair_counts(train.filter((pl.col("session") % 100) == b).collect())
     raw += int(c["n"].sum())
-    for (p,), part in c.with_columns((pl.col("aid_a") // STEP).alias("p")).partition_by("p", as_dict=True, include_key=False).items():
+    for (p,), part in c.with_columns((pl.col("aid_a") // a.step).alias("p")).partition_by("p", as_dict=True, include_key=False).items():
         os.makedirs(f"{a.tmp}/p{p:03d}", exist_ok=True)
         part.write_parquet(f"{a.tmp}/p{p:03d}/b{b}.parquet")
     print(f"bucket {b} {time.time()-t0:6.1f}s", flush=True)

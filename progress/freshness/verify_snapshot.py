@@ -3,7 +3,7 @@ import polars as pl
 from sliding import pair_counts
 from snapshots import SNAP_COLS, list_snapshots, rank_top, read_snapshot
 
-STEP = 250_000
+STEP = 50_000
 KEY = ["aid_a", "aid_b"]
 
 ap = argparse.ArgumentParser()

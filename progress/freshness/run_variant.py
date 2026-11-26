@@ -24,8 +24,9 @@ def stored():
     st = json.load(open(a.snap_stats))
     times = list_snapshots(a.snap_dir)
     assert times == [s["t_k"] for s in st["snapshots"]]
+    raw = {s["t_k"]: s["new_raw_pairs"] for s in st["snapshots"]}
     for t_k in times:
-        yield {**snapshot_info(a.snap_dir, t_k), "top": read_snapshot(a.snap_dir, t_k)}
+        yield {**snapshot_info(a.snap_dir, t_k), "top": read_snapshot(a.snap_dir, t_k), "new_raw_pairs": raw[t_k]}
 
 
 if a.snap_dir:
@@ -51,9 +52,11 @@ def predict(snap, grp):
     preds.append(recommend(test.join(grp.select("session"), on="session", how="semi"), nb, pop))
 
 
-n_snap, prev, pending = 0, None, sessions
+n_snap, prev, pending, delta_total, delta_day1 = 0, None, sessions, 0, 0
 for s in snaps:
     n_snap += 1
+    delta_total += s["new_raw_pairs"]
+    delta_day1 += s["new_raw_pairs"] if s["t_k"] <= T0 + 86400 else 0
     if prev is not None:
         predict(prev, pending.filter(pl.col("t") < s["t_k"]))
         pending = pending.filter(pl.col("t") >= s["t_k"])
@@ -64,7 +67,7 @@ used = len(preds)
 
 pred = pl.concat(preds)
 assert pred.height == sessions.height == pred["session"].n_unique()
-R.update({"eval_sessions": "all", "n_snapshots": n_snap, "snapshots_used": used, "pred_sessions": pred.height,
+R.update({"delta_raw_pairs_total": delta_total, "delta_raw_pairs_first_day": delta_day1, "eval_sessions": "all", "n_snapshots": n_snap, "snapshots_used": used, "pred_sessions": pred.height,
           "leakage_check": {"sessions_checked": sum(c["sessions_checked"] for c in checks), "violations": 0,
                             "min_margin_s": min(c["min_margin_s"] for c in checks)}})
 assert R["leakage_check"]["sessions_checked"] == sessions.height
