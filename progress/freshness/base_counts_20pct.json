@@ -1,0 +1,21 @@
+{
+ "file": "base_counts_20pct.parquet",
+ "sample": "session % 100 < 20",
+ "pair_rule": "sliding",
+ "columns": [
+  "aid_a",
+  "aid_b",
+  "count"
+ ],
+ "sorted_by": [
+  "aid_a",
+  "aid_b"
+ ],
+ "sessions": 2116689,
+ "events": 32677925,
+ "max_t_avail": 1661119199,
+ "raw_pairs": 626795140,
+ "distinct_pairs": 206430530,
+ "size_bytes": 741652924,
+ "peak_rss_gib": 3.18
+}
