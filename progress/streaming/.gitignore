@@ -1,0 +1,12 @@
+checkpoint/
+checkpoints/
+*checkpoint*/
+deltas/
+_SUCCESS
+*.crc
+*.log
+kafka-logs/
+kafka-data/
+spark-warehouse/
+metastore_db/
+derby.log
