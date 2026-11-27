@@ -1,0 +1,243 @@
+{
+ "label": "recall_local_p20",
+ "args": {
+  "data": "/Users/muhammedabdullahozdemir/data/otto/local_split/train_sessions.parquet",
+  "test": "/Users/muhammedabdullahozdemir/data/otto/local_split/test_sessions.parquet",
+  "labels": "/Users/muhammedabdullahozdemir/data/otto/local_split/test_labels.jsonl",
+  "recs_py": "/Users/muhammedabdullahozdemir/Desktop/big data analtyics/term project/progress/freshness/recs.py",
+  "eval_py": "/Users/muhammedabdullahozdemir/data/otto/recsys-dataset/src/evaluate.py",
+  "pct": 20,
+  "shuffle_partitions": 64,
+  "aqe": "off",
+  "out": "/Users/muhammedabdullahozdemir/data/otto/pilot_out/job_out/recall_l20",
+  "work": "/Users/muhammedabdullahozdemir/data/otto/pilot_out/recall_work",
+  "topk": 20,
+  "label": "recall_local_p20",
+  "json": "results/recall/recall_local_p20.json",
+  "master": "local[*]",
+  "driver_memory": "8g",
+  "pip": null,
+  "cleanup": true
+ },
+ "spark_version": "4.2.0",
+ "python": "3.12.9",
+ "app_id": "local-1795734933654",
+ "conf": {
+  "master": "local[*]",
+  "default_parallelism": 10,
+  "spark.executor.memory": null,
+  "spark.executor.cores": null,
+  "spark.executor.instances": null,
+  "spark.driver.memory": "8g",
+  "spark.dynamicAllocation.enabled": null,
+  "spark.executor.memoryOverhead": null,
+  "shuffle_partitions": "64",
+  "aqe": "false",
+  "executors_seen": 1
+ },
+ "train": {
+  "events": 32677925,
+  "sessions": 2116689,
+  "ts_range": [
+   1659304800,
+   1661119199
+  ]
+ },
+ "popularity_top20": [
+  29735,
+  1460571,
+  1733943,
+  108125,
+  832192,
+  231487,
+  1502122,
+  166037,
+  1603001,
+  184976,
+  986164,
+  1083665,
+  554660,
+  673407,
+  322370,
+  756588,
+  1196256,
+  1236775,
+  95488,
+  332654
+ ],
+ "fingerprint": {
+  "rows": 82637716,
+  "sum_count": 224480678,
+  "s1": 208622958196969,
+  "s2": 208622958196969,
+  "h": 41340999949116951,
+  "sum_s_ts": 372721949026955569,
+  "sum_w_type": 335725703,
+  "sum_c_buy": 7756052,
+  "rows_buy": 3730088
+ },
+ "topk": {
+  "count": {
+   "rows": 19168885,
+   "items": 1288962,
+   "sum_aid_b": 15976992546592,
+   "h": 9584174278759047
+  },
+  "general": {
+   "rows": 19168885,
+   "items": 1288962,
+   "sum_aid_b": 16975677054215,
+   "h": 9584394398923725
+  },
+  "cartorder": {
+   "rows": 19168885,
+   "items": 1288962,
+   "sum_aid_b": 16220688359305,
+   "h": 9584083138301960
+  },
+  "buy2buy": {
+   "rows": 2448966,
+   "items": 358840,
+   "sum_aid_b": 2180000179391,
+   "h": 1225175951875041
+  }
+ },
+ "t_start_epoch": 1795734931.1,
+ "polars": "2.0.0",
+ "test": {
+  "events": 7580968,
+  "sessions": 1783737
+ },
+ "recall20": {
+  "count": {
+   "recall20": {
+    "clicks": 0.47144,
+    "carts": 0.37543,
+    "orders": 0.57338,
+    "total": 0.5038
+   },
+   "hits": {
+    "clicks": 819349,
+    "carts": 212533,
+    "orders": 178268
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "neighbour_rows": 19168885,
+   "items_with_neighbours": 1288962,
+   "pred_sessions": 1783737,
+   "max_w": 11630.0
+  },
+  "general": {
+   "recall20": {
+    "clicks": 0.47043,
+    "carts": 0.37472,
+    "orders": 0.57284,
+    "total": 0.50316
+   },
+   "hits": {
+    "clicks": 817591,
+    "carts": 212133,
+    "orders": 178098
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "neighbour_rows": 19168885,
+   "items_with_neighbours": 1288962,
+   "pred_sessions": 1783737,
+   "max_w": 17282.03446761159
+  },
+  "cartorder": {
+   "recall20": {
+    "clicks": 0.45831,
+    "carts": 0.37504,
+    "orders": 0.57375,
+    "total": 0.50259
+   },
+   "hits": {
+    "clicks": 796524,
+    "carts": 212311,
+    "orders": 178382
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "neighbour_rows": 19168885,
+   "items_with_neighbours": 1288962,
+   "pred_sessions": 1783737,
+   "max_w": 32875.0
+  },
+  "buy2buy": {
+   "recall20": {
+    "clicks": 0.36984,
+    "carts": 0.34312,
+    "orders": 0.55611,
+    "total": 0.47359
+   },
+   "hits": {
+    "clicks": 642772,
+    "carts": 194244,
+    "orders": 172897
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "neighbour_rows": 2448966,
+   "items_with_neighbours": 358840,
+   "pred_sessions": 1783737,
+   "max_w": 1747.0
+  },
+  "popularity_fill_only": {
+   "recall20": {
+    "clicks": 0.3239,
+    "carts": 0.30177,
+    "orders": 0.528,
+    "total": 0.43972
+   },
+   "hits": {
+    "clicks": 562923,
+    "carts": 170832,
+    "orders": 164159
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   }
+  }
+ },
+ "timings": {
+  "session_s": 3.78,
+  "matrix_write_s": 40.96,
+  "fingerprint_s": 2.04,
+  "train_stats_s": 2.04,
+  "popularity_s": 4.44,
+  "topk_count_s": 20.21,
+  "topk_general_s": 19.25,
+  "topk_cartorder_s": 18.81,
+  "topk_buy2buy_s": 1.25,
+  "fetch_s": 0.65,
+  "spark_total_s": 117.36,
+  "recs_count_s": 11.32,
+  "eval_count_s": 25.59,
+  "recs_general_s": 10.84,
+  "eval_general_s": 25.16,
+  "recs_cartorder_s": 10.85,
+  "eval_cartorder_s": 25.34,
+  "recs_buy2buy_s": 7.92,
+  "eval_buy2buy_s": 24.99,
+  "popfill_s": 31.27,
+  "total_s": 291.81
+ },
+ "t_end_epoch": 1795735222.9
+}

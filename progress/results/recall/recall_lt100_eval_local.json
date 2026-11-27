@@ -1,0 +1,153 @@
+{
+ "source_run": "recall_single_e2std8_lt100.json",
+ "evaluated": "local (cluster pip install failed: no internet on the cluster; top-k parquet from the cluster run)",
+ "polars": "2.0.0",
+ "test": {
+  "events": 7580968,
+  "sessions": 1783737
+ },
+ "topk_check": {
+  "count": {
+   "rows": 32520443,
+   "items": 1788156,
+   "sum_aid_b": 26773123904807,
+   "matches_cluster": true
+  },
+  "general": {
+   "rows": 32520443,
+   "items": 1788156,
+   "sum_aid_b": 28889790216291,
+   "matches_cluster": true
+  },
+  "cartorder": {
+   "rows": 32520443,
+   "items": 1788156,
+   "sum_aid_b": 27391710278404,
+   "matches_cluster": true
+  },
+  "buy2buy": {
+   "rows": 7132445,
+   "items": 815623,
+   "sum_aid_b": 6212717624469,
+   "matches_cluster": true
+  }
+ },
+ "recall20": {
+  "count": {
+   "recall20": {
+    "clicks": 0.50212,
+    "carts": 0.39102,
+    "orders": 0.58335,
+    "total": 0.51753
+   },
+   "hits": {
+    "clicks": 872677,
+    "carts": 221358,
+    "orders": 181365
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "neighbour_rows": 32520443,
+   "items_with_neighbours": 1788156,
+   "pred_sessions": 1783737,
+   "max_w": 53215.0
+  },
+  "general": {
+   "recall20": {
+    "clicks": 0.50175,
+    "carts": 0.39061,
+    "orders": 0.58317,
+    "total": 0.51726
+   },
+   "hits": {
+    "clicks": 872026,
+    "carts": 221126,
+    "orders": 181310
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "neighbour_rows": 32520443,
+   "items_with_neighbours": 1788156,
+   "pred_sessions": 1783737,
+   "max_w": 85959.93776396482
+  },
+  "cartorder": {
+   "recall20": {
+    "clicks": 0.49158,
+    "carts": 0.39363,
+    "orders": 0.58588,
+    "total": 0.51878
+   },
+   "hits": {
+    "clicks": 854345,
+    "carts": 222838,
+    "orders": 182153
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "neighbour_rows": 32520443,
+   "items_with_neighbours": 1788156,
+   "pred_sessions": 1783737,
+   "max_w": 151875.0
+  },
+  "buy2buy": {
+   "recall20": {
+    "clicks": 0.40306,
+    "carts": 0.36688,
+    "orders": 0.57199,
+    "total": 0.49356
+   },
+   "hits": {
+    "clicks": 700510,
+    "carts": 207690,
+    "orders": 177835
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "neighbour_rows": 7132445,
+   "items_with_neighbours": 815623,
+   "pred_sessions": 1783737,
+   "max_w": 8000.0
+  },
+  "popularity_fill_only": {
+   "recall20": {
+    "clicks": 0.3239,
+    "carts": 0.30177,
+    "orders": 0.528,
+    "total": 0.43972
+   },
+   "hits": {
+    "clicks": 562923,
+    "carts": 170832,
+    "orders": 164159
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   }
+  }
+ },
+ "timings": {
+  "recs_count_s": 12.58,
+  "eval_count_s": 26.51,
+  "recs_general_s": 11.67,
+  "eval_general_s": 25.07,
+  "recs_cartorder_s": 11.67,
+  "eval_cartorder_s": 25.43,
+  "recs_buy2buy_s": 9.28,
+  "eval_buy2buy_s": 25.02
+ }
+}
