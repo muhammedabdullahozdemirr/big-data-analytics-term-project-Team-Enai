@@ -5,8 +5,8 @@ set -euo pipefail; source "$(dirname "$0")/config.sh"
 CLUSTER="$1"; LABEL="$2"; shift 2
 mkdir -p "$RESULTS/raw"
 PROPS="$EVENT_PROPS${EXTRA_PROPS:+,$EXTRA_PROPS}"
-CMD=(gcloud dataproc jobs submit pyspark "$BUCKET/code/covis_job.py" --project "$PROJECT_ID" --region "$REGION" --cluster "$CLUSTER"
-     --properties "$PROPS" -- --data "$BUCKET/data/train.parquet" --out "hdfs:///tmp/covis/$LABEL" --label "$LABEL" --cleanup "$@")
+CMD=(gcloud dataproc jobs submit pyspark "$BUCKET/code/${JOB_FILE:-covis_job.py}" --project "$PROJECT_ID" --region "$REGION" --cluster "$CLUSTER"
+     --properties "$PROPS" -- --data "${DATA_PATH:-$BUCKET/data/train.parquet}" --out "hdfs:///tmp/covis/$LABEL" --label "$LABEL" --cleanup "$@")
 printf '+ '; printf '%q ' "${CMD[@]}"; printf '\n'
 [ "${CONFIRM:-no}" = "yes" ] || { echo "  (dry-run: calistirmak icin CONFIRM=yes)"; exit 0; }
 T0=$(date +%s)
