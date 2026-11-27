@@ -47,5 +47,11 @@ Tüm değerler `progress/results/*.json` dosyalarından üretildi (`scripts/e2_t
 | otto-n2x4 | 4 | n2-standard-2 | 0.555 | 72.4 | 0.67 | evet |
 | otto-e4x2 | 2 | e2-standard-4 | 0.435 | 76.4 | 0.55 | evet |
 | otto-s8 | 0 | e2-standard-8 | 0.348 | 38.3 | 0.22 | evet |
+| otto-e3a | 4 | e2-standard-2 | 0.435 | 122.6 | 0.89 | evet |
+| otto-e3b | 4 | e2-standard-2 | 0.435 | 106.6 | 0.77 | evet |
+| otto-e5r1 | 4 | e2-standard-2 | 0.435 | 119.0 | 0.86 | evet |
+| otto-e5r2 | 4 | e2-standard-2 | 0.435 | 122.4 | 0.89 | evet |
+| otto-e5r3 | 4 | e2-standard-2 | 0.435 | 113.0 | 0.82 | evet |
+| otto-rec | 0 | e2-standard-8 | 0.348 | 0.9 | 0.01 | HAYIR (açık) |
 
-Toplam (VM + Dataproc ücreti, disk ve depolama hariç): **4.72 $**
+Toplam (VM + Dataproc ücreti, disk ve depolama hariç): **8.96 $**

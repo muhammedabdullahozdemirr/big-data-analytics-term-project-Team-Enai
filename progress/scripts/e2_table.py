@@ -18,7 +18,7 @@ for title, cfgs in CFG:
             rss = max(max(v.get("ProcessTreeJVMRSSMemory", 0) for k, v in x["executor_peak_gib"].items() if k != "driver") for x in e)
             nodes = [(k, v) for r in rs for k, v in r.get("node_usage", {}).items()]; wk = [v for k, v in nodes if "-w-" in k] or [v for k, v in nodes]
             rate = next((l["usd_per_h"] for l in L if l["name"] == cl), None)
-            out.append(f'| {name} | {len(rs)} | {ms(comp)} | {ms([r["timings"]["total_s"] for r in rs])} | {ms([r["timings"]["matrix_write_s"] for r in rs])} | {ms([r["timings"]["topk_count_s"] for r in rs])} | {ms([r["executor_warmup_s"] for r in rs])} | {base / st.mean(comp):.2f}× | {"; ".join(exs)} | '
+            out.append(f'| {name} | {len(rs)} | {ms(comp)} | {ms([r["timings"]["total_s"] for r in rs])} | {ms([r["timings"]["matrix_write_s"] for r in rs])} | {ms([r["timings"]["topk_count_s"] for r in rs])} | {ms([r["executor_warmup_target_s"] for r in rs])} | {base / st.mean(comp):.2f}× | {"; ".join(exs)} | '
                        f'{st.mean([x["totals"]["shuffle_write_gb"] for x in e]):.2f} | {st.mean([x["totals"]["disk_spill_gb"] for x in e]):.2f} | {rss:.2f} | '
                        f'{max(v["mem_used_peak_gib"] for v in wk):.2f} / {wk[0]["mem_total_gib"]} | {max(v["disk_used_peak_gib"] for v in wk):.1f} / {wk[0]["disk_total_gib"]} | {rate:.3f} | {st.mean([r["submit_wall_s"] for r in rs]) * rate / 3600:.3f} |')
         out.append("")

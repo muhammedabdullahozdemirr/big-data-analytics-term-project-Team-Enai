@@ -340,6 +340,7 @@
     "gc_ms": 0
    }
   },
+  "cache": {},
   "totals": {
    "shuffle_write_gb": 13.397,
    "shuffle_read_gb": 15.597,
@@ -443,5 +444,7 @@
    "disk_used_start_gib": 15.86,
    "disk_used_peak_gib": 25.95
   }
- }
+ },
+ "executor_target": 4,
+ "executor_warmup_target_s": 36.7
 }

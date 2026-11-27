@@ -1,6 +1,6 @@
 # E1 — worker sayısı (master e2-standard-2 + N × e2-standard-2, 64 partition, AQE kapalı, tek matris: sayım + yazım + top-20)
 
-Tüm değerler `progress/results/e1_*.json` dosyalarından üretildi (`scripts/e1_table.py`). Hesap s = toplam − oturum açılışı (ana ölçü; speed-up bunun üzerinden). Executor ısınma s = oturum bitişinden son executor'ın eklenmesine kadar (event log). Worker tepe bellek = MemTotal − MemAvailable (geri alınabilir page cache hariç). Saniye, ortalama ± örneklem std. Maliyet = koşunun gönderimden bitişe süresi × cluster saatlik ücreti (VM + Dataproc; disk ve depolama hariç).
+Tüm değerler `progress/results/e1_*.json` dosyalarından üretildi (`scripts/e1_table.py`). Hesap s = toplam − oturum açılışı (ana ölçü; speed-up bunun üzerinden). Executor ısınma s = oturum bitişinden, aynı anda çalışan executor sayısının koşudaki en yüksek değere ilk ulaştığı ana kadar (event log). Worker tepe bellek = MemTotal − MemAvailable (geri alınabilir page cache hariç). Saniye, ortalama ± örneklem std. Maliyet = koşunun gönderimden bitişe süresi × cluster saatlik ücreti (VM + Dataproc; disk ve depolama hariç).
 
 ## %25
 
@@ -29,5 +29,15 @@ Tüm değerler `progress/results/e1_*.json` dosyalarından üretildi (`scripts/e
 | otto-w3 | 3 | 0.348 | 108.8 | 0.63 | evet |
 | otto-w4 | 4 | 0.435 | 82.3 | 0.60 | evet |
 | otto-w5 | 5 | 0.522 | 83.1 | 0.72 | evet |
+| otto-hm4 | 4 | 0.529 | 81.4 | 0.72 | evet |
+| otto-n2x4 | 4 | 0.555 | 72.4 | 0.67 | evet |
+| otto-e4x2 | 2 | 0.435 | 76.4 | 0.55 | evet |
+| otto-s8 | 0 | 0.348 | 38.3 | 0.22 | evet |
+| otto-e3a | 4 | 0.435 | 122.6 | 0.89 | evet |
+| otto-e3b | 4 | 0.435 | 106.6 | 0.77 | evet |
+| otto-e5r1 | 4 | 0.435 | 119.0 | 0.86 | evet |
+| otto-e5r2 | 4 | 0.435 | 122.4 | 0.89 | evet |
+| otto-e5r3 | 4 | 0.435 | 113.0 | 0.82 | evet |
+| otto-rec | 0 | 0.348 | 0.9 | 0.01 | HAYIR (açık) |
 
-Toplam (VM + Dataproc ücreti, disk ve depolama hariç): **2.56 $**
+Toplam (VM + Dataproc ücreti, disk ve depolama hariç): **8.96 $**

@@ -75,7 +75,8 @@
    "1": {
     "host": "otto-e3b-w-2.us-central1-c.c.big-data-term-project.internal",
     "cores": 1,
-    "added_epoch": 1795660716.4
+    "added_epoch": 1795660716.4,
+    "removed_epoch": 1795660779.3
    },
    "2": {
     "host": "otto-e3b-w-0.us-central1-c.c.big-data-term-project.internal",
@@ -565,5 +566,7 @@
    "disk_used_start_gib": 15.9,
    "disk_used_peak_gib": 19.98
   }
- }
+ },
+ "executor_target": 8,
+ "executor_warmup_target_s": 67.0
 }

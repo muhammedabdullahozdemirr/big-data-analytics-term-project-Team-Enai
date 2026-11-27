@@ -80,7 +80,8 @@
    "2": {
     "host": "otto-hm4-w-3.us-central1-c.c.big-data-term-project.internal",
     "cores": 1,
-    "added_epoch": 1795216731.0
+    "added_epoch": 1795216731.0,
+    "removed_epoch": 1795216791.8
    },
    "3": {
     "host": "otto-hm4-w-0.us-central1-c.c.big-data-term-project.internal",
@@ -365,6 +366,7 @@
     "gc_ms": 0
    }
   },
+  "cache": {},
   "totals": {
    "shuffle_write_gb": 13.397,
    "shuffle_read_gb": 15.597,
@@ -526,5 +528,7 @@
    "disk_used_start_gib": 15.88,
    "disk_used_peak_gib": 19.9
   }
- }
+ },
+ "executor_target": 8,
+ "executor_warmup_target_s": 79.7
 }

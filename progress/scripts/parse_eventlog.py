@@ -21,6 +21,8 @@ def parse(path):
         elif ev == "SparkListenerApplicationEnd": app["end"] = e["Timestamp"]
         elif ev == "SparkListenerExecutorAdded":
             execs[str(e["Executor ID"])] = {"host": e["Executor Info"]["Host"], "cores": e["Executor Info"]["Total Cores"], "added_epoch": round(e["Timestamp"] / 1000, 1)}
+        elif ev == "SparkListenerExecutorRemoved":
+            if str(e["Executor ID"]) in execs: execs[str(e["Executor ID"])]["removed_epoch"] = round(e["Timestamp"] / 1000, 1)
         elif ev == "SparkListenerJobStart": jobs[e["Job ID"]] = {"start": e["Submission Time"], "stages": e.get("Stage IDs", [])}
         elif ev == "SparkListenerJobEnd": jobs[e["Job ID"]]["end"] = e["Completion Time"]
         elif ev == "SparkListenerStageCompleted":
@@ -75,5 +77,10 @@ if __name__ == "__main__":
         base["eventlog"] = r
         if "timings" in base and r["executors"]:
             base["executor_warmup_s"] = round(max(v["added_epoch"] for v in r["executors"].values()) - (base["t_start_epoch"] + base["timings"]["session_s"]), 1)
+            evs = sorted([(v["added_epoch"], 1) for v in r["executors"].values()] + [(v["removed_epoch"], -1) for v in r["executors"].values() if "removed_epoch" in v])
+            n = 0; curve = []
+            for t, d in evs: n += d; curve.append((t, n))
+            target = max(c for _, c in curve); base["executor_target"] = target
+            base["executor_warmup_target_s"] = round(next(t for t, c in curve if c == target) - (base["t_start_epoch"] + base["timings"]["session_s"]), 1)
         json.dump(base, open(sys.argv[2], "w"), indent=1)
     print(json.dumps({k: r[k] for k in ("app_wall_s", "totals", "peak_summary_gib")}, indent=1))

@@ -80,7 +80,8 @@
    "1": {
     "host": "otto-e3a-w-3.us-central1-c.c.big-data-term-project.internal",
     "cores": 1,
-    "added_epoch": 1795648386.7
+    "added_epoch": 1795648386.7,
+    "removed_epoch": 1795648448.2
    },
    "8": {
     "host": "otto-e3a-w-0.us-central1-c.c.big-data-term-project.internal",
@@ -90,7 +91,8 @@
    "9": {
     "host": "otto-e3a-w-3.us-central1-c.c.big-data-term-project.internal",
     "cores": 1,
-    "added_epoch": 1795648471.3
+    "added_epoch": 1795648471.3,
+    "removed_epoch": 1795648827.7
    },
    "6": {
     "host": "otto-e3a-w-3.us-central1-c.c.big-data-term-project.internal",
@@ -105,7 +107,8 @@
    "4": {
     "host": "otto-e3a-w-2.us-central1-c.c.big-data-term-project.internal",
     "cores": 1,
-    "added_epoch": 1795648473.0
+    "added_epoch": 1795648473.0,
+    "removed_epoch": 1795649048.5
    },
    "5": {
     "host": "otto-e3a-w-1.us-central1-c.c.big-data-term-project.internal",
@@ -557,5 +560,7 @@
    "disk_used_start_gib": 15.87,
    "disk_used_peak_gib": 19.84
   }
- }
+ },
+ "executor_target": 8,
+ "executor_warmup_target_s": 50.1
 }

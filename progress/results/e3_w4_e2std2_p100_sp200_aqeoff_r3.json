@@ -522,5 +522,7 @@
    "disk_used_start_gib": 15.9,
    "disk_used_peak_gib": 20.67
   }
- }
+ },
+ "executor_target": 8,
+ "executor_warmup_target_s": 47.5
 }

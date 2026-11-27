@@ -134,7 +134,8 @@
    "8": {
     "host": "otto-e5r1-w-2.us-central1-c.c.big-data-term-project.internal",
     "cores": 1,
-    "added_epoch": 1795662124.8
+    "added_epoch": 1795662124.8,
+    "removed_epoch": 1795662454.8
    },
    "7": {
     "host": "otto-e5r1-w-2.us-central1-c.c.big-data-term-project.internal",
@@ -936,5 +937,7 @@
    "disk_used_start_gib": 15.87,
    "disk_used_peak_gib": 22.69
   }
- }
+ },
+ "executor_target": 8,
+ "executor_warmup_target_s": 46.2
 }

@@ -74,19 +74,23 @@
   "executors": {
    "2": {
     "host": "otto-smoke-w-1.us-central1-c.c.big-data-term-project.internal",
-    "cores": 1
+    "cores": 1,
+    "added_epoch": 1795102716.4
    },
    "1": {
     "host": "otto-smoke-w-0.us-central1-c.c.big-data-term-project.internal",
-    "cores": 1
+    "cores": 1,
+    "added_epoch": 1795102716.6
    },
    "4": {
     "host": "otto-smoke-w-1.us-central1-c.c.big-data-term-project.internal",
-    "cores": 1
+    "cores": 1,
+    "added_epoch": 1795102766.3
    },
    "3": {
     "host": "otto-smoke-w-0.us-central1-c.c.big-data-term-project.internal",
-    "cores": 1
+    "cores": 1,
+    "added_epoch": 1795102770.0
    }
   },
   "jobs": {
@@ -336,6 +340,7 @@
     "gc_ms": 0
    }
   },
+  "cache": {},
   "totals": {
    "shuffle_write_gb": 1.496,
    "shuffle_read_gb": 1.718,
@@ -438,5 +443,8 @@
    "disk_used_start_gib": 15.87,
    "disk_used_peak_gib": 17.16
   }
- }
+ },
+ "executor_warmup_s": 41.6,
+ "executor_target": 4,
+ "executor_warmup_target_s": 41.6
 }
