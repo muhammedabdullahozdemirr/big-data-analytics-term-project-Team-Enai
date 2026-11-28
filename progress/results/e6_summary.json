@@ -1,0 +1,677 @@
+{
+ "notes": {
+  "mem_peak_gib": "sampler (scripts/dataproc/memsample.sh.tmpl) records MemTotal - MemAvailable from /proc/meminfo, so page cache is not included",
+  "compute_s": "total - session start",
+  "partitions": "64 x scale, AQE off",
+  "prices": "n2-standard-8 hourly price taken as 4 x n2-standard-2 (not verified)"
+ },
+ "summary": {
+  "single_e2std8_x1": {
+   "n": 1,
+   "compute_mean_s": 638.0,
+   "compute_std_s": null,
+   "total_mean_s": 650.83,
+   "shuffle_gb": 13.4,
+   "spill_gb": 0.0,
+   "mem_peak_gib": 27.95,
+   "disk_peak_gib": 29.34,
+   "disk_total_gib": 147.4,
+   "executors_lost": [
+    0
+   ],
+   "usd_per_run": 0.07,
+   "runs": [
+    {
+     "label": "e6_single_e2std8_x1_r1",
+     "compute_s": 638.0,
+     "total_s": 650.83,
+     "partitions": 64,
+     "setting": "default",
+     "exec": "12633m x 4",
+     "driver": "8192m",
+     "shuffle_gb": 13.397,
+     "spill_gb": 0.0,
+     "mem_peak_gib": 27.95,
+     "mem_total_gib": 31.35,
+     "disk_peak_gib": 29.34,
+     "disk_total_gib": 147.4,
+     "lost": 0,
+     "usd": 0.065,
+     "usd_per_h": 0.348,
+     "platforms": [],
+     "fp_rows": 403500606,
+     "topk_rows": 34251044
+    }
+   ]
+  },
+  "single_n2std8_x1": {
+   "n": 1,
+   "compute_mean_s": 411.1,
+   "compute_std_s": null,
+   "total_mean_s": 423.18,
+   "shuffle_gb": 13.4,
+   "spill_gb": 0.0,
+   "mem_peak_gib": 27.67,
+   "disk_peak_gib": 32.21,
+   "disk_total_gib": 147.4,
+   "executors_lost": [
+    0
+   ],
+   "usd_per_run": 0.06,
+   "runs": [
+    {
+     "label": "e6_single_n2std8_x1_r1",
+     "compute_s": 411.1,
+     "total_s": 423.18,
+     "partitions": 64,
+     "setting": "default",
+     "exec": "12633m x 4",
+     "driver": "8192m",
+     "shuffle_gb": 13.397,
+     "spill_gb": 0.0,
+     "mem_peak_gib": 27.67,
+     "mem_total_gib": 31.35,
+     "disk_peak_gib": 32.21,
+     "disk_total_gib": 147.4,
+     "lost": 0,
+     "usd": 0.057,
+     "usd_per_h": 0.4685,
+     "platforms": [
+      "Intel Ice Lake (n2-standard-8)"
+     ],
+     "fp_rows": 403500606,
+     "topk_rows": 34251044
+    }
+   ]
+  },
+  "single_n2std8_x2": {
+   "n": 3,
+   "compute_mean_s": 818.8,
+   "compute_std_s": 15.9,
+   "total_mean_s": 828.92,
+   "shuffle_gb": 28.19,
+   "spill_gb": 0.0,
+   "mem_peak_gib": 28.68,
+   "disk_peak_gib": 49.5,
+   "disk_total_gib": 147.4,
+   "executors_lost": [
+    0,
+    0,
+    0
+   ],
+   "usd_per_run": 0.11,
+   "runs": [
+    {
+     "label": "e6_single_n2std8_x2_r1",
+     "compute_s": 800.8,
+     "total_s": 809.19,
+     "partitions": 128,
+     "setting": "default",
+     "exec": "12633m x 4",
+     "driver": "8192m",
+     "shuffle_gb": 28.19,
+     "spill_gb": 0.0,
+     "mem_peak_gib": 28.68,
+     "mem_total_gib": 31.35,
+     "disk_peak_gib": 43.46,
+     "disk_total_gib": 147.4,
+     "lost": 0,
+     "usd": 0.107,
+     "usd_per_h": 0.4685,
+     "platforms": [
+      "Intel Ice Lake (n2-standard-8)"
+     ],
+     "fp_rows": 807001212,
+     "topk_rows": 68502088
+    },
+    {
+     "label": "e6_single_n2std8_x2_r2",
+     "compute_s": 831.0,
+     "total_s": 842.5,
+     "partitions": 128,
+     "setting": "default",
+     "exec": "12633m x 4",
+     "driver": "8192m",
+     "shuffle_gb": 28.19,
+     "spill_gb": 0.0,
+     "mem_peak_gib": 28.46,
+     "mem_total_gib": 31.35,
+     "disk_peak_gib": 49.5,
+     "disk_total_gib": 147.4,
+     "lost": 0,
+     "usd": 0.112,
+     "usd_per_h": 0.4685,
+     "platforms": [
+      "Intel Ice Lake (n2-standard-8)"
+     ],
+     "fp_rows": 807001212,
+     "topk_rows": 68502088
+    },
+    {
+     "label": "e6_single_n2std8_x2_r3",
+     "compute_s": 824.6,
+     "total_s": 835.08,
+     "partitions": 128,
+     "setting": "default",
+     "exec": "12633m x 4",
+     "driver": "8192m",
+     "shuffle_gb": 28.19,
+     "spill_gb": 0.0,
+     "mem_peak_gib": 28.59,
+     "mem_total_gib": 31.35,
+     "disk_peak_gib": 42.4,
+     "disk_total_gib": 147.4,
+     "lost": 0,
+     "usd": 0.111,
+     "usd_per_h": 0.4685,
+     "platforms": [
+      "Intel Ice Lake (n2-standard-8)"
+     ],
+     "fp_rows": 807001212,
+     "topk_rows": 68502088
+    }
+   ]
+  },
+  "single_n2std8_tuned_x1": {
+   "n": 1,
+   "compute_mean_s": 467.2,
+   "compute_std_s": null,
+   "total_mean_s": 478.84,
+   "shuffle_gb": 12.6,
+   "spill_gb": 6.51,
+   "mem_peak_gib": 27.73,
+   "disk_peak_gib": 30.41,
+   "disk_total_gib": 147.4,
+   "executors_lost": [
+    0
+   ],
+   "usd_per_run": 0.07,
+   "runs": [
+    {
+     "label": "e6_single_n2std8_tuned_x1_r1",
+     "compute_s": 467.2,
+     "total_s": 478.84,
+     "partitions": 64,
+     "setting": "tuned",
+     "exec": "9600m x 4",
+     "driver": "4096m",
+     "shuffle_gb": 12.603,
+     "spill_gb": 6.514,
+     "mem_peak_gib": 27.73,
+     "mem_total_gib": 31.35,
+     "disk_peak_gib": 30.41,
+     "disk_total_gib": 147.4,
+     "lost": 0,
+     "usd": 0.065,
+     "usd_per_h": 0.4685,
+     "platforms": [
+      "Intel Ice Lake (n2-standard-8)"
+     ],
+     "fp_rows": 403500606,
+     "topk_rows": 34251044
+    }
+   ]
+  },
+  "single_n2std8_tuned_x2": {
+   "n": 3,
+   "compute_mean_s": 993.5,
+   "compute_std_s": 28.0,
+   "total_mean_s": 1003.42,
+   "shuffle_gb": 26.77,
+   "spill_gb": 13.66,
+   "mem_peak_gib": 26.2,
+   "disk_peak_gib": 47.98,
+   "disk_total_gib": 147.4,
+   "executors_lost": [
+    0,
+    0,
+    0
+   ],
+   "usd_per_run": 0.13,
+   "runs": [
+    {
+     "label": "e6_single_n2std8_tuned_x2_r1",
+     "compute_s": 962.2,
+     "total_s": 973.24,
+     "partitions": 128,
+     "setting": "tuned",
+     "exec": "9600m x 4",
+     "driver": "4096m",
+     "shuffle_gb": 26.773,
+     "spill_gb": 13.664,
+     "mem_peak_gib": 26.04,
+     "mem_total_gib": 31.35,
+     "disk_peak_gib": 41.27,
+     "disk_total_gib": 147.4,
+     "lost": 0,
+     "usd": 0.128,
+     "usd_per_h": 0.4685,
+     "platforms": [
+      "Intel Ice Lake (n2-standard-8)"
+     ],
+     "fp_rows": 807001212,
+     "topk_rows": 68502088
+    },
+    {
+     "label": "e6_single_n2std8_tuned_x2_r2",
+     "compute_s": 1016.0,
+     "total_s": 1025.44,
+     "partitions": 128,
+     "setting": "tuned",
+     "exec": "9600m x 4",
+     "driver": "4096m",
+     "shuffle_gb": 26.773,
+     "spill_gb": 13.664,
+     "mem_peak_gib": 26.09,
+     "mem_total_gib": 31.35,
+     "disk_peak_gib": 47.98,
+     "disk_total_gib": 147.4,
+     "lost": 0,
+     "usd": 0.136,
+     "usd_per_h": 0.4685,
+     "platforms": [
+      "Intel Ice Lake (n2-standard-8)"
+     ],
+     "fp_rows": 807001212,
+     "topk_rows": 68502088
+    },
+    {
+     "label": "e6_single_n2std8_tuned_x2_r3",
+     "compute_s": 1002.4,
+     "total_s": 1011.57,
+     "partitions": 128,
+     "setting": "tuned",
+     "exec": "9600m x 4",
+     "driver": "4096m",
+     "shuffle_gb": 26.773,
+     "spill_gb": 13.664,
+     "mem_peak_gib": 26.2,
+     "mem_total_gib": 31.35,
+     "disk_peak_gib": 41.08,
+     "disk_total_gib": 147.4,
+     "lost": 0,
+     "usd": 0.134,
+     "usd_per_h": 0.4685,
+     "platforms": [
+      "Intel Ice Lake (n2-standard-8)"
+     ],
+     "fp_rows": 807001212,
+     "topk_rows": 68502088
+    }
+   ]
+  },
+  "single_n2std8_tuned_x4": {
+   "n": 3,
+   "compute_mean_s": 2127.0,
+   "compute_std_s": 17.8,
+   "total_mean_s": 2137.19,
+   "shuffle_gb": 56.74,
+   "spill_gb": 46.63,
+   "mem_peak_gib": 28.0,
+   "disk_peak_gib": 78.87,
+   "disk_total_gib": 147.4,
+   "executors_lost": [
+    0,
+    0,
+    0
+   ],
+   "usd_per_run": 0.28,
+   "runs": [
+    {
+     "label": "e6_single_n2std8_tuned_x4_r1",
+     "compute_s": 2145.2,
+     "total_s": 2154.81,
+     "partitions": 256,
+     "setting": "tuned",
+     "exec": "9600m x 4",
+     "driver": "4096m",
+     "shuffle_gb": 56.731,
+     "spill_gb": 46.762,
+     "mem_peak_gib": 27.68,
+     "mem_total_gib": 31.35,
+     "disk_peak_gib": 68.65,
+     "disk_total_gib": 147.4,
+     "lost": 0,
+     "usd": 0.282,
+     "usd_per_h": 0.4685,
+     "platforms": [
+      "Intel Ice Lake (n2-standard-8)"
+     ],
+     "fp_rows": 1614002424,
+     "topk_rows": 137004176
+    },
+    {
+     "label": "e6_single_n2std8_tuned_x4_r2",
+     "compute_s": 2126.1,
+     "total_s": 2137.38,
+     "partitions": 256,
+     "setting": "tuned",
+     "exec": "9600m x 4",
+     "driver": "4096m",
+     "shuffle_gb": 56.731,
+     "spill_gb": 46.945,
+     "mem_peak_gib": 27.66,
+     "mem_total_gib": 31.35,
+     "disk_peak_gib": 69.16,
+     "disk_total_gib": 147.4,
+     "lost": 0,
+     "usd": 0.28,
+     "usd_per_h": 0.4685,
+     "platforms": [
+      "Intel Ice Lake (n2-standard-8)"
+     ],
+     "fp_rows": 1614002424,
+     "topk_rows": 137004176
+    },
+    {
+     "label": "e6_single_n2std8_tuned_x4_r3",
+     "compute_s": 2109.7,
+     "total_s": 2119.37,
+     "partitions": 256,
+     "setting": "tuned",
+     "exec": "9600m x 4",
+     "driver": "4096m",
+     "shuffle_gb": 56.764,
+     "spill_gb": 46.189,
+     "mem_peak_gib": 28.0,
+     "mem_total_gib": 31.35,
+     "disk_peak_gib": 78.87,
+     "disk_total_gib": 147.4,
+     "lost": 0,
+     "usd": 0.278,
+     "usd_per_h": 0.4685,
+     "platforms": [
+      "Intel Ice Lake (n2-standard-8)"
+     ],
+     "fp_rows": 1614002424,
+     "topk_rows": 137004176
+    }
+   ]
+  },
+  "w4_n2std2_x1": {
+   "n": 1,
+   "compute_mean_s": 464.4,
+   "compute_std_s": null,
+   "total_mean_s": 570.67,
+   "shuffle_gb": 13.4,
+   "spill_gb": 0.21,
+   "mem_peak_gib": 6.56,
+   "disk_peak_gib": 20.91,
+   "disk_total_gib": 53.9,
+   "executors_lost": [
+    0
+   ],
+   "usd_per_run": 0.1,
+   "runs": [
+    {
+     "label": "e6_w4_n2std2_x1_r1",
+     "compute_s": 464.4,
+     "total_s": 570.67,
+     "partitions": 64,
+     "setting": "E1b",
+     "exec": "5900m x 2",
+     "driver": "2048m",
+     "shuffle_gb": 13.397,
+     "spill_gb": 0.215,
+     "mem_peak_gib": 6.56,
+     "mem_total_gib": 7.76,
+     "disk_peak_gib": 20.91,
+     "disk_total_gib": 53.9,
+     "lost": 0,
+     "usd": 0.1,
+     "usd_per_h": 0.5555,
+     "platforms": [
+      "Intel Broadwell (e2-standard-2)",
+      "Intel Ice Lake (n2-standard-2)"
+     ],
+     "fp_rows": 403500606,
+     "topk_rows": 34251044
+    }
+   ]
+  },
+  "w4_n2std2_x2": {
+   "n": 3,
+   "compute_mean_s": 837.0,
+   "compute_std_s": 6.8,
+   "total_mean_s": 891.67,
+   "shuffle_gb": 28.19,
+   "spill_gb": 0.53,
+   "mem_peak_gib": 7.25,
+   "disk_peak_gib": 26.54,
+   "disk_total_gib": 53.9,
+   "executors_lost": [
+    0,
+    0,
+    0
+   ],
+   "usd_per_run": 0.15,
+   "runs": [
+    {
+     "label": "e6_w4_n2std2_x2_r1",
+     "compute_s": 844.8,
+     "total_s": 894.84,
+     "partitions": 128,
+     "setting": "E1b",
+     "exec": "5900m x 2",
+     "driver": "2048m",
+     "shuffle_gb": 28.19,
+     "spill_gb": 0.532,
+     "mem_peak_gib": 7.24,
+     "mem_total_gib": 7.76,
+     "disk_peak_gib": 26.54,
+     "disk_total_gib": 53.9,
+     "lost": 0,
+     "usd": 0.148,
+     "usd_per_h": 0.5555,
+     "platforms": [
+      "Intel Broadwell (e2-standard-2)",
+      "Intel Ice Lake (n2-standard-2)"
+     ],
+     "fp_rows": 807001212,
+     "topk_rows": 68502088
+    },
+    {
+     "label": "e6_w4_n2std2_x2_r2",
+     "compute_s": 832.9,
+     "total_s": 903.05,
+     "partitions": 128,
+     "setting": "E1b",
+     "exec": "5900m x 2",
+     "driver": "2048m",
+     "shuffle_gb": 28.19,
+     "spill_gb": 0.528,
+     "mem_peak_gib": 7.25,
+     "mem_total_gib": 7.76,
+     "disk_peak_gib": 26.17,
+     "disk_total_gib": 53.9,
+     "lost": 0,
+     "usd": 0.147,
+     "usd_per_h": 0.5555,
+     "platforms": [
+      "Intel Broadwell (e2-standard-2)",
+      "Intel Ice Lake (n2-standard-2)"
+     ],
+     "fp_rows": 807001212,
+     "topk_rows": 68502088
+    },
+    {
+     "label": "e6_w4_n2std2_x2_r3",
+     "compute_s": 833.2,
+     "total_s": 877.11,
+     "partitions": 128,
+     "setting": "E1b",
+     "exec": "5900m x 2",
+     "driver": "2048m",
+     "shuffle_gb": 28.19,
+     "spill_gb": 0.532,
+     "mem_peak_gib": 7.07,
+     "mem_total_gib": 7.76,
+     "disk_peak_gib": 26.4,
+     "disk_total_gib": 53.9,
+     "lost": 0,
+     "usd": 0.143,
+     "usd_per_h": 0.5555,
+     "platforms": [
+      "Intel Broadwell (e2-standard-2)",
+      "Intel Ice Lake (n2-standard-2)"
+     ],
+     "fp_rows": 807001212,
+     "topk_rows": 68502088
+    }
+   ]
+  },
+  "w4_n2std2_x4": {
+   "n": 3,
+   "compute_mean_s": 1762.4,
+   "compute_std_s": 5.6,
+   "total_mean_s": 1813.22,
+   "shuffle_gb": 58.83,
+   "spill_gb": 11.26,
+   "mem_peak_gib": 7.66,
+   "disk_peak_gib": 37.3,
+   "disk_total_gib": 53.9,
+   "executors_lost": [
+    1,
+    2,
+    0
+   ],
+   "usd_per_run": 0.29,
+   "runs": [
+    {
+     "label": "e6_w4_n2std2_x4_r1",
+     "compute_s": 1757.1,
+     "total_s": 1800.72,
+     "partitions": 256,
+     "setting": "E1b",
+     "exec": "5900m x 2",
+     "driver": "2048m",
+     "shuffle_gb": 58.833,
+     "spill_gb": 11.219,
+     "mem_peak_gib": 7.58,
+     "mem_total_gib": 7.76,
+     "disk_peak_gib": 37.3,
+     "disk_total_gib": 53.9,
+     "lost": 1,
+     "usd": 0.285,
+     "usd_per_h": 0.5555,
+     "platforms": [
+      "Intel Broadwell (e2-standard-2)",
+      "Intel Ice Lake (n2-standard-2)"
+     ],
+     "fp_rows": 1614002424,
+     "topk_rows": 137004176
+    },
+    {
+     "label": "e6_w4_n2std2_x4_r2",
+     "compute_s": 1768.3,
+     "total_s": 1824.24,
+     "partitions": 256,
+     "setting": "E1b",
+     "exec": "5900m x 2",
+     "driver": "2048m",
+     "shuffle_gb": 58.833,
+     "spill_gb": 11.255,
+     "mem_peak_gib": 7.66,
+     "mem_total_gib": 7.76,
+     "disk_peak_gib": 36.98,
+     "disk_total_gib": 53.9,
+     "lost": 2,
+     "usd": 0.291,
+     "usd_per_h": 0.5555,
+     "platforms": [
+      "Intel Broadwell (e2-standard-2)",
+      "Intel Ice Lake (n2-standard-2)"
+     ],
+     "fp_rows": 1614002424,
+     "topk_rows": 137004176
+    },
+    {
+     "label": "e6_w4_n2std2_x4_r3",
+     "compute_s": 1761.7,
+     "total_s": 1814.7,
+     "partitions": 256,
+     "setting": "E1b",
+     "exec": "5900m x 2",
+     "driver": "2048m",
+     "shuffle_gb": 58.833,
+     "spill_gb": 11.32,
+     "mem_peak_gib": 7.32,
+     "mem_total_gib": 7.76,
+     "disk_peak_gib": 37.21,
+     "disk_total_gib": 53.9,
+     "lost": 0,
+     "usd": 0.288,
+     "usd_per_h": 0.5555,
+     "platforms": [
+      "Intel Broadwell (e2-standard-2)",
+      "Intel Ice Lake (n2-standard-2)"
+     ],
+     "fp_rows": 1614002424,
+     "topk_rows": 137004176
+    }
+   ]
+  }
+ },
+ "executor_deaths": [
+  {
+   "label": "e6_w4_n2std2_x4_r1",
+   "cluster": "otto-e6nw",
+   "container": "container_1795872665537_0005_01_000003",
+   "exit": 143,
+   "t_ms": 1795876723090,
+   "oom_killer_names_container": 1,
+   "oom_killer_time": "2026-11-28T14:38:42Z",
+   "oom_killer_node": "otto-e6nw-w-0",
+   "yarn_pmem_limit_kill": 0
+  },
+  {
+   "label": "e6_w4_n2std2_x4_r2",
+   "cluster": "otto-e6nw",
+   "container": "container_1795872665537_0006_01_000004",
+   "exit": 143,
+   "t_ms": 1795878659959,
+   "oom_killer_names_container": 1,
+   "oom_killer_time": "2026-11-28T15:10:59Z",
+   "oom_killer_node": "otto-e6nw-w-3",
+   "yarn_pmem_limit_kill": 0
+  },
+  {
+   "label": "e6_w4_n2std2_x4_r2",
+   "cluster": "otto-e6nw",
+   "container": "container_1795872665537_0006_01_000003",
+   "exit": 143,
+   "t_ms": 1795878660903,
+   "oom_killer_names_container": 1,
+   "oom_killer_time": "2026-11-28T15:11:00Z",
+   "oom_killer_node": "otto-e6nw-w-1",
+   "yarn_pmem_limit_kill": 0
+  }
+ ],
+ "failed_runs": [
+  {
+   "label": "e6_single_n2std8_x4_r1",
+   "cluster": "otto-e6ns",
+   "setting": "default",
+   "props": "Dataproc default",
+   "attempt": 1,
+   "t_submit": 1795885674.555988,
+   "t_fail": 1795886117.687596,
+   "rc": 1,
+   "output_tail": "alPlan.transformDownWithPruning(LogicalPlan.scala:37)\n\t\tat org.apache.spark.sql.catalyst.trees.TreeNode.transformDown(TreeNode.scala:479)\n\t\tat org.apache.spark.sql.execution.QueryExecution.eagerlyExecuteCommands(QueryExecution.scala:195)\n\t\tat org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyCommandExecuted$1(QueryExecution.scala:156)\n\t\tat scala.util.Try$.apply(Try.scala:217)\n\t\tat org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1393)\n\t\tat org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)\n\t\tat org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)\n\t\t... 18 more\n\nERROR: (gcloud.dataproc.jobs.submit.pyspark) Job [d2d88c45c0a9449c9c37a21c887033e5] failed with error:\nDriver received SIGTERM/SIGKILL signal and exited with 143 code, which potentially signifies a memory pressure.\nGoogle Cloud Dataproc Agent reports job failure. If logs are available, they can be found at:\nhttps://console.cloud.google.com/dataproc/jobs/d2d88c45c0a9449c9c37a21c887033e5?project=big-data-term-project&region=us-central1\ngcloud dataproc jobs wait 'd2d88c45c0a9449c9c37a21c887033e5' --region 'us-central1' --project 'big-data-term-project'\nhttps://console.cloud.google.com/storage/browser/big-data-term-project-otto/google-cloud-dataproc-metainfo/96cc5f3b-b8c5-4a7f-9672-3886b98415d7/jobs/d2d88c45c0a9449c9c37a21c887033e5/\ngs://big-data-term-project-otto/google-cloud-dataproc-metainfo/96cc5f3b-b8c5-4a7f-9672-3886b98415d7/jobs/d2d88c45c0a9449c9c37a21c887033e5/driveroutput.*\n",
+   "exit_143_in_output": true,
+   "oom_killer_events": [
+    {
+     "timestamp": "2026-11-28T17:13:38Z",
+     "message": "A process is killed due to memory pressure: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java -cp /usr/lib/spark/conf/:/usr/lib/spark/jars/slf4j-api-2.0.17.jar:/usr/lib/spark/jars/*:/etc/hadoop/conf/:/etc/hive/conf/:/usr/local/share/google/dataproc/lib/*:/usr/share/java/mysql.jar -Dscala.usejavacp=true -Xmx8192m -XX:+IgnoreUnrecognizedVMOptions --add-modules=jdk.incubator.vector --add-opens=java.base/jav"
+    }
+   ],
+   "cpu_platforms": {
+    "otto-e6ns-m": {
+     "zone": "us-central1-a",
+     "cpu_platform": "Intel Ice Lake",
+     "machine_type": "n2-standard-8"
+    }
+   }
+  }
+ ]
+}

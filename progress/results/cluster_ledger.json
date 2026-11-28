@@ -152,5 +152,51 @@
   "created": 1795748618.9453282,
   "deleted": 1795751615.792586,
   "verified_deleted": true
+ },
+ {
+  "name": "otto-e6s",
+  "workers": 0,
+  "worker_type": "e2-standard-8",
+  "usd_per_h": 0.348,
+  "created": 1795870227.4935539,
+  "deleted": 1795872078.992606,
+  "verified_deleted": true
+ },
+ {
+  "name": "otto-e6nw",
+  "workers": 4,
+  "worker_type": "n2-standard-2",
+  "usd_per_h": 0.5555,
+  "created": 1795872471.1490712,
+  "deleted": 1795882330.0433202,
+  "verified_deleted": true
+ },
+ {
+  "name": "otto-e6ns",
+  "workers": 0,
+  "worker_type": "n2-standard-8",
+  "usd_per_h": 0.4685,
+  "created": 1795882330.045459,
+  "deleted": 1795882378.896914,
+  "verified_deleted": true,
+  "note": "opened by the old runner at takeover"
+ },
+ {
+  "name": "otto-e6ns",
+  "workers": 0,
+  "worker_type": "n2-standard-8",
+  "usd_per_h": 0.4685,
+  "created": 1795882378.898693,
+  "deleted": 1795893336.652113,
+  "verified_deleted": true
+ },
+ {
+  "name": "otto-e6ns",
+  "workers": 0,
+  "worker_type": "n2-standard-8",
+  "usd_per_h": 0.4685,
+  "created": 1795897136.039497,
+  "deleted": 1795900541.292456,
+  "verified_deleted": true
  }
 ]

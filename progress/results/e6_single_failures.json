@@ -1,0 +1,27 @@
+[
+ {
+  "label": "e6_single_n2std8_x4_r1",
+  "cluster": "otto-e6ns",
+  "setting": "default",
+  "props": "Dataproc default",
+  "attempt": 1,
+  "t_submit": 1795885674.555988,
+  "t_fail": 1795886117.687596,
+  "rc": 1,
+  "output_tail": "alPlan.transformDownWithPruning(LogicalPlan.scala:37)\n\t\tat org.apache.spark.sql.catalyst.trees.TreeNode.transformDown(TreeNode.scala:479)\n\t\tat org.apache.spark.sql.execution.QueryExecution.eagerlyExecuteCommands(QueryExecution.scala:195)\n\t\tat org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyCommandExecuted$1(QueryExecution.scala:156)\n\t\tat scala.util.Try$.apply(Try.scala:217)\n\t\tat org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1393)\n\t\tat org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)\n\t\tat org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)\n\t\t... 18 more\n\nERROR: (gcloud.dataproc.jobs.submit.pyspark) Job [d2d88c45c0a9449c9c37a21c887033e5] failed with error:\nDriver received SIGTERM/SIGKILL signal and exited with 143 code, which potentially signifies a memory pressure.\nGoogle Cloud Dataproc Agent reports job failure. If logs are available, they can be found at:\nhttps://console.cloud.google.com/dataproc/jobs/d2d88c45c0a9449c9c37a21c887033e5?project=big-data-term-project&region=us-central1\ngcloud dataproc jobs wait 'd2d88c45c0a9449c9c37a21c887033e5' --region 'us-central1' --project 'big-data-term-project'\nhttps://console.cloud.google.com/storage/browser/big-data-term-project-otto/google-cloud-dataproc-metainfo/96cc5f3b-b8c5-4a7f-9672-3886b98415d7/jobs/d2d88c45c0a9449c9c37a21c887033e5/\ngs://big-data-term-project-otto/google-cloud-dataproc-metainfo/96cc5f3b-b8c5-4a7f-9672-3886b98415d7/jobs/d2d88c45c0a9449c9c37a21c887033e5/driveroutput.*\n",
+  "exit_143_in_output": true,
+  "oom_killer_events": [
+   {
+    "timestamp": "2026-11-28T17:13:38Z",
+    "message": "A process is killed due to memory pressure: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java -cp /usr/lib/spark/conf/:/usr/lib/spark/jars/slf4j-api-2.0.17.jar:/usr/lib/spark/jars/*:/etc/hadoop/conf/:/etc/hive/conf/:/usr/local/share/google/dataproc/lib/*:/usr/share/java/mysql.jar -Dscala.usejavacp=true -Xmx8192m -XX:+IgnoreUnrecognizedVMOptions --add-modules=jdk.incubator.vector --add-opens=java.base/jav"
+   }
+  ],
+  "cpu_platforms": {
+   "otto-e6ns-m": {
+    "zone": "us-central1-a",
+    "cpu_platform": "Intel Ice Lake",
+    "machine_type": "n2-standard-8"
+   }
+  }
+ }
+]
