@@ -1,0 +1,30 @@
+{
+ "label": "e6gen_x2",
+ "scale": 2,
+ "dest": "gs://big-data-term-project-otto/data/e6/train_x2.parquet",
+ "session_offset": 13000000,
+ "aid_offset": 2000000,
+ "schema": "struct<session:int,aid:int,ts:int,type:tinyint,idx:smallint>",
+ "files": 26,
+ "stats": {
+  "events": 433432192,
+  "sessions": 25799558,
+  "items": 3711206,
+  "max_session": 25899778,
+  "max_aid": 3855602
+ },
+ "timings": {
+  "total_s": 208.52
+ },
+ "spark_version": "4.1.2",
+ "cluster": {
+  "name": "otto-e6s",
+  "image": "3.0.5-debian13",
+  "master_type": "e2-standard-8",
+  "master_disk_gb": 150,
+  "num_workers": 0,
+  "worker_type": "",
+  "worker_disk_gb": null
+ },
+ "submit_wall_s": 227
+}

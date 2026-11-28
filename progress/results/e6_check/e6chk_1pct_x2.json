@@ -1,0 +1,61 @@
+{
+ "label": "e6chk_x2",
+ "args": {
+  "data": "/Users/muhammedabdullahozdemir/data/otto/e6_check/train_1pct_x2.parquet",
+  "pct": 100,
+  "shuffle_partitions": 64,
+  "aqe": "off",
+  "cache": "parquet",
+  "matrices": "count",
+  "out": "/Users/muhammedabdullahozdemir/data/otto/pilot_out/job_out/e6chk_x2",
+  "topk": 20,
+  "label": "e6chk_x2",
+  "json": "results/e6_check/e6chk_1pct_x2.json",
+  "master": "local[*]",
+  "driver_memory": "8g",
+  "eventlog": null,
+  "cleanup": true
+ },
+ "spark_version": "4.2.0",
+ "python": "3.12.9",
+ "app_id": "local-1795833852012",
+ "conf": {
+  "master": "local[*]",
+  "default_parallelism": 10,
+  "spark.executor.memory": null,
+  "spark.executor.cores": null,
+  "spark.executor.instances": null,
+  "spark.driver.memory": "8g",
+  "spark.dynamicAllocation.enabled": null,
+  "spark.executor.memoryOverhead": null,
+  "spark.eventLog.dir": null,
+  "shuffle_partitions": "64",
+  "aqe": "false",
+  "executors_seen": 1
+ },
+ "ts_range": null,
+ "t_start_epoch": 1795833850.3,
+ "t_end_epoch": 1795833863.6,
+ "timings": {
+  "session_s": 2.75,
+  "matrix_write_s": 6.35,
+  "fingerprint_s": 0.41,
+  "topk_count_s": 2.01,
+  "total_s": 13.29
+ },
+ "fingerprint": {
+  "rows": 6103496,
+  "sum_count": 27171840,
+  "s1": 25214991820850,
+  "s2": 25214991820850,
+  "h": 3058670360218402
+ },
+ "topk": {
+  "count": {
+   "rows": 3698332,
+   "items": 322731,
+   "sum_aid_b": 3184016127827,
+   "h": 1849544431515227
+  }
+ }
+}
