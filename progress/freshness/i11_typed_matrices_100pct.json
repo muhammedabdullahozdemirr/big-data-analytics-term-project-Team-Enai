@@ -1,0 +1,210 @@
+{
+ "what": "type-specific matrix use: each of the three prediction lists is built from the matrix suited to that event type",
+ "rule": {
+  "clicks": "session history + time-weighted matrix (topk_general, w divided by the train time span as in progress/scripts/recall_eval_local.py)",
+  "carts": "session history + click/cart/order-weighted matrix (topk_cartorder)",
+  "orders": "session history + topk_cartorder + beta * topk_buy2buy for history items the session carted or ordered"
+ },
+ "matrices": "recall_lt100",
+ "eval_sessions": 1783737,
+ "single_matrix_cartorder": {
+  "recall20": {
+   "clicks": 0.49158,
+   "carts": 0.39363,
+   "orders": 0.58588,
+   "total": 0.51878
+  },
+  "by_day": {
+   "0": {
+    "clicks": 0.49043,
+    "carts": 0.39541,
+    "orders": 0.58224,
+    "total": 0.51701
+   },
+   "1": {
+    "clicks": 0.4978,
+    "carts": 0.40665,
+    "orders": 0.58718,
+    "total": 0.52408
+   },
+   "2": {
+    "clicks": 0.49672,
+    "carts": 0.40495,
+    "orders": 0.58679,
+    "total": 0.52323
+   },
+   "3": {
+    "clicks": 0.49564,
+    "carts": 0.3977,
+    "orders": 0.60111,
+    "total": 0.52954
+   },
+   "4": {
+    "clicks": 0.48948,
+    "carts": 0.38561,
+    "orders": 0.59071,
+    "total": 0.51905
+   },
+   "5": {
+    "clicks": 0.48825,
+    "carts": 0.38157,
+    "orders": 0.58365,
+    "total": 0.51348
+   },
+   "6": {
+    "clicks": 0.48466,
+    "carts": 0.3866,
+    "orders": 0.57664,
+    "total": 0.51043
+   }
+  }
+ },
+ "single_matrix_general": {
+  "recall20": {
+   "clicks": 0.50175,
+   "carts": 0.39061,
+   "orders": 0.58317,
+   "total": 0.51726
+  }
+ },
+ "fixed_rule_beta_1": {
+  "recall20": {
+   "clicks": 0.50175,
+   "carts": 0.39363,
+   "orders": 0.58591,
+   "total": 0.51981
+  },
+  "hits": {
+   "clicks": 872026,
+   "carts": 222838,
+   "orders": 182162
+  },
+  "labels": {
+   "clicks": 1737968,
+   "carts": 566105,
+   "orders": 310905
+  },
+  "by_day": {
+   "0": {
+    "clicks": 0.50166,
+    "carts": 0.39541,
+    "orders": 0.58208,
+    "total": 0.51804
+   },
+   "1": {
+    "clicks": 0.50855,
+    "carts": 0.40665,
+    "orders": 0.58716,
+    "total": 0.52514
+   },
+   "2": {
+    "clicks": 0.50584,
+    "carts": 0.40495,
+    "orders": 0.58696,
+    "total": 0.52424
+   },
+   "3": {
+    "clicks": 0.5058,
+    "carts": 0.3977,
+    "orders": 0.60117,
+    "total": 0.53059
+   },
+   "4": {
+    "clicks": 0.49913,
+    "carts": 0.38561,
+    "orders": 0.59066,
+    "total": 0.51999
+   },
+   "5": {
+    "clicks": 0.49828,
+    "carts": 0.38157,
+    "orders": 0.58374,
+    "total": 0.51454
+   },
+   "6": {
+    "clicks": 0.49488,
+    "carts": 0.3866,
+    "orders": 0.57674,
+    "total": 0.51151
+   }
+  },
+  "gain_vs_single_cartorder": 0.00103
+ },
+ "beta_selection": {
+  "rule": "beta chosen by weighted Recall@20 on days 0-2 only; days 3-6 reported for the chosen beta, beta=1 and the single cartorder matrix",
+  "candidates": [
+   1.0,
+   2.0,
+   5.0,
+   10.0,
+   20.0
+  ],
+  "dev_days_0_2": {
+   "1.0": {
+    "clicks": 0.50537,
+    "carts": 0.40238,
+    "orders": 0.58532,
+    "total": 0.52245
+   },
+   "2.0": {
+    "clicks": 0.50537,
+    "carts": 0.40238,
+    "orders": 0.58536,
+    "total": 0.52247
+   },
+   "5.0": {
+    "clicks": 0.50537,
+    "carts": 0.40238,
+    "orders": 0.58545,
+    "total": 0.52252
+   },
+   "10.0": {
+    "clicks": 0.50537,
+    "carts": 0.40238,
+    "orders": 0.58536,
+    "total": 0.52247
+   },
+   "20.0": {
+    "clicks": 0.50537,
+    "carts": 0.40238,
+    "orders": 0.58509,
+    "total": 0.5223
+   }
+  },
+  "chosen_beta": 5.0,
+  "holdout_days_3_6": {
+   "single_cartorder": {
+    "clicks": 0.48912,
+    "carts": 0.38749,
+    "orders": 0.58626,
+    "total": 0.51692
+   },
+   "beta_1": {
+    "clicks": 0.49915,
+    "carts": 0.38749,
+    "orders": 0.58632,
+    "total": 0.51795
+   },
+   "beta_5.0": {
+    "clicks": 0.49915,
+    "carts": 0.38749,
+    "orders": 0.58665,
+    "total": 0.51815
+   }
+  },
+  "whole_week_chosen_beta": {
+   "clicks": 0.50175,
+   "carts": 0.39363,
+   "orders": 0.58616,
+   "total": 0.51996
+  },
+  "whole_week_orders_by_beta": {
+   "1.0": 0.58591,
+   "2.0": 0.586,
+   "5.0": 0.58616,
+   "10.0": 0.58611,
+   "20.0": 0.58595
+  }
+ },
+ "peak_rss_gib": 3.07
+}
