@@ -1,0 +1,159 @@
+{
+ "what": "time to refresh the top-20 lists when a snapshot interval of new pairs arrives",
+ "incremental": "re-rank only items with new pairs in the interval; time between two snapshots of snapgen.iter_snapshots (reads the interval's pairs, updates cumulative counts, re-ranks)",
+ "full": "re-rank every item from base counts on disk plus cumulative test-week counts held in memory",
+ "prepare": "first snapshot: staging test-week pairs, reading the base counts once, initial top-20; not part of either refresh time",
+ "interval_s": 86400,
+ "matrix_sample": "session % 100 < 20",
+ "base": "base_counts_20pct.parquet",
+ "n_snapshots": 7,
+ "machine": "macOS-27.2-arm64-arm-64bit",
+ "cpu_count": 10,
+ "polars": "2.0.0",
+ "polars_threads": 10,
+ "loadavg_start": [
+  1.08642578125,
+  4.13916015625,
+  6.1240234375
+ ],
+ "power_start": {
+  "source": "AC Power",
+  "low_power_mode": false
+ },
+ "passes": 3,
+ "full_repeats": 3,
+ "loadavg_end": [
+  15.22509765625,
+  8.25732421875,
+  7.400390625
+ ],
+ "power_end": {
+  "source": "AC Power",
+  "low_power_mode": false
+ },
+ "prepare_s": [
+  12.52,
+  12.43,
+  12.36
+ ],
+ "incremental_summary": {
+  "steps": 6,
+  "median_s": 1.02025,
+  "p95_s": 1.1567,
+  "max_s": 1.3065,
+  "sum_s": 6.07,
+  "median_touched_items": 146260.0
+ },
+ "full_rebuild": [
+  {
+   "k": 1,
+   "t_k": 1661205600,
+   "rows": 24860666,
+   "t_s": [
+    13.359,
+    13.614,
+    13.434
+   ],
+   "t_median_s": 13.434,
+   "identical_to_incremental": true
+  },
+  {
+   "k": 3,
+   "t_k": 1661378400,
+   "rows": 25087819,
+   "t_s": [
+    13.224,
+    13.782,
+    13.881
+   ],
+   "t_median_s": 13.782,
+   "identical_to_incremental": true
+  },
+  {
+   "k": 6,
+   "t_k": 1661637600,
+   "rows": 25443967,
+   "t_s": [
+    14.179,
+    14.452,
+    14.268
+   ],
+   "t_median_s": 14.268,
+   "identical_to_incremental": true
+  }
+ ],
+ "incremental_per_step": [
+  {
+   "k": 1,
+   "t_k": 1661205600,
+   "touched_items": 132311,
+   "new_raw_pairs": 5666050,
+   "t_median_s": 0.7012,
+   "t_s": [
+    0.7652,
+    0.6676,
+    0.7012
+   ]
+  },
+  {
+   "k": 2,
+   "t_k": 1661292000,
+   "touched_items": 145851,
+   "new_raw_pairs": 6504338,
+   "t_median_s": 0.8696,
+   "t_s": [
+    0.8696,
+    0.8762,
+    0.82
+   ]
+  },
+  {
+   "k": 3,
+   "t_k": 1661378400,
+   "touched_items": 146669,
+   "new_raw_pairs": 6492118,
+   "t_median_s": 0.9689,
+   "t_s": [
+    0.95,
+    0.9689,
+    1.1698
+   ]
+  },
+  {
+   "k": 4,
+   "t_k": 1661464800,
+   "touched_items": 143502,
+   "new_raw_pairs": 6150912,
+   "t_median_s": 1.0716,
+   "t_s": [
+    1.0632,
+    1.0716,
+    1.2273
+   ]
+  },
+  {
+   "k": 5,
+   "t_k": 1661551200,
+   "touched_items": 151832,
+   "new_raw_pairs": 7013520,
+   "t_median_s": 1.1567,
+   "t_s": [
+    1.1341,
+    1.1567,
+    1.2587
+   ]
+  },
+  {
+   "k": 6,
+   "t_k": 1661637600,
+   "touched_items": 163856,
+   "new_raw_pairs": 8230666,
+   "t_median_s": 1.3065,
+   "t_s": [
+    1.3065,
+    1.2762,
+    1.3612
+   ]
+  }
+ ]
+}
