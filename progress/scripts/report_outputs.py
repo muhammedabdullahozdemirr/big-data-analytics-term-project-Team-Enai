@@ -19,6 +19,10 @@ def node(rs, key):
     return (max(v[key + "_used_peak_gib"] for v in wk), wk[0][key + "_total_gib"]) if wk else (None, None)
 def cost(rs): return mean([r["submit_wall_s"] for r in rs]) * RATE[rs[0]["cluster"]["name"]] / 3600
 
+PLAT = J(f"{R}/cpu_platforms_past_clusters.json")["clusters"] if os.path.exists(f"{R}/cpu_platforms_past_clusters.json") else {}
+def plat(cl):
+    v = PLAT.get(cl, {}); w = {k: x for k, x in v.items() if "-w-" in k} or v
+    return " / ".join(sorted({y for x in w.values() for y in x})) or "unknown"
 FACTS = []
 def fact(sec, desc, val, src): FACTS.append((sec, desc, val, src))
 
@@ -34,6 +38,8 @@ for name, pre, vcpu in CFG:
                       mem=mem, cost=cost(rs), execs=sorted({f'{r.get("executor_target")} x {r["conf"]["spark.executor.cores"]} core, {r["conf"]["spark.executor.memory"]}' for r in rs}),
                       warm=[r.get("executor_warmup_target_s") for r in rs], rss=max(max(v.get("ProcessTreeJVMRSSMemory", 0) for k, v in r["eventlog"]["executor_peak_gib"].items() if k != "driver") for r in rs))
     src = f"progress/results/{pre}_r*.json"
+    rows[name]["plat"] = plat(rs[0]["cluster"]["name"])
+    fact("Cloud: full data (64 partitions, AQE off)", f"{name}: CPU platform of worker nodes (single node: the node); cluster", f'{rows[name]["plat"]}; {rs[0]["cluster"]["name"]}', "progress/results/cpu_platforms_past_clusters.json")
     fact("Cloud: full data (64 partitions, AQE off)", f"{name}: compute s (mean ± std, n={len(rs)})", ms(c), src)
     fact("Cloud: full data (64 partitions, AQE off)", f"{name}: total s", ms(rows[name]["total"]), src)
     fact("Cloud: full data (64 partitions, AQE off)", f"{name}: disk spill GB / shuffle write GB", f'{rows[name]["spill"]:.2f} / {rows[name]["shuffle"]:.2f}', src)
@@ -83,9 +89,36 @@ for cl, v in DEATH.items():
     if "error" not in v: fact("Executor deaths", f"{cl}: executors lost / Dataproc oom-killer log events / matched within 10 s / YARN memory-limit kills", f'{v["executors_lost"]} / {v["oom_killer_events"]} / {v["matched_to_oom_killer"]} / {v["yarn_memory_limit_kills"]}', "progress/results/executor_death_causes.json")
 now = max(e.get("deleted") or e["created"] for e in LED)
 fact("Cost and run counts", "total cluster spend $ (VM + Dataproc fee; disks and storage not included)", f'{sum(e["usd_per_h"] * ((e.get("deleted") or now) - e["created"]) / 3600 for e in LED):.2f}', "progress/results/cluster_ledger.json")
-cnt = {p: len(glob.glob(f"{R}/{p}_*_r?.json")) for p in ("e1", "e2", "e2b", "e3", "e5", "e5b", "e1b")}
+cnt = {p: len(glob.glob(f"{R}/{p}_*_r?.json")) for p in ("e1", "e2", "e2b", "e3", "e5", "e5b", "e1b", "e6")}
 fact("Cost and run counts", "benchmark runs per experiment / total (smoke and recall runs not counted)", f"{cnt} / {sum(cnt.values())}", "progress/results/e*_r?.json")
 
+E6 = J(f"{R}/e6_summary.json") if os.path.exists(f"{R}/e6_summary.json") else None
+E6N = {"w4_n2std2": "4x n2-std-2 (1 exec/worker, 5900m x 2 cores)", "single_n2std8": "1x n2-std-8, default setting", "single_n2std8_tuned": "1x n2-std-8, tuned setting", "single_e2std8": "1x e2-std-8, default setting (first attempt, Intel Broadwell)"}
+e6 = {}
+if E6:
+    SEC = "Cloud: E6 data scaling (partitions 64 x scale, AQE off, count matrix)"; src = "progress/results/e6_summary.json"
+    for key, v in E6["summary"].items():
+        cfg, k = key.rsplit("_x", 1); k = int(k); r0 = v["runs"][0]; e6[(cfg, k)] = v; c = [r["compute_s"] for r in v["runs"]]
+        fact(SEC, f"{E6N[cfg]}, {k}x data: compute s (n={v['n']}); total s; partitions", f'{ms(c) if len(c) > 1 else f"{c[0]:.0f} (single run)"}; {v["total_mean_s"]:.0f}; {r0["partitions"]}', src)
+        fact(SEC, f"{E6N[cfg]}, {k}x data: shuffle GB; disk spill GB; peak node RAM GiB / total; peak disk GiB / total; lost executors per run; $/run",
+             f'{v["shuffle_gb"]}; {v["spill_gb"]}; {v["mem_peak_gib"]} / {r0["mem_total_gib"]}; {v["disk_peak_gib"]} / {v["disk_total_gib"]}; {v["executors_lost"]}; {v["usd_per_run"]}', src)
+        fact(SEC, f"{E6N[cfg]}, {k}x data: executor memory x cores; driver memory; CPU platforms", f'{r0["exec"]}; {r0["driver"]}; {", ".join(r0["platforms"]) or "Intel Broadwell (from Cloud Logging)"}', src)
+    for cfg in ("w4_n2std2", "single_n2std8", "single_n2std8_tuned"):
+        for a_, b_ in ((1, 2), (2, 4), (1, 4)):
+            if (cfg, a_) in e6 and (cfg, b_) in e6: fact(SEC, f"{E6N[cfg]}: compute time ratio {b_}x / {a_}x data", f'{e6[(cfg, b_)]["compute_mean_s"] / e6[(cfg, a_)]["compute_mean_s"]:.2f}', src)
+    for k in (1, 2, 4):
+        for cfg in ("single_n2std8", "single_n2std8_tuned"):
+            if (cfg, k) in e6 and ("w4_n2std2", k) in e6: fact(SEC, f"{k}x data, both Intel Ice Lake: cluster compute s / single node ({'tuned' if 'tuned' in cfg else 'default'}) compute s", f'{e6[("w4_n2std2", k)]["compute_mean_s"] / e6[(cfg, k)]["compute_mean_s"]:.2f}', src)
+    for x in E6["failed_runs"]: fact(SEC, f'failed run {x["label"]} ({x["setting"]} setting, attempt {x["attempt"]}): Dataproc oom-killer events; killed process', f'{len(x["oom_killer_events"] or [])}; {"driver JVM (-Xmx8192m)" if any("-Xmx8192m" in o["message"] for o in x["oom_killer_events"] or []) else "see file"}', "progress/results/e6_single_failures.json")
+    for x in E6["executor_deaths"]: fact(SEC, f'lost executor in {x["label"]}: exit code; named in Dataproc oom-killer log; node; YARN memory-limit kills', f'{x["exit"]}; {bool(x["oom_killer_names_container"])}; {x["oom_killer_node"]}; {x["yarn_pmem_limit_kill"]}', src)
+    for k, v in E6["notes"].items(): fact(SEC, f"note: {k}", v, src)
+    if "1x e2-std-8" in rows and ("single_e2std8", 1) in e6:
+        fact("Single node vs cluster and CPU platform", "1x e2-std-8 (E2b, 3 runs): compute s; CPU platform", f'{ms(rows["1x e2-std-8"]["comp"])}; {rows["1x e2-std-8"]["plat"]}', "progress/results/e2b_single_e2std8_p100_r*.json, cpu_platforms_past_clusters.json")
+        fact("Single node vs cluster and CPU platform", "1x e2-std-8 (same settings, 28 Nov, 1 run): compute s; CPU platform", f'{e6[("single_e2std8", 1)]["compute_mean_s"]:.0f}; Intel Broadwell', "progress/results/e6_single_e2std8_x1_r1.json, cpu_platforms_past_clusters.json")
+        for n_ in ("4x e2-std-2", "4x e2-std-2, 1 exec/worker", "2x e2-std-4", "4x n2-std-2"):
+            if n_ in rows: fact("Single node vs cluster and CPU platform", f"{n_}: compute s; CPU platform; ratio to E2b single node (CPU platforms differ)", f'{ms(rows[n_]["comp"])}; {rows[n_]["plat"]}; {mean(rows[n_]["comp"]) / mean(rows["1x e2-std-8"]["comp"]):.2f}', "progress/results/*.json, cpu_platforms_past_clusters.json")
+        fact("Single node vs cluster and CPU platform", "same CPU platform (Intel Ice Lake), 1x data: 4x n2-std-2 compute s / 1x n2-std-8 default compute s = ratio", f'{e6[("w4_n2std2", 1)]["compute_mean_s"]:.0f} / {e6[("single_n2std8", 1)]["compute_mean_s"]:.0f} = {e6[("w4_n2std2", 1)]["compute_mean_s"] / e6[("single_n2std8", 1)]["compute_mean_s"]:.2f}', src)
+        fact("Single node vs cluster and CPU platform", "same CPU platform (Intel Broadwell), 1x data: 4x e2-std-2 1 exec/worker compute s / 1x e2-std-8 compute s (1 run) = ratio", f'{mean(rows["4x e2-std-2, 1 exec/worker"]["comp"]):.0f} / {e6[("single_e2std8", 1)]["compute_mean_s"]:.0f} = {mean(rows["4x e2-std-2, 1 exec/worker"]["comp"]) / e6[("single_e2std8", 1)]["compute_mean_s"]:.2f}', src)
 rec = sorted(glob.glob(f"{R}/recall_*.json"))
 for f in rec:
     r = J(f)
@@ -141,12 +174,13 @@ for sec, desc, val, src in FACTS:
 open(f"{OUT}/facts.md", "w").write("\n".join(L) + "\n")
 json.dump([dict(section=a, what=b, value=c, source=d) for a, b, c, d in FACTS], open(f"{OUT}/facts.json", "w"), indent=1, ensure_ascii=False)
 
-T = ["\\begin{table}[t]", "\\caption{Full-data runs (64 partitions, mean $\\pm$ std of 3 runs; spill in GB, peak node RAM in GiB)}", "\\label{tab:configs}", "\\centering", "\\footnotesize", "\\setlength{\\tabcolsep}{3pt}",
-     "\\begin{tabular}{lrrrrr}", "\\hline", "Workers & vCPU & Time (s) & Spill & RAM & \\$/run \\\\", "\\hline"]
+T = ["\\begin{table}[t]", "\\caption{Full-data runs (64 partitions, mean $\\pm$ std of 3 runs; spill in GB, peak node RAM in GiB without page cache; CPU: BDW = Intel Broadwell, CLX = Cascade Lake, Rome = AMD Rome)}", "\\label{tab:configs}", "\\centering", "\\footnotesize", "\\setlength{\\tabcolsep}{3pt}",
+     "\\begin{tabular}{lrlrrrr}", "\\hline", "Workers & vCPU & CPU & Time (s) & Spill & RAM & \\$/run \\\\", "\\hline"]
 tex = lambda n: n.replace("x ", "$\\times$", 1)
+SHORT = {"Intel Broadwell": "BDW", "Intel Cascade Lake": "CLX", "Intel Ice Lake": "ICX", "AMD Rome": "Rome"}
 for name, v in rows.items():
-    T.append(f'{tex(name)} & {v["vcpu"]} & {mean(v["comp"]):.0f} $\\pm$ {sd(v["comp"]):.0f} & {v["spill"]:.2f} & {v["mem"][0]:.1f} / {v["mem"][1]:.1f} & {v["cost"]:.3f} \\\\')
-if lap: T.append(f'Laptop (M2 Pro) & {lap[0]["conf"]["default_parallelism"]} & {mean(lc):.0f} & {mean([r["eventlog"]["totals"]["disk_spill_gb"] for r in lap]):.1f} & -- & -- \\\\')
+    T.append(f'{tex(name)} & {v["vcpu"]} & {SHORT.get(v["plat"], v["plat"])} & {mean(v["comp"]):.0f} $\\pm$ {sd(v["comp"]):.0f} & {v["spill"]:.2f} & {v["mem"][0]:.1f} / {v["mem"][1]:.1f} & {v["cost"]:.3f} \\\\')
+if lap: T.append(f'Laptop (M2 Pro) & {lap[0]["conf"]["default_parallelism"]} & M2 & {mean(lc):.0f} & {mean([r["eventlog"]["totals"]["disk_spill_gb"] for r in lap]):.1f} & -- & -- \\\\')
 T += ["\\hline", "\\end{tabular}", "\\end{table}"]
 open(f"{OUT}/tab_configs.tex", "w").write("\n".join(T) + "\n")
 T = ["\\begin{table}[t]", "\\caption{Caching the pair matrix for three weighted matrices (full data, 4 workers, mean $\\pm$ std of 3 runs; shuffle and spill in GB, peak node RAM in GiB)}", "\\label{tab:caching}", "\\centering", "\\footnotesize",
@@ -156,6 +190,17 @@ for c in cache_rows:
 T += ["\\hline", "\\end{tabular}", "\\end{table}"]
 open(f"{OUT}/tab_caching.tex", "w").write("\n".join(T) + "\n")
 
+if e6:
+    T = ["\\begin{table}[t]", "\\caption{Data scaling on Intel Ice Lake nodes (8 vCPU; partitions 64 $\\times$ scale; compute time in s, mean $\\pm$ std of 3 runs, 1$\\times$ rows are single runs; shuffle and spill in GB; peak node RAM in GiB without page cache)}", "\\label{tab:scaling}", "\\centering", "\\footnotesize",
+         "\\setlength{\\tabcolsep}{3pt}", "\\begin{tabular}{llrrrrr}", "\\hline", "Setup & Data & Time (s) & Shuffle & Spill & RAM & Lost exec. \\\\", "\\hline"]
+    for cfg, lab in (("w4_n2std2", "4$\\times$n2-std-2"), ("single_n2std8", "1$\\times$n2-std-8, default"), ("single_n2std8_tuned", "1$\\times$n2-std-8, tuned")):
+        for k in (1, 2, 4):
+            if (cfg, k) in e6:
+                v = e6[(cfg, k)]; t_ = f'{v["compute_mean_s"]:.0f}' + (f' $\\pm$ {v["compute_std_s"]:.0f}' if v["compute_std_s"] is not None else "")
+                T.append(f'{lab} & {k}$\\times$ & {t_} & {v["shuffle_gb"]:.1f} & {v["spill_gb"]:.1f} & {v["mem_peak_gib"]:.1f} / {v["runs"][0]["mem_total_gib"]:.1f} & {" / ".join(map(str, v["executors_lost"]))} \\\\')
+            elif cfg == "single_n2std8" and any(x["label"].endswith(f"n2std8_x{k}_r1") for x in E6["failed_runs"]): T.append(f'{lab} & {k}$\\times$ & failed (driver OOM-killed) & -- & -- & -- & -- \\\\')
+    T += ["\\hline", "\\end{tabular}", "\\end{table}"]
+    open(f"{OUT}/tab_scaling.tex", "w").write("\n".join(T) + "\n")
 plt.rcParams.update({"font.family": "serif", "font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8, "axes.linewidth": 0.6, "pdf.fonttype": 42})
 BLUE, ORANGE, GREEN, GREY = "#0072B2", "#D55E00", "#009E73", "#666666"
 fig, ax = plt.subplots(1, 3, figsize=(7.0, 2.0), gridspec_kw={"width_ratios": [1, 1.25, 1]}, constrained_layout=True)
@@ -166,7 +211,7 @@ for pct, col, mk in ((100, BLUE, "o"), (25, ORANGE, "s")):
     ax[0].plot(ws, [mean(e1[(pct, 2)]) / mean(e1[(pct, w)]) for w in ws], color=col, marker=mk, ms=3.5, lw=1.1, label=f"{pct}% data")
 ax[0].set_xlabel("Workers (e2-standard-2)"); ax[0].set_ylabel("Speed-up vs. 2 workers"); ax[0].set_xticks(W); ax[0].legend(frameon=False, loc="upper left", handlelength=1.6, borderpad=0.1, fontsize=7)
 ax[0].text(0.97, 0.05, "(a)", transform=ax[0].transAxes, ha="right")
-bars = ([("Laptop M2 Pro (10)", lc, GREY)] if lap else []) + [(f'{n.replace("x ", "×", 1).replace("standard", "std").replace(", 1 exec/worker", "*")} ({rows[n]["vcpu"]})', rows[n]["comp"], BLUE)
+bars = ([("Laptop M2 Pro (10)", lc, GREY)] if lap else []) + [(f'{n.replace("x ", "×", 1).replace("standard", "std").replace(", 1 exec/worker", "*")} ({rows[n]["vcpu"]}{"" if rows[n]["plat"] == "Intel Broadwell" else ", " + SHORT.get(rows[n]["plat"], rows[n]["plat"])})', rows[n]["comp"], BLUE)
         for n in ("1x e2-std-8", "2x e2-std-4", "4x e2-std-2", "4x e2-std-2, 1 exec/worker", "4x e2-highmem-2", "4x n2-std-2", "5x e2-std-2") if n in rows]
 y = list(range(len(bars)))[::-1]
 ax[1].barh(y, [mean(b[1]) for b in bars], xerr=[sd(b[1]) for b in bars], color=[b[2] for b in bars], height=0.62, error_kw={"lw": 0.7, "capsize": 1.5})
@@ -180,4 +225,13 @@ ax[2].set_xlabel("Shuffle partitions"); ax[2].set_ylabel("Compute time (s)"); ax
 for a in ax:
     a.spines["top"].set_visible(False); a.spines["right"].set_visible(False); a.tick_params(width=0.6, length=2.5)
 fig.savefig(f"{OUT}/fig_results.pdf"); fig.savefig(f"{OUT}/fig_results.png", dpi=200)
+if e6:
+    fig, ax = plt.subplots(figsize=(3.4, 2.1), constrained_layout=True)
+    for cfg, lab, col, mk in (("w4_n2std2", "4×n2-std-2", BLUE, "o"), ("single_n2std8", "1×n2-std-8, default", ORANGE, "s"), ("single_n2std8_tuned", "1×n2-std-8, tuned", GREEN, "D")):
+        ks = [k for k in (1, 2, 4) if (cfg, k) in e6]
+        ax.errorbar(ks, [e6[(cfg, k)]["compute_mean_s"] for k in ks], yerr=[e6[(cfg, k)]["compute_std_s"] or 0 for k in ks], color=col, marker=mk, ms=3.5, lw=1.1, capsize=1.5, label=lab)
+    b = e6[("w4_n2std2", 1)]["compute_mean_s"]; ax.plot([1, 2, 4], [b, 2 * b, 4 * b], ls="--", color=GREY, lw=0.8, label="linear from 1× (cluster)")
+    ax.set_xticks([1, 2, 4]); ax.set_xticklabels(["1×", "2×", "4×"]); ax.set_xlabel("Data size (× full train)"); ax.set_ylabel("Compute time (s)"); ax.set_ylim(0, None); ax.legend(frameon=False, fontsize=7, loc="upper left")
+    ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False); ax.tick_params(width=0.6, length=2.5)
+    fig.savefig(f"{OUT}/fig_scaling.pdf"); fig.savefig(f"{OUT}/fig_scaling.png", dpi=200)
 print("facts:", len(FACTS), "| rows:", list(rows), "| cache rows:", [(c["tag"], c["mode"]) for c in cache_rows])
