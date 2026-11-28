@@ -1,0 +1,257 @@
+{
+ "source": "Cloud Logging google.dataproc.startup, line 'CPU platform: ...'",
+ "clusters": {
+  "otto-smoke": {
+   "otto-smoke-m": [
+    "Intel Broadwell"
+   ],
+   "otto-smoke-w-0": [
+    "Intel Broadwell"
+   ],
+   "otto-smoke-w-1": [
+    "Intel Broadwell"
+   ]
+  },
+  "otto-w2": {
+   "otto-w2-m": [
+    "Intel Broadwell"
+   ],
+   "otto-w2-w-0": [
+    "Intel Broadwell"
+   ],
+   "otto-w2-w-1": [
+    "Intel Broadwell"
+   ]
+  },
+  "otto-w3": {
+   "otto-w3-m": [
+    "Intel Broadwell"
+   ],
+   "otto-w3-w-0": [
+    "Intel Broadwell"
+   ],
+   "otto-w3-w-1": [
+    "Intel Broadwell"
+   ],
+   "otto-w3-w-2": [
+    "Intel Broadwell"
+   ]
+  },
+  "otto-w4": {
+   "otto-w4-m": [
+    "Intel Broadwell"
+   ],
+   "otto-w4-w-0": [
+    "Intel Broadwell"
+   ],
+   "otto-w4-w-1": [
+    "Intel Broadwell"
+   ],
+   "otto-w4-w-2": [
+    "Intel Broadwell"
+   ],
+   "otto-w4-w-3": [
+    "Intel Broadwell"
+   ]
+  },
+  "otto-w5": {
+   "otto-w5-m": [
+    "Intel Broadwell"
+   ],
+   "otto-w5-w-0": [
+    "Intel Broadwell"
+   ],
+   "otto-w5-w-1": [
+    "Intel Broadwell"
+   ],
+   "otto-w5-w-2": [
+    "Intel Broadwell"
+   ],
+   "otto-w5-w-3": [
+    "Intel Broadwell"
+   ],
+   "otto-w5-w-4": [
+    "Intel Broadwell"
+   ]
+  },
+  "otto-hm4": {
+   "otto-hm4-m": [
+    "Intel Broadwell"
+   ],
+   "otto-hm4-w-0": [
+    "Intel Broadwell"
+   ],
+   "otto-hm4-w-1": [
+    "Intel Broadwell"
+   ],
+   "otto-hm4-w-2": [
+    "Intel Broadwell"
+   ],
+   "otto-hm4-w-3": [
+    "Intel Broadwell"
+   ]
+  },
+  "otto-n2x4": {
+   "otto-n2x4-m": [
+    "Intel Broadwell"
+   ],
+   "otto-n2x4-w-0": [
+    "Intel Cascade Lake"
+   ],
+   "otto-n2x4-w-1": [
+    "Intel Cascade Lake"
+   ],
+   "otto-n2x4-w-2": [
+    "Intel Cascade Lake"
+   ],
+   "otto-n2x4-w-3": [
+    "Intel Cascade Lake"
+   ]
+  },
+  "otto-e4x2": {
+   "otto-e4x2-m": [
+    "Intel Broadwell"
+   ],
+   "otto-e4x2-w-0": [
+    "Intel Broadwell"
+   ],
+   "otto-e4x2-w-1": [
+    "Intel Broadwell"
+   ]
+  },
+  "otto-s8": {
+   "otto-s8-m": [
+    "AMD Rome"
+   ]
+  },
+  "otto-e3a": {
+   "otto-e3a-m": [
+    "Intel Broadwell"
+   ],
+   "otto-e3a-w-0": [
+    "Intel Broadwell"
+   ],
+   "otto-e3a-w-1": [
+    "Intel Broadwell"
+   ],
+   "otto-e3a-w-2": [
+    "Intel Broadwell"
+   ],
+   "otto-e3a-w-3": [
+    "Intel Broadwell"
+   ]
+  },
+  "otto-e3b": {
+   "otto-e3b-m": [
+    "Intel Broadwell"
+   ],
+   "otto-e3b-w-0": [
+    "Intel Broadwell"
+   ],
+   "otto-e3b-w-1": [
+    "Intel Broadwell"
+   ],
+   "otto-e3b-w-2": [
+    "Intel Broadwell"
+   ],
+   "otto-e3b-w-3": [
+    "Intel Broadwell"
+   ]
+  },
+  "otto-e5r1": {
+   "otto-e5r1-m": [
+    "Intel Broadwell"
+   ],
+   "otto-e5r1-w-0": [
+    "Intel Broadwell"
+   ],
+   "otto-e5r1-w-1": [
+    "Intel Broadwell"
+   ],
+   "otto-e5r1-w-2": [
+    "Intel Broadwell"
+   ],
+   "otto-e5r1-w-3": [
+    "Intel Broadwell"
+   ]
+  },
+  "otto-e5r2": {
+   "otto-e5r2-m": [
+    "Intel Broadwell"
+   ],
+   "otto-e5r2-w-0": [
+    "Intel Broadwell"
+   ],
+   "otto-e5r2-w-1": [
+    "Intel Broadwell"
+   ],
+   "otto-e5r2-w-2": [
+    "Intel Broadwell"
+   ],
+   "otto-e5r2-w-3": [
+    "Intel Broadwell"
+   ]
+  },
+  "otto-e5r3": {
+   "otto-e5r3-m": [
+    "Intel Broadwell"
+   ],
+   "otto-e5r3-w-0": [
+    "Intel Broadwell"
+   ],
+   "otto-e5r3-w-1": [
+    "Intel Broadwell"
+   ],
+   "otto-e5r3-w-2": [
+    "Intel Broadwell"
+   ],
+   "otto-e5r3-w-3": [
+    "Intel Broadwell"
+   ]
+  },
+  "otto-rec": {
+   "otto-rec-m": [
+    "Intel Broadwell"
+   ]
+  },
+  "otto-e5b": {
+   "otto-e5b-m": [
+    "Intel Broadwell"
+   ],
+   "otto-e5b-w-0": [
+    "Intel Broadwell"
+   ],
+   "otto-e5b-w-1": [
+    "Intel Broadwell"
+   ],
+   "otto-e5b-w-2": [
+    "Intel Broadwell"
+   ],
+   "otto-e5b-w-3": [
+    "Intel Broadwell"
+   ]
+  },
+  "otto-e1b": {
+   "otto-e1b-m": [
+    "Intel Broadwell"
+   ],
+   "otto-e1b-w-0": [
+    "Intel Broadwell"
+   ],
+   "otto-e1b-w-1": [
+    "Intel Broadwell"
+   ],
+   "otto-e1b-w-2": [
+    "Intel Broadwell"
+   ],
+   "otto-e1b-w-3": [
+    "Intel Broadwell"
+   ]
+  },
+  "otto-e6s": {
+   "otto-e6s-m": [
+    "Intel Broadwell"
+   ]
+  }
+ }
+}
