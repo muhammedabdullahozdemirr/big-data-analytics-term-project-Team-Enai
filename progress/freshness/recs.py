@@ -17,19 +17,26 @@ def top_neighbours(counts, k):
                   .select(pl.col("aid_a").alias("aid"), "aid_b", pl.col("n").alias("w")))
 
 
-def recommend(test, nb, pop):
-    """Same logic as eda/scripts/c1_recs.py. test: truncated test events; nb: aid, aid_b, w. Returns session, labels."""
+def recommend(test, nb, pop, nb_buy=None):
+    """Same logic as eda/scripts/c1_recs.py. test: truncated test events; nb: aid, aid_b, w. Returns session, labels.
+
+    nb_buy: optional second neighbour table, used only for history items the session carted or ordered; its w is added to the score.
+    """
     hist = (test.sort(["session", "ts", "idx"], descending=[False, True, True], maintain_order=True)
                 .unique(subset=["session", "aid"], keep="first", maintain_order=True)
                 .with_columns(pl.int_range(pl.len()).over("session").alias("rk")).filter(pl.col("rk") < HIST).select("session", "aid", "rk"))
     sessions = hist["session"].unique().sort()
     pop_df = pl.DataFrame({"aid": pop, "pscore": list(range(N_REC, 0, -1))}, schema={"aid": pl.Int32, "pscore": pl.Int32})
+    bought = test.filter(pl.col("type") > 0).select("session", "aid").unique() if nb_buy is not None else None
     out = []
     for i in range(0, len(sessions), CHUNK):
         ids = sessions[i:i + CHUNK]; h = hist.filter(pl.col("session").is_in(ids.implode()))
         hist_part = h.select("session", pl.col("aid").alias("cand"), (1000 - pl.col("rk")).cast(pl.Float64).alias("score") * 1e6)
-        cov_part = (h.join(nb, on="aid", how="inner").select("session", pl.col("aid_b").alias("cand"), pl.col("w").cast(pl.Float64).alias("score"))
-                     .group_by("session", "cand").agg(pl.col("score").sum()))
+        cov_part = h.join(nb, on="aid", how="inner").select("session", pl.col("aid_b").alias("cand"), pl.col("w").cast(pl.Float64).alias("score"))
+        if nb_buy is not None:
+            cov_part = pl.concat([cov_part, h.join(bought, on=["session", "aid"], how="semi").join(nb_buy, on="aid", how="inner")
+                                               .select("session", pl.col("aid_b").alias("cand"), pl.col("w").cast(pl.Float64).alias("score"))])
+        cov_part = cov_part.group_by("session", "cand").agg(pl.col("score").sum())
         cov_part = cov_part.join(h.select("session", pl.col("aid").alias("cand")), on=["session", "cand"], how="anti")
         pop_part = (pl.DataFrame({"session": ids}, schema={"session": pl.Int32}).join(pop_df, how="cross")
                       .select("session", pl.col("aid").alias("cand"), pl.col("pscore").cast(pl.Float64).alias("score") * 1e-3))
