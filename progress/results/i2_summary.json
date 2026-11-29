@@ -1,0 +1,604 @@
+{
+ "notes": {
+  "pack_key": "on: pair grouped by one int64 (aid << 32) | aid_b, unpacked after aggregation; off: grouped by (aid, aid_b)",
+  "mem_peak_gib": "MemTotal - MemAvailable, page cache not included",
+  "setup": "4 x n2-standard-2 (Intel Ice Lake), 1 executor per worker (5900m x 2 cores), partitions 64 x scale, AQE off, count matrix"
+ },
+ "all_runs_same_fingerprint_and_topk": {
+  "x1": true,
+  "x4": true
+ },
+ "summary": {
+  "x1_packoff": {
+   "n": 3,
+   "compute_mean_s": 449.0,
+   "compute_std_s": 9.4,
+   "compute_runs_s": [
+    459.9,
+    444.2,
+    443.0
+   ],
+   "matrix_write_mean_s": 270.41,
+   "shuffle_gb": 13.397,
+   "largest_stage_shuffle_gb": 8.238,
+   "spill_gb": 0.215,
+   "gc_s": 24.1,
+   "task_time_s": 3021.967,
+   "mem_peak_gib": 6.72,
+   "disk_peak_gib": 21.23,
+   "executors_removed": [
+    1,
+    0,
+    0
+   ],
+   "usd_per_run": 0.09,
+   "runs": [
+    {
+     "label": "i2_w4_n2std2_x1_packoff_r1",
+     "compute_s": 459.9,
+     "total_s": 573.74,
+     "matrix_write_s": 277.21,
+     "partitions": 64,
+     "shuffle_gb": 13.397,
+     "largest_stage_shuffle_gb": 8.238,
+     "spill_gb": 0.215,
+     "memory_spill_gb": 8.59,
+     "gc_s": 23.5,
+     "task_time_s": 3068.4,
+     "mem_peak_gib": 6.6,
+     "disk_peak_gib": 20.96,
+     "executors_removed": 1,
+     "usd": 0.105,
+     "fingerprint": {
+      "rows": 403500606,
+      "sum_count": 1360138462,
+      "s1": 1263632205295703,
+      "s2": 1263632205295703,
+      "h": 201895580836833467
+     },
+     "topk_count": {
+      "rows": 34251044,
+      "items": 1835930,
+      "sum_aid_b": 28212921451266,
+      "h": 17125799916179388
+     },
+     "platforms": [
+      "Intel Broadwell (e2-standard-2)",
+      "Intel Ice Lake (n2-standard-2)"
+     ]
+    },
+    {
+     "label": "i2_w4_n2std2_x1_packoff_r2",
+     "compute_s": 444.2,
+     "total_s": 487.55,
+     "matrix_write_s": 266.15,
+     "partitions": 64,
+     "shuffle_gb": 13.397,
+     "largest_stage_shuffle_gb": 8.238,
+     "spill_gb": 0.215,
+     "memory_spill_gb": 8.59,
+     "gc_s": 24.6,
+     "task_time_s": 2994.6,
+     "mem_peak_gib": 6.72,
+     "disk_peak_gib": 20.31,
+     "executors_removed": 0,
+     "usd": 0.082,
+     "fingerprint": {
+      "rows": 403500606,
+      "sum_count": 1360138462,
+      "s1": 1263632205295703,
+      "s2": 1263632205295703,
+      "h": 201895580836833467
+     },
+     "topk_count": {
+      "rows": 34251044,
+      "items": 1835930,
+      "sum_aid_b": 28212921451266,
+      "h": 17125799916179388
+     },
+     "platforms": [
+      "Intel Broadwell (e2-standard-2)",
+      "Intel Ice Lake (n2-standard-2)"
+     ]
+    },
+    {
+     "label": "i2_w4_n2std2_x1_packoff_r3",
+     "compute_s": 443.0,
+     "total_s": 495.46,
+     "matrix_write_s": 267.87,
+     "partitions": 64,
+     "shuffle_gb": 13.397,
+     "largest_stage_shuffle_gb": 8.238,
+     "spill_gb": 0.215,
+     "memory_spill_gb": 8.59,
+     "gc_s": 24.2,
+     "task_time_s": 3002.9,
+     "mem_peak_gib": 6.68,
+     "disk_peak_gib": 21.23,
+     "executors_removed": 0,
+     "usd": 0.084,
+     "fingerprint": {
+      "rows": 403500606,
+      "sum_count": 1360138462,
+      "s1": 1263632205295703,
+      "s2": 1263632205295703,
+      "h": 201895580836833467
+     },
+     "topk_count": {
+      "rows": 34251044,
+      "items": 1835930,
+      "sum_aid_b": 28212921451266,
+      "h": 17125799916179388
+     },
+     "platforms": [
+      "Intel Broadwell (e2-standard-2)",
+      "Intel Ice Lake (n2-standard-2)"
+     ]
+    }
+   ]
+  },
+  "x1_packon": {
+   "n": 3,
+   "compute_mean_s": 468.4,
+   "compute_std_s": 29.6,
+   "compute_runs_s": [
+    442.2,
+    462.4,
+    500.5
+   ],
+   "matrix_write_mean_s": 275.08,
+   "shuffle_gb": 11.172,
+   "largest_stage_shuffle_gb": 6.014,
+   "spill_gb": 0.0,
+   "gc_s": 24.6,
+   "task_time_s": 2906.2,
+   "mem_peak_gib": 6.9,
+   "disk_peak_gib": 20.49,
+   "executors_removed": [
+    1,
+    1,
+    1
+   ],
+   "usd_per_run": 0.093,
+   "runs": [
+    {
+     "label": "i2_w4_n2std2_x1_packon_r1",
+     "compute_s": 442.2,
+     "total_s": 576.38,
+     "matrix_write_s": 253.88,
+     "partitions": 64,
+     "shuffle_gb": 11.172,
+     "largest_stage_shuffle_gb": 6.014,
+     "spill_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "gc_s": 25.5,
+     "task_time_s": 2880.3,
+     "mem_peak_gib": 6.52,
+     "disk_peak_gib": 20.46,
+     "executors_removed": 1,
+     "usd": 0.097,
+     "fingerprint": {
+      "rows": 403500606,
+      "sum_count": 1360138462,
+      "s1": 1263632205295703,
+      "s2": 1263632205295703,
+      "h": 201895580836833467
+     },
+     "topk_count": {
+      "rows": 34251044,
+      "items": 1835930,
+      "sum_aid_b": 28212921451266,
+      "h": 17125799916179388
+     },
+     "platforms": [
+      "Intel Broadwell (e2-standard-2)",
+      "Intel Ice Lake (n2-standard-2)"
+     ]
+    },
+    {
+     "label": "i2_w4_n2std2_x1_packon_r2",
+     "compute_s": 462.4,
+     "total_s": 506.88,
+     "matrix_write_s": 273.73,
+     "partitions": 64,
+     "shuffle_gb": 11.172,
+     "largest_stage_shuffle_gb": 6.014,
+     "spill_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "gc_s": 23.6,
+     "task_time_s": 2916.0,
+     "mem_peak_gib": 6.9,
+     "disk_peak_gib": 20.43,
+     "executors_removed": 1,
+     "usd": 0.086,
+     "fingerprint": {
+      "rows": 403500606,
+      "sum_count": 1360138462,
+      "s1": 1263632205295703,
+      "s2": 1263632205295703,
+      "h": 201895580836833467
+     },
+     "topk_count": {
+      "rows": 34251044,
+      "items": 1835930,
+      "sum_aid_b": 28212921451266,
+      "h": 17125799916179388
+     },
+     "platforms": [
+      "Intel Broadwell (e2-standard-2)",
+      "Intel Ice Lake (n2-standard-2)"
+     ]
+    },
+    {
+     "label": "i2_w4_n2std2_x1_packon_r3",
+     "compute_s": 500.5,
+     "total_s": 561.27,
+     "matrix_write_s": 297.63,
+     "partitions": 64,
+     "shuffle_gb": 11.172,
+     "largest_stage_shuffle_gb": 6.014,
+     "spill_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "gc_s": 24.7,
+     "task_time_s": 2922.3,
+     "mem_peak_gib": 6.53,
+     "disk_peak_gib": 20.49,
+     "executors_removed": 1,
+     "usd": 0.095,
+     "fingerprint": {
+      "rows": 403500606,
+      "sum_count": 1360138462,
+      "s1": 1263632205295703,
+      "s2": 1263632205295703,
+      "h": 201895580836833467
+     },
+     "topk_count": {
+      "rows": 34251044,
+      "items": 1835930,
+      "sum_aid_b": 28212921451266,
+      "h": 17125799916179388
+     },
+     "platforms": [
+      "Intel Broadwell (e2-standard-2)",
+      "Intel Ice Lake (n2-standard-2)"
+     ]
+    }
+   ]
+  },
+  "x4_packoff": {
+   "n": 3,
+   "compute_mean_s": 1741.0,
+   "compute_std_s": 6.1,
+   "compute_runs_s": [
+    1747.8,
+    1736.1,
+    1739.0
+   ],
+   "matrix_write_mean_s": 1014.44,
+   "shuffle_gb": 58.833,
+   "largest_stage_shuffle_gb": 34.055,
+   "spill_gb": 11.312,
+   "gc_s": 82.367,
+   "task_time_s": 13349.967,
+   "mem_peak_gib": 7.68,
+   "disk_peak_gib": 37.47,
+   "executors_removed": [
+    1,
+    1,
+    1
+   ],
+   "usd_per_run": 0.288,
+   "runs": [
+    {
+     "label": "i2_w4_n2std2_x4_packoff_r1",
+     "compute_s": 1747.8,
+     "total_s": 1798.33,
+     "matrix_write_s": 1020.56,
+     "partitions": 256,
+     "shuffle_gb": 58.833,
+     "largest_stage_shuffle_gb": 34.055,
+     "spill_gb": 11.324,
+     "memory_spill_gb": 213.54,
+     "gc_s": 84.3,
+     "task_time_s": 13411.6,
+     "mem_peak_gib": 7.68,
+     "disk_peak_gib": 37.47,
+     "executors_removed": 1,
+     "usd": 0.285,
+     "fingerprint": {
+      "rows": 1614002424,
+      "sum_count": 5440553848,
+      "s1": 21376190365182812,
+      "s2": 21376190365182812,
+      "h": 806915725431652924
+     },
+     "topk_count": {
+      "rows": 137004176,
+      "items": 7343720,
+      "sum_aid_b": 523864213805064,
+      "h": 68502293252065681
+     },
+     "platforms": [
+      "Intel Broadwell (e2-standard-2)",
+      "Intel Ice Lake (n2-standard-2)"
+     ]
+    },
+    {
+     "label": "i2_w4_n2std2_x4_packoff_r2",
+     "compute_s": 1736.1,
+     "total_s": 1825.75,
+     "matrix_write_s": 1013.13,
+     "partitions": 256,
+     "shuffle_gb": 58.833,
+     "largest_stage_shuffle_gb": 34.055,
+     "spill_gb": 11.283,
+     "memory_spill_gb": 212.467,
+     "gc_s": 84.0,
+     "task_time_s": 13303.5,
+     "mem_peak_gib": 7.62,
+     "disk_peak_gib": 36.8,
+     "executors_removed": 1,
+     "usd": 0.294,
+     "fingerprint": {
+      "rows": 1614002424,
+      "sum_count": 5440553848,
+      "s1": 21376190365182812,
+      "s2": 21376190365182812,
+      "h": 806915725431652924
+     },
+     "topk_count": {
+      "rows": 137004176,
+      "items": 7343720,
+      "sum_aid_b": 523864213805064,
+      "h": 68502293252065681
+     },
+     "platforms": [
+      "Intel Broadwell (e2-standard-2)",
+      "Intel Ice Lake (n2-standard-2)"
+     ]
+    },
+    {
+     "label": "i2_w4_n2std2_x4_packoff_r3",
+     "compute_s": 1739.0,
+     "total_s": 1799.25,
+     "matrix_write_s": 1009.63,
+     "partitions": 256,
+     "shuffle_gb": 58.833,
+     "largest_stage_shuffle_gb": 34.055,
+     "spill_gb": 11.329,
+     "memory_spill_gb": 213.675,
+     "gc_s": 78.8,
+     "task_time_s": 13334.8,
+     "mem_peak_gib": 7.63,
+     "disk_peak_gib": 36.94,
+     "executors_removed": 1,
+     "usd": 0.285,
+     "fingerprint": {
+      "rows": 1614002424,
+      "sum_count": 5440553848,
+      "s1": 21376190365182812,
+      "s2": 21376190365182812,
+      "h": 806915725431652924
+     },
+     "topk_count": {
+      "rows": 137004176,
+      "items": 7343720,
+      "sum_aid_b": 523864213805064,
+      "h": 68502293252065681
+     },
+     "platforms": [
+      "Intel Broadwell (e2-standard-2)",
+      "Intel Ice Lake (n2-standard-2)"
+     ]
+    }
+   ]
+  },
+  "x4_packon": {
+   "n": 3,
+   "compute_mean_s": 1664.5,
+   "compute_std_s": 20.0,
+   "compute_runs_s": [
+    1661.5,
+    1646.2,
+    1685.8
+   ],
+   "matrix_write_mean_s": 938.813,
+   "shuffle_gb": 50.563,
+   "largest_stage_shuffle_gb": 25.785,
+   "spill_gb": 10.087,
+   "gc_s": 81.533,
+   "task_time_s": 12766.233,
+   "mem_peak_gib": 7.59,
+   "disk_peak_gib": 35.23,
+   "executors_removed": [
+    0,
+    0,
+    0
+   ],
+   "usd_per_run": 0.274,
+   "runs": [
+    {
+     "label": "i2_w4_n2std2_x4_packon_r1",
+     "compute_s": 1661.5,
+     "total_s": 1710.68,
+     "matrix_write_s": 940.37,
+     "partitions": 256,
+     "shuffle_gb": 50.563,
+     "largest_stage_shuffle_gb": 25.785,
+     "spill_gb": 10.104,
+     "memory_spill_gb": 179.315,
+     "gc_s": 86.1,
+     "task_time_s": 12746.6,
+     "mem_peak_gib": 7.38,
+     "disk_peak_gib": 34.53,
+     "executors_removed": 0,
+     "usd": 0.272,
+     "fingerprint": {
+      "rows": 1614002424,
+      "sum_count": 5440553848,
+      "s1": 21376190365182812,
+      "s2": 21376190365182812,
+      "h": 806915725431652924
+     },
+     "topk_count": {
+      "rows": 137004176,
+      "items": 7343720,
+      "sum_aid_b": 523864213805064,
+      "h": 68502293252065681
+     },
+     "platforms": [
+      "Intel Broadwell (e2-standard-2)",
+      "Intel Ice Lake (n2-standard-2)"
+     ]
+    },
+    {
+     "label": "i2_w4_n2std2_x4_packon_r2",
+     "compute_s": 1646.2,
+     "total_s": 1714.43,
+     "matrix_write_s": 936.08,
+     "partitions": 256,
+     "shuffle_gb": 50.563,
+     "largest_stage_shuffle_gb": 25.785,
+     "spill_gb": 10.104,
+     "memory_spill_gb": 179.315,
+     "gc_s": 80.9,
+     "task_time_s": 12665.7,
+     "mem_peak_gib": 7.59,
+     "disk_peak_gib": 35.23,
+     "executors_removed": 0,
+     "usd": 0.272,
+     "fingerprint": {
+      "rows": 1614002424,
+      "sum_count": 5440553848,
+      "s1": 21376190365182812,
+      "s2": 21376190365182812,
+      "h": 806915725431652924
+     },
+     "topk_count": {
+      "rows": 137004176,
+      "items": 7343720,
+      "sum_aid_b": 523864213805064,
+      "h": 68502293252065681
+     },
+     "platforms": [
+      "Intel Broadwell (e2-standard-2)",
+      "Intel Ice Lake (n2-standard-2)"
+     ]
+    },
+    {
+     "label": "i2_w4_n2std2_x4_packon_r3",
+     "compute_s": 1685.8,
+     "total_s": 1755.02,
+     "matrix_write_s": 939.99,
+     "partitions": 256,
+     "shuffle_gb": 50.563,
+     "largest_stage_shuffle_gb": 25.785,
+     "spill_gb": 10.052,
+     "memory_spill_gb": 179.315,
+     "gc_s": 77.6,
+     "task_time_s": 12886.4,
+     "mem_peak_gib": 7.52,
+     "disk_peak_gib": 35.2,
+     "executors_removed": 0,
+     "usd": 0.279,
+     "fingerprint": {
+      "rows": 1614002424,
+      "sum_count": 5440553848,
+      "s1": 21376190365182812,
+      "s2": 21376190365182812,
+      "h": 806915725431652924
+     },
+     "topk_count": {
+      "rows": 137004176,
+      "items": 7343720,
+      "sum_aid_b": 523864213805064,
+      "h": 68502293252065681
+     },
+     "platforms": [
+      "Intel Broadwell (e2-standard-2)",
+      "Intel Ice Lake (n2-standard-2)"
+     ]
+    }
+   ]
+  }
+ },
+ "executors_removed": [
+  {
+   "label": "i2_w4_n2std2_x1_packoff_r1",
+   "cluster": "otto-i2w",
+   "executor": "2",
+   "container": null,
+   "exit": null,
+   "reason": "Executor killed by driver.",
+   "t_after_start_s": 135.8,
+   "named_in_oom_killer_log": false,
+   "yarn_pmem_limit_kill": 0
+  },
+  {
+   "label": "i2_w4_n2std2_x1_packon_r1",
+   "cluster": "otto-i2w",
+   "executor": "1",
+   "container": null,
+   "exit": null,
+   "reason": "Executor killed by driver.",
+   "t_after_start_s": 101.9,
+   "named_in_oom_killer_log": false,
+   "yarn_pmem_limit_kill": 0
+  },
+  {
+   "label": "i2_w4_n2std2_x1_packon_r2",
+   "cluster": "otto-i2w",
+   "executor": "2",
+   "container": null,
+   "exit": null,
+   "reason": "Executor killed by driver.",
+   "t_after_start_s": 91.9,
+   "named_in_oom_killer_log": false,
+   "yarn_pmem_limit_kill": 0
+  },
+  {
+   "label": "i2_w4_n2std2_x1_packon_r3",
+   "cluster": "otto-i2w",
+   "executor": "1",
+   "container": null,
+   "exit": null,
+   "reason": "Executor killed by driver.",
+   "t_after_start_s": 107.9,
+   "named_in_oom_killer_log": false,
+   "yarn_pmem_limit_kill": 0
+  },
+  {
+   "label": "i2_w4_n2std2_x4_packoff_r1",
+   "cluster": "otto-i2w",
+   "executor": "4",
+   "container": "container_1795904262967_0007_01_000004",
+   "exit": 143,
+   "reason": "Container from a bad node: container_1795904262967_0007_01_000004 on host: otto-i2w-w-2.us-central1-c.c.big-data-term-project.internal. Exit status: 143. Possib",
+   "t_after_start_s": 225.0,
+   "named_in_oom_killer_log": true,
+   "yarn_pmem_limit_kill": 0
+  },
+  {
+   "label": "i2_w4_n2std2_x4_packoff_r2",
+   "cluster": "otto-i2w",
+   "executor": "4",
+   "container": "container_1795958326139_0001_01_000004",
+   "exit": 143,
+   "reason": "Container from a bad node: container_1795958326139_0001_01_000004 on host: otto-i2w-w-0.us-central1-a.c.big-data-term-project.internal. Exit status: 143. Possib",
+   "t_after_start_s": 264.3,
+   "named_in_oom_killer_log": true,
+   "yarn_pmem_limit_kill": 0
+  },
+  {
+   "label": "i2_w4_n2std2_x4_packoff_r3",
+   "cluster": "otto-i2w",
+   "executor": "2",
+   "container": "container_1795958326139_0003_01_000002",
+   "exit": 143,
+   "reason": "Container from a bad node: container_1795958326139_0003_01_000002 on host: otto-i2w-w-2.us-central1-a.c.big-data-term-project.internal. Exit status: 143. Possib",
+   "t_after_start_s": 509.3,
+   "named_in_oom_killer_log": true,
+   "yarn_pmem_limit_kill": 0
+  }
+ ]
+}

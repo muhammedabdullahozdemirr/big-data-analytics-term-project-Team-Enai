@@ -198,5 +198,23 @@
   "created": 1795897136.039497,
   "deleted": 1795900541.292456,
   "verified_deleted": true
+ },
+ {
+  "name": "otto-i2w",
+  "workers": 4,
+  "worker_type": "n2-standard-2",
+  "usd_per_h": 0.5555,
+  "created": 1795904021.796752,
+  "deleted": 1795912041.8776388,
+  "verified_deleted": true
+ },
+ {
+  "name": "otto-i2w",
+  "workers": 4,
+  "worker_type": "n2-standard-2",
+  "usd_per_h": 0.5555,
+  "created": 1795958132.557923,
+  "deleted": 1795966096.3841121,
+  "verified_deleted": true
  }
 ]
