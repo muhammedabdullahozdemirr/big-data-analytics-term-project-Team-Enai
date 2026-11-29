@@ -134,6 +134,21 @@ if I2:
     fact(SEC, "all runs of a scale give the same fingerprint and top-20", json.dumps(I2["all_runs_same_fingerprint_and_topk"]), src)
     for x in I2["executors_removed"]: fact(SEC, f'executor removed in {x["label"]}: reason; exit code; named in Dataproc oom-killer log; s after start', f'{x["reason"][:40]}; {x["exit"]}; {x["named_in_oom_killer_log"]}; {x["t_after_start_s"]}', src)
     for k, v in I2["notes"].items(): fact(SEC, f"note: {k}", v, src)
+IM = J(f"{R}/i2_memory.json") if os.path.exists(f"{R}/i2_memory.json") else None
+if IM:
+    SEC = "Cloud: I2 memory and executor loss"; src = "progress/results/i2_memory.json"
+    for key, v in IM["summary"].items():
+        k, pk = key[1:].split("_pack"); nm_ = f"{k}x data, key {'packed' if pk == 'on' else 'unpacked'}"; pg, pa = v["stages"]["pair_gen"], v["stages"]["pair_agg_write"]
+        fact(SEC, f"{nm_}: peak worker RAM GiB per run; peak executor JVM RSS GiB per run; peak executor JVM heap GiB per run", f'{v["worker_mem_peak_max_gib_runs"]}; {v["executor_jvm_rss_peak_max_gib_runs"]}; {v["executor_jvm_heap_peak_max_gib_runs"]}', src)
+        fact(SEC, f"{nm_}: disk spill GB; memory spill GB; GC s; executor deaths per run; stage resubmissions per run; failed tasks per run", f'{v["disk_spill_gb_mean"]:.2f}; {v["memory_spill_gb_mean"]:.1f}; {v["gc_s_mean"]:.1f}; {v["executor_deaths_runs"]}; {v["stage_resubmissions_runs"]}; {v["failed_tasks_runs"]}', src)
+        fact(SEC, f"{nm_}: pair generation stage wall s; shuffle write GB; memory spill GB; disk spill GB | pair aggregation stage wall s", f'{pg["wall_mean_s"]:.0f}; {pg["shuffle_write_gb"]:.2f}; {pg["memory_spill_gb"]:.1f}; {pg["disk_spill_gb"]:.2f} | {pa["wall_mean_s"]:.0f}', src)
+    for k, v in IM["packed_minus_unpacked"].items():
+        fact(SEC, f"{k[1:]}x data, packed minus unpacked: compute s; pair generation stage wall s; pair aggregation stage wall s", f'{v["compute_s"]:+.0f}; {v["stage_wall_s"]["pair_gen"]:+.0f}; {v["stage_wall_s"]["pair_agg_write"]:+.0f}', src)
+    for r in IM["runs"]:
+        for x in r["executor_deaths"]:
+            fact(SEC, f'executor death in {r["label"]}: stage; s after app start; s into stage / stage wall s; tasks lost; run time of lost tasks s; replacement executor after s; host RAM used before death GiB / total; dead executor peak JVM RSS GiB',
+                 f'{x["stage"]}; {x["t_after_app_start_s"]:.0f}; {x["s_into_stage"]:.0f} / {x["stage_wall_s"]:.0f}; {x["tasks_lost"]}; {x["lost_task_run_s"]:.1f}; {x["replacement_added_after_s"]:.1f}; {x["host_mem_used_last_60s_max_gib"]} / {x["host_mem_total_gib"]}; {x["dead_executor_jvm_rss_peak_gib"]}', src)
+    for k in ("node_mem", "node_mem_series_missing", "executor_peaks", "death_cost"): fact(SEC, f"note: {k}", IM["notes"][k], src)
 rec = sorted(glob.glob(f"{R}/recall_*.json"))
 for f in rec:
     r = J(f)
