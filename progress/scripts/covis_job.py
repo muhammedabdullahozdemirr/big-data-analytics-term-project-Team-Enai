@@ -16,6 +16,7 @@ ap.add_argument("--json", default=None)
 ap.add_argument("--master", default=None)
 ap.add_argument("--driver-memory", default=None)
 ap.add_argument("--eventlog", default=None)
+ap.add_argument("--pack-key", choices=["on", "off"], default="off")
 ap.add_argument("--cleanup", action="store_true")
 a = ap.parse_args()
 
@@ -50,7 +51,11 @@ if a.matrices == "all":
     tw = F.when(F.col("type_b") == 1, TYPE_W[1]).when(F.col("type_b") == 2, TYPE_W[2]).otherwise(TYPE_W[0])
     buy = ((F.col("type") > 0) & (F.col("type_b") > 0)).cast("long")
     aggs += [F.sum(F.col("ts").cast("long")).alias("s_ts"), F.sum(tw.cast("long")).alias("w_type"), F.sum(buy).alias("c_buy")]
-agg = pairs.groupBy("aid", "aid_b").agg(*aggs)
+if a.pack_key == "on":
+    packed = pairs.groupBy(F.shiftleft(F.col("aid").cast("long"), 32).bitwiseOR(F.col("aid_b").cast("long")).alias("k")).agg(*aggs)
+    agg = packed.select(F.shiftright("k", 32).cast("int").alias("aid"), F.col("k").bitwiseAND(F.lit(0xFFFFFFFF)).cast("int").alias("aid_b"), *[c for c in packed.columns if c != "k"])
+else:
+    agg = pairs.groupBy("aid", "aid_b").agg(*aggs)
 
 def fingerprint(df):
     A, B, C = F.col("aid").cast("long"), F.col("aid_b").cast("long"), F.col("c").cast("long")
