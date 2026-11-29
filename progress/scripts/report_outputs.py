@@ -89,7 +89,7 @@ for cl, v in DEATH.items():
     if "error" not in v: fact("Executor deaths", f"{cl}: executors lost / Dataproc oom-killer log events / matched within 10 s / YARN memory-limit kills", f'{v["executors_lost"]} / {v["oom_killer_events"]} / {v["matched_to_oom_killer"]} / {v["yarn_memory_limit_kills"]}', "progress/results/executor_death_causes.json")
 now = max(e.get("deleted") or e["created"] for e in LED)
 fact("Cost and run counts", "total cluster spend $ (VM + Dataproc fee; disks and storage not included)", f'{sum(e["usd_per_h"] * ((e.get("deleted") or now) - e["created"]) / 3600 for e in LED):.2f}', "progress/results/cluster_ledger.json")
-cnt = {p: len(glob.glob(f"{R}/{p}_*_r?.json")) for p in ("e1", "e2", "e2b", "e3", "e5", "e5b", "e1b", "e6")}
+cnt = {p: len(glob.glob(f"{R}/{p}_*_r?.json")) for p in ("e1", "e2", "e2b", "e3", "e5", "e5b", "e1b", "e6", "i2")}
 fact("Cost and run counts", "benchmark runs per experiment / total (smoke and recall runs not counted)", f"{cnt} / {sum(cnt.values())}", "progress/results/e*_r?.json")
 
 E6 = J(f"{R}/e6_summary.json") if os.path.exists(f"{R}/e6_summary.json") else None
@@ -119,6 +119,21 @@ if E6:
             if n_ in rows: fact("Single node vs cluster and CPU platform", f"{n_}: compute s; CPU platform; ratio to E2b single node (CPU platforms differ)", f'{ms(rows[n_]["comp"])}; {rows[n_]["plat"]}; {mean(rows[n_]["comp"]) / mean(rows["1x e2-std-8"]["comp"]):.2f}', "progress/results/*.json, cpu_platforms_past_clusters.json")
         fact("Single node vs cluster and CPU platform", "same CPU platform (Intel Ice Lake), 1x data: 4x n2-std-2 compute s / 1x n2-std-8 default compute s = ratio", f'{e6[("w4_n2std2", 1)]["compute_mean_s"]:.0f} / {e6[("single_n2std8", 1)]["compute_mean_s"]:.0f} = {e6[("w4_n2std2", 1)]["compute_mean_s"] / e6[("single_n2std8", 1)]["compute_mean_s"]:.2f}', src)
         fact("Single node vs cluster and CPU platform", "same CPU platform (Intel Broadwell), 1x data: 4x e2-std-2 1 exec/worker compute s / 1x e2-std-8 compute s (1 run) = ratio", f'{mean(rows["4x e2-std-2, 1 exec/worker"]["comp"]):.0f} / {e6[("single_e2std8", 1)]["compute_mean_s"]:.0f} = {mean(rows["4x e2-std-2, 1 exec/worker"]["comp"]) / e6[("single_e2std8", 1)]["compute_mean_s"]:.2f}', src)
+I2 = J(f"{R}/i2_summary.json") if os.path.exists(f"{R}/i2_summary.json") else None
+if I2:
+    SEC = "Cloud: I2 packed pair key (4x n2-std-2, Intel Ice Lake, 1 exec/worker, partitions 64 x scale, AQE off)"; src = "progress/results/i2_summary.json"; i2 = I2["summary"]
+    for key, v in i2.items():
+        k, pk = key[1:].split("_pack"); c = v["compute_runs_s"]; nm_ = f"{k}x data, key {'packed (one int64)' if pk == 'on' else 'unpacked (two ints)'}"
+        fact(SEC, f"{nm_}: compute s (n={v['n']}); runs", f'{ms(c) if len(c) > 1 else f"{c[0]:.0f} (single run)"}; {c}', src)
+        fact(SEC, f"{nm_}: total shuffle GB; pair-stage shuffle GB; disk spill GB; peak worker RAM GiB; peak disk GiB; executors removed per run; $/run",
+             f'{v["shuffle_gb"]:.2f}; {v["largest_stage_shuffle_gb"]:.2f}; {v["spill_gb"]:.2f}; {v["mem_peak_gib"]}; {v["disk_peak_gib"]}; {v["executors_removed"]}; {v["usd_per_run"]:.3f}', src)
+    for k in ("1", "4"):
+        a_, b_ = i2.get(f"x{k}_packoff"), i2.get(f"x{k}_packon")
+        if a_ and b_:
+            fact(SEC, f"{k}x data, packed vs unpacked: total shuffle change; pair-stage shuffle change; compute time change", f'{(b_["shuffle_gb"] / a_["shuffle_gb"] - 1) * 100:+.1f}%; {(b_["largest_stage_shuffle_gb"] / a_["largest_stage_shuffle_gb"] - 1) * 100:+.1f}%; {(b_["compute_mean_s"] / a_["compute_mean_s"] - 1) * 100:+.1f}%', src)
+    fact(SEC, "all runs of a scale give the same fingerprint and top-20", json.dumps(I2["all_runs_same_fingerprint_and_topk"]), src)
+    for x in I2["executors_removed"]: fact(SEC, f'executor removed in {x["label"]}: reason; exit code; named in Dataproc oom-killer log; s after start', f'{x["reason"][:40]}; {x["exit"]}; {x["named_in_oom_killer_log"]}; {x["t_after_start_s"]}', src)
+    for k, v in I2["notes"].items(): fact(SEC, f"note: {k}", v, src)
 rec = sorted(glob.glob(f"{R}/recall_*.json"))
 for f in rec:
     r = J(f)
