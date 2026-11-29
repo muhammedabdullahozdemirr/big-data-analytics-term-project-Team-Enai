@@ -1,6 +1,7 @@
 import argparse, json
 import polars as pl
-from sliding import pair_counts
+from sliding import pair_counts, sliding_pairs
+from weights import PAIR_WEIGHT
 from snapshots import SNAP_COLS, list_snapshots, rank_top, read_snapshot
 
 STEP = 50_000
@@ -14,16 +15,22 @@ ap.add_argument("--out", required=True)
 ap.add_argument("--pct", type=int, default=20)
 ap.add_argument("--t-k", type=int, nargs="*")
 ap.add_argument("--alpha", type=int, default=1)
+ap.add_argument("--weight", choices=sorted(PAIR_WEIGHT), help="weighted matrix; default is pair counts")
 a = ap.parse_args()
 
 base = pl.scan_parquet(a.base)
 hi = base.select(pl.col("aid_a").max()).collect().item() + 1
 ev = pl.scan_parquet(f"{a.split}/test_sessions_full.parquet").filter((pl.col("session") % 100) < a.pct).collect()
-R = {"alpha": a.alpha, "method": "top-20 rebuilt from base counts plus alpha * sliding pairs of test events with ts < t_k, compared row by row", "snapshots": []}
+R = {"alpha": a.alpha, "weight": a.weight or "count", "method": "top-20 rebuilt from base counts plus alpha * sliding pairs of test events with ts < t_k, compared row by row", "snapshots": []}
 for t_k in a.t_k or list_snapshots(a.snap_dir):
     snap = read_snapshot(a.snap_dir, t_k)
     seen = ev.filter(pl.col("ts") < t_k)
-    new = pair_counts(seen).rename({"n": "count"}) if seen.height else None
+    if not seen.height:
+        new = None
+    elif a.weight:
+        new = sliding_pairs(seen).group_by(KEY).agg(PAIR_WEIGHT[a.weight].sum().alias("count")).collect()
+    else:
+        new = pair_counts(seen).rename({"n": "count"})
     diff = rows = 0
     for lo in range(0, max(hi, int(ev["aid"].max()) + 1), STEP):
         rng = (pl.col("aid_a") >= lo) & (pl.col("aid_a") < lo + STEP)

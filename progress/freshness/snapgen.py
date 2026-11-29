@@ -16,13 +16,17 @@ def _in(lo):
     return (pl.col("aid_a") >= lo) & (pl.col("aid_a") < lo + STEP)
 
 
-def _write_deltas(split, pct, interval, n_snap, tmp):
-    """Write tmp/k<k>.parquet (aid_a, aid_b, n): sliding pairs first visible in snapshot k. Returns {k: max t_avail}."""
+def _write_deltas(split, pct, interval, n_snap, tmp, weight=None):
+    """Write tmp/k<k>.parquet (aid_a, aid_b, n): sliding pairs first visible in snapshot k. Returns {k: max t_avail}.
+
+    n is the pair count, or the sum of weight (an integer expression over sliding.PAIR_COLS) when given.
+    """
+    w = pl.lit(1) if weight is None else weight
     test = pl.scan_parquet(f"{split}/test_sessions_full.parquet").filter((pl.col("session") % 100) < pct)
     for b in range(TEST_BUCKETS):
         ev = test.filter((pl.col("session") // 100) % TEST_BUCKETS == b).collect()
-        d = (sliding_pairs(ev).select(*KEY, "t_avail", ((pl.col("t_avail") - T0) // interval + 1).alias("k"))
-             .filter(pl.col("k") < n_snap).group_by("k", *KEY).agg(pl.len().cast(pl.Int64).alias("n"), pl.col("t_avail").max()).collect())
+        d = (sliding_pairs(ev).select(*KEY, "t_avail", ((pl.col("t_avail") - T0) // interval + 1).alias("k"), w.cast(pl.Int64).alias("w"))
+             .filter(pl.col("k") < n_snap).group_by("k", *KEY).agg(pl.col("w").sum().alias("n"), pl.col("t_avail").max()).collect())
         for (k,), part in d.partition_by("k", as_dict=True, include_key=False).items():
             os.makedirs(f"{tmp}/raw/{k}", exist_ok=True)
             part.write_parquet(f"{tmp}/raw/{k}/b{b}.parquet")
@@ -37,10 +41,11 @@ def _write_deltas(split, pct, interval, n_snap, tmp):
     return max_ta
 
 
-def iter_snapshots(split, base_path, base_stats_path, interval, pct, n_snap=None, alpha=1, tmp=None):
+def iter_snapshots(split, base_path, base_stats_path, interval, pct, n_snap=None, alpha=1, tmp=None, weight=None):
     """Yield snapshots S_k at t_k = T0 + k * interval as dicts: t_k, max_t_avail, top, new_raw_pairs, touched_items.
 
     S_k = base counts + alpha * sliding pairs of the sampled test-week sessions with t_avail < t_k (alpha: positive int).
+    weight: integer expression over sliding.PAIR_COLS; test-week pairs are summed with it (the base file must hold the same weight).
     Only items that got new pairs in [t_k - interval, t_k) are re-ranked: their top-20 can only contain
     base top-20 rows or pairs that received test-week counts.
     Test-week pairs are staged per snapshot under tmp and removed at the end; state is kept per aid_a range of STEP.
@@ -52,7 +57,7 @@ def iter_snapshots(split, base_path, base_stats_path, interval, pct, n_snap=None
     tmp = tmp or f"{TMP}/deltas_{os.getpid()}"
     shutil.rmtree(tmp, ignore_errors=True)
     try:
-        delta_ta = _write_deltas(split, pct, interval, n_snap, tmp) if n_snap > 1 else {}
+        delta_ta = _write_deltas(split, pct, interval, n_snap, tmp, weight) if n_snap > 1 else {}
         keys = pl.scan_parquet(f"{tmp}/k*.parquet").select(KEY) if delta_ta else None
         base = pl.scan_parquet(base_path)
         hi = base.select(pl.col("aid_a").max()).collect().item() + 1
