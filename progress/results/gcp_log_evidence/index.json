@@ -1,0 +1,1308 @@
+{
+ "project": "big-data-term-project",
+ "read_only": true,
+ "command": "gcloud logging read '<filter>' --project big-data-term-project --freshness=30d --limit <n> --format json",
+ "fetched": "2026-12-15",
+ "masking": "IPv4 addresses, e-mail addresses and token/secret/password/key values are replaced; masked counts are listed per file",
+ "files": {
+  "cpu_platform_lines.txt": {
+   "filter": "resource.type=\"cloud_dataproc_cluster\" AND logName:\"google.dataproc.startup\" AND \"CPU platform\"",
+   "entries_returned": 267,
+   "lines_kept": 89,
+   "kept_rule": "first 'CPU platform' line per (cluster uuid, node); each node logs the line more than once",
+   "masked_values": 0
+  },
+  "oom_killer_lines.txt": {
+   "filter": "resource.type=\"cloud_dataproc_cluster\" AND logName:\"google.dataproc.oom-killer\"",
+   "entries_returned": 30,
+   "lines_kept": 30,
+   "masked_values": 0
+  },
+  "driver_kill_lines.txt": {
+   "filter": [
+    "resource.type=\"cloud_dataproc_cluster\" AND logName:\"google.dataproc.oom-killer\" (lines whose process is SparkSubmit, single-node clusters)",
+    "(resource.type=\"cloud_dataproc_cluster\" OR resource.type=\"cloud_dataproc_job\") AND resource.labels.cluster_name=(\"otto-e6ns\" OR \"otto-e6s\") AND (\"exited with 143\" OR \"SIGTERM/SIGKILL\" OR \"memory pressure\") AND NOT logName:\"google.dataproc.oom-killer\""
+   ],
+   "entries_returned": 2,
+   "lines_kept": 4,
+   "masked_values": 0
+  }
+ },
+ "lines": [
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 1,
+   "kind": "cpu_platform",
+   "cluster": "otto-smoke",
+   "node": "otto-smoke-w-1",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-19T15:26:31.604780914Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 2,
+   "kind": "cpu_platform",
+   "cluster": "otto-smoke",
+   "node": "otto-smoke-w-0",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-19T15:26:49.153868791Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 3,
+   "kind": "cpu_platform",
+   "cluster": "otto-smoke",
+   "node": "otto-smoke-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-19T15:26:51.937472354Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 4,
+   "kind": "cpu_platform",
+   "cluster": "otto-w2",
+   "node": "otto-w2-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T00:15:53.145092938Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 5,
+   "kind": "cpu_platform",
+   "cluster": "otto-w2",
+   "node": "otto-w2-w-0",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T00:15:53.150344475Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 6,
+   "kind": "cpu_platform",
+   "cluster": "otto-w2",
+   "node": "otto-w2-w-1",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T00:15:57.750464392Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 7,
+   "kind": "cpu_platform",
+   "cluster": "otto-w3",
+   "node": "otto-w3-w-2",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T01:47:11.211284404Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 8,
+   "kind": "cpu_platform",
+   "cluster": "otto-w3",
+   "node": "otto-w3-w-1",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T01:47:18.660710064Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 9,
+   "kind": "cpu_platform",
+   "cluster": "otto-w3",
+   "node": "otto-w3-w-0",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T01:47:25.730879401Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 10,
+   "kind": "cpu_platform",
+   "cluster": "otto-w3",
+   "node": "otto-w3-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T01:47:27.961045766Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 11,
+   "kind": "cpu_platform",
+   "cluster": "otto-w4",
+   "node": "otto-w4-w-0",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T03:35:47.475216873Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 12,
+   "kind": "cpu_platform",
+   "cluster": "otto-w4",
+   "node": "otto-w4-w-2",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T03:35:51.766649881Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 13,
+   "kind": "cpu_platform",
+   "cluster": "otto-w4",
+   "node": "otto-w4-w-3",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T03:35:52.126278470Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 14,
+   "kind": "cpu_platform",
+   "cluster": "otto-w4",
+   "node": "otto-w4-w-1",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T03:35:52.883714552Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 15,
+   "kind": "cpu_platform",
+   "cluster": "otto-w4",
+   "node": "otto-w4-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T03:36:35.627447394Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 16,
+   "kind": "cpu_platform",
+   "cluster": "otto-w5",
+   "node": "otto-w5-w-1",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T04:58:02.587017229Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 17,
+   "kind": "cpu_platform",
+   "cluster": "otto-w5",
+   "node": "otto-w5-w-4",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T04:58:04.004831119Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 18,
+   "kind": "cpu_platform",
+   "cluster": "otto-w5",
+   "node": "otto-w5-w-0",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T04:58:07.421866879Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 19,
+   "kind": "cpu_platform",
+   "cluster": "otto-w5",
+   "node": "otto-w5-w-2",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T04:58:08.349698176Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 20,
+   "kind": "cpu_platform",
+   "cluster": "otto-w5",
+   "node": "otto-w5-w-3",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T04:58:10.028186773Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 21,
+   "kind": "cpu_platform",
+   "cluster": "otto-w5",
+   "node": "otto-w5-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T04:58:25.235195635Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 22,
+   "kind": "cpu_platform",
+   "cluster": "otto-hm4",
+   "node": "otto-hm4-w-1",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T22:15:03.181245816Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 23,
+   "kind": "cpu_platform",
+   "cluster": "otto-hm4",
+   "node": "otto-hm4-w-0",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T22:15:08.726159381Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 24,
+   "kind": "cpu_platform",
+   "cluster": "otto-hm4",
+   "node": "otto-hm4-w-3",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T22:15:15.147046822Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 25,
+   "kind": "cpu_platform",
+   "cluster": "otto-hm4",
+   "node": "otto-hm4-w-2",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T22:15:18.840608045Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 26,
+   "kind": "cpu_platform",
+   "cluster": "otto-hm4",
+   "node": "otto-hm4-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T22:15:25.426487350Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 27,
+   "kind": "cpu_platform",
+   "cluster": "otto-n2x4",
+   "node": "otto-n2x4-w-3",
+   "cpu_platform": "Intel Cascade Lake",
+   "timestamp": "2026-11-20T23:36:04.863644863Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 28,
+   "kind": "cpu_platform",
+   "cluster": "otto-n2x4",
+   "node": "otto-n2x4-w-1",
+   "cpu_platform": "Intel Cascade Lake",
+   "timestamp": "2026-11-20T23:36:06.122151276Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 29,
+   "kind": "cpu_platform",
+   "cluster": "otto-n2x4",
+   "node": "otto-n2x4-w-2",
+   "cpu_platform": "Intel Cascade Lake",
+   "timestamp": "2026-11-20T23:36:09.015804023Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 30,
+   "kind": "cpu_platform",
+   "cluster": "otto-n2x4",
+   "node": "otto-n2x4-w-0",
+   "cpu_platform": "Intel Cascade Lake",
+   "timestamp": "2026-11-20T23:36:24.669290488Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 31,
+   "kind": "cpu_platform",
+   "cluster": "otto-n2x4",
+   "node": "otto-n2x4-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-20T23:36:46.247194524Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 32,
+   "kind": "cpu_platform",
+   "cluster": "otto-e4x2",
+   "node": "otto-e4x2-w-0",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-21T00:48:45.011098589Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 33,
+   "kind": "cpu_platform",
+   "cluster": "otto-e4x2",
+   "node": "otto-e4x2-w-1",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-21T00:49:12.059767608Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 34,
+   "kind": "cpu_platform",
+   "cluster": "otto-e4x2",
+   "node": "otto-e4x2-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-21T00:49:19.963055108Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 35,
+   "kind": "cpu_platform",
+   "cluster": "otto-s8",
+   "node": "otto-s8-m",
+   "cpu_platform": "AMD Rome",
+   "timestamp": "2026-11-21T02:04:51.662641321Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 36,
+   "kind": "cpu_platform",
+   "cluster": "otto-e3a",
+   "node": "otto-e3a-w-0",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-25T23:07:13.817946317Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 37,
+   "kind": "cpu_platform",
+   "cluster": "otto-e3a",
+   "node": "otto-e3a-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-25T23:07:20.039449834Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 38,
+   "kind": "cpu_platform",
+   "cluster": "otto-e3a",
+   "node": "otto-e3a-w-1",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-25T23:07:20.150600740Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 39,
+   "kind": "cpu_platform",
+   "cluster": "otto-e3a",
+   "node": "otto-e3a-w-3",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-25T23:07:27.616604105Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 40,
+   "kind": "cpu_platform",
+   "cluster": "otto-e3a",
+   "node": "otto-e3a-w-2",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-25T23:07:32.887464515Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 41,
+   "kind": "cpu_platform",
+   "cluster": "otto-e3b",
+   "node": "otto-e3b-w-1",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T01:09:30.121970277Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 42,
+   "kind": "cpu_platform",
+   "cluster": "otto-e3b",
+   "node": "otto-e3b-w-3",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T01:09:31.487736341Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 43,
+   "kind": "cpu_platform",
+   "cluster": "otto-e3b",
+   "node": "otto-e3b-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T01:09:37.534560973Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 44,
+   "kind": "cpu_platform",
+   "cluster": "otto-e3b",
+   "node": "otto-e3b-w-2",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T01:09:38.668035814Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 45,
+   "kind": "cpu_platform",
+   "cluster": "otto-e3b",
+   "node": "otto-e3b-w-0",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T01:09:41.190343442Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 46,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5r1",
+   "node": "otto-e5r1-w-3",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T02:55:58.179182232Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 47,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5r1",
+   "node": "otto-e5r1-w-0",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T02:55:58.598398628Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 48,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5r1",
+   "node": "otto-e5r1-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T02:56:06.801160640Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 49,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5r1",
+   "node": "otto-e5r1-w-1",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T02:56:13.394770866Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 50,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5r1",
+   "node": "otto-e5r1-w-2",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T02:56:17.878222348Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 51,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5r2",
+   "node": "otto-e5r2-w-1",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T04:55:15.312588876Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 52,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5r2",
+   "node": "otto-e5r2-w-3",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T04:55:20.004803676Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 53,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5r2",
+   "node": "otto-e5r2-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T04:55:24.988476972Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 54,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5r2",
+   "node": "otto-e5r2-w-0",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T04:55:26.038394422Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 55,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5r2",
+   "node": "otto-e5r2-w-2",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T04:56:01.846715414Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 56,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5r3",
+   "node": "otto-e5r3-w-0",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T06:57:22.432085409Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 57,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5r3",
+   "node": "otto-e5r3-w-3",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T06:57:24.482617516Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 58,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5r3",
+   "node": "otto-e5r3-w-1",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T06:57:25.361994342Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 59,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5r3",
+   "node": "otto-e5r3-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T06:57:48.888563715Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 60,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5r3",
+   "node": "otto-e5r3-w-2",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T06:57:57.760882130Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 61,
+   "kind": "cpu_platform",
+   "cluster": "otto-rec",
+   "node": "otto-rec-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T23:28:43.418318263Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 62,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5b",
+   "node": "otto-e5b-w-3",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T23:59:03.956150576Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 63,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5b",
+   "node": "otto-e5b-w-2",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T23:59:07.342970449Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 64,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5b",
+   "node": "otto-e5b-w-1",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T23:59:09.550535706Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 65,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5b",
+   "node": "otto-e5b-w-0",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T23:59:16.086820308Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 66,
+   "kind": "cpu_platform",
+   "cluster": "otto-e5b",
+   "node": "otto-e5b-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-26T23:59:39.782907396Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 67,
+   "kind": "cpu_platform",
+   "cluster": "otto-e1b",
+   "node": "otto-e1b-w-0",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-27T03:05:14.773877258Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 68,
+   "kind": "cpu_platform",
+   "cluster": "otto-e1b",
+   "node": "otto-e1b-w-2",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-27T03:05:21.766199232Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 69,
+   "kind": "cpu_platform",
+   "cluster": "otto-e1b",
+   "node": "otto-e1b-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-27T03:05:27.540079135Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 70,
+   "kind": "cpu_platform",
+   "cluster": "otto-e1b",
+   "node": "otto-e1b-w-3",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-27T03:05:29.246209469Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 71,
+   "kind": "cpu_platform",
+   "cluster": "otto-e1b",
+   "node": "otto-e1b-w-1",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-27T03:06:15.512639149Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 72,
+   "kind": "cpu_platform",
+   "cluster": "otto-e6s",
+   "node": "otto-e6s-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-28T12:51:57.168936580Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 73,
+   "kind": "cpu_platform",
+   "cluster": "otto-e6nw",
+   "node": "otto-e6nw-w-3",
+   "cpu_platform": "Intel Ice Lake",
+   "timestamp": "2026-11-28T13:29:02.931327546Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 74,
+   "kind": "cpu_platform",
+   "cluster": "otto-e6nw",
+   "node": "otto-e6nw-w-2",
+   "cpu_platform": "Intel Ice Lake",
+   "timestamp": "2026-11-28T13:29:05.098202181Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 75,
+   "kind": "cpu_platform",
+   "cluster": "otto-e6nw",
+   "node": "otto-e6nw-w-1",
+   "cpu_platform": "Intel Ice Lake",
+   "timestamp": "2026-11-28T13:29:05.134075776Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 76,
+   "kind": "cpu_platform",
+   "cluster": "otto-e6nw",
+   "node": "otto-e6nw-w-0",
+   "cpu_platform": "Intel Ice Lake",
+   "timestamp": "2026-11-28T13:29:10.699371590Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 77,
+   "kind": "cpu_platform",
+   "cluster": "otto-e6nw",
+   "node": "otto-e6nw-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-28T13:29:46.183802257Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 78,
+   "kind": "cpu_platform",
+   "cluster": "otto-e6ns",
+   "node": "otto-e6ns-m",
+   "cpu_platform": "Intel Ice Lake",
+   "timestamp": "2026-11-28T16:14:23.392982455Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 79,
+   "kind": "cpu_platform",
+   "cluster": "otto-e6ns",
+   "node": "otto-e6ns-m",
+   "cpu_platform": "Intel Ice Lake",
+   "timestamp": "2026-11-28T20:20:07.851087118Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 80,
+   "kind": "cpu_platform",
+   "cluster": "otto-i2w",
+   "node": "otto-i2w-w-1",
+   "cpu_platform": "Intel Ice Lake",
+   "timestamp": "2026-11-28T22:14:48.349730942Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 81,
+   "kind": "cpu_platform",
+   "cluster": "otto-i2w",
+   "node": "otto-i2w-w-3",
+   "cpu_platform": "Intel Ice Lake",
+   "timestamp": "2026-11-28T22:14:49.171782117Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 82,
+   "kind": "cpu_platform",
+   "cluster": "otto-i2w",
+   "node": "otto-i2w-w-0",
+   "cpu_platform": "Intel Ice Lake",
+   "timestamp": "2026-11-28T22:14:49.590808749Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 83,
+   "kind": "cpu_platform",
+   "cluster": "otto-i2w",
+   "node": "otto-i2w-w-2",
+   "cpu_platform": "Intel Ice Lake",
+   "timestamp": "2026-11-28T22:14:50.892843552Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 84,
+   "kind": "cpu_platform",
+   "cluster": "otto-i2w",
+   "node": "otto-i2w-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-28T22:16:23.861239077Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 85,
+   "kind": "cpu_platform",
+   "cluster": "otto-i2w",
+   "node": "otto-i2w-w-2",
+   "cpu_platform": "Intel Ice Lake",
+   "timestamp": "2026-11-29T13:16:43.650782144Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 86,
+   "kind": "cpu_platform",
+   "cluster": "otto-i2w",
+   "node": "otto-i2w-w-1",
+   "cpu_platform": "Intel Ice Lake",
+   "timestamp": "2026-11-29T13:16:44.286301187Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 87,
+   "kind": "cpu_platform",
+   "cluster": "otto-i2w",
+   "node": "otto-i2w-w-3",
+   "cpu_platform": "Intel Ice Lake",
+   "timestamp": "2026-11-29T13:16:45.093025744Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 88,
+   "kind": "cpu_platform",
+   "cluster": "otto-i2w",
+   "node": "otto-i2w-w-0",
+   "cpu_platform": "Intel Ice Lake",
+   "timestamp": "2026-11-29T13:16:45.478222845Z"
+  },
+  {
+   "file": "cpu_platform_lines.txt",
+   "line": 89,
+   "kind": "cpu_platform",
+   "cluster": "otto-i2w",
+   "node": "otto-i2w-m",
+   "cpu_platform": "Intel Broadwell",
+   "timestamp": "2026-11-29T13:17:27.815025281Z"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 1,
+   "kind": "oom_killer",
+   "cluster": "otto-e3a",
+   "node": "otto-e3a-w-3",
+   "timestamp": "2026-11-26T00:32:21Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795648120049_0005_01_000003",
+   "run": "e3_w4_e2std2_p100_sp16_aqeoff_r3",
+   "run_file": "e3_w4_e2std2_p100_sp16_aqeoff_r3.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 2,
+   "kind": "oom_killer",
+   "cluster": "otto-e3a",
+   "node": "otto-e3a-w-2",
+   "timestamp": "2026-11-26T00:35:45Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795648120049_0005_01_000008",
+   "run": "e3_w4_e2std2_p100_sp16_aqeoff_r3",
+   "run_file": "e3_w4_e2std2_p100_sp16_aqeoff_r3.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 3,
+   "kind": "oom_killer",
+   "cluster": "otto-e3a",
+   "node": "otto-e3a-w-3",
+   "timestamp": "2026-11-26T00:36:40Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795648120049_0005_01_000009",
+   "run": "e3_w4_e2std2_p100_sp16_aqeoff_r3",
+   "run_file": "e3_w4_e2std2_p100_sp16_aqeoff_r3.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 4,
+   "kind": "oom_killer",
+   "cluster": "otto-e3a",
+   "node": "otto-e3a-w-3",
+   "timestamp": "2026-11-26T00:38:49Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795648120049_0005_01_000012",
+   "run": "e3_w4_e2std2_p100_sp16_aqeoff_r3",
+   "run_file": "e3_w4_e2std2_p100_sp16_aqeoff_r3.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 5,
+   "kind": "oom_killer",
+   "cluster": "otto-e5r1",
+   "node": "otto-e5r1-w-1",
+   "timestamp": "2026-11-26T03:48:14Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795661841455_0002_01_000007",
+   "run": "e5_w4_e2std2_p100_memory_r1",
+   "run_file": "e5_w4_e2std2_p100_memory_r1.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 6,
+   "kind": "oom_killer",
+   "cluster": "otto-e5r1",
+   "node": "otto-e5r1-w-3",
+   "timestamp": "2026-11-26T03:52:05Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795661841455_0002_01_000004",
+   "run": "e5_w4_e2std2_p100_memory_r1",
+   "run_file": "e5_w4_e2std2_p100_memory_r1.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 7,
+   "kind": "oom_killer",
+   "cluster": "otto-e5r1",
+   "node": "otto-e5r1-w-0",
+   "timestamp": "2026-11-26T03:52:11Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795661841455_0002_01_000001",
+   "run": "e5_w4_e2std2_p100_memory_r1",
+   "run_file": "e5_w4_e2std2_p100_memory_r1.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 8,
+   "kind": "oom_killer",
+   "cluster": "otto-e5r1",
+   "node": "otto-e5r1-w-2",
+   "timestamp": "2026-11-26T03:52:34Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795661841455_0002_01_000008",
+   "run": "e5_w4_e2std2_p100_memory_r1",
+   "run_file": "e5_w4_e2std2_p100_memory_r1.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 9,
+   "kind": "oom_killer",
+   "cluster": "otto-e5r1",
+   "node": "otto-e5r1-w-2",
+   "timestamp": "2026-11-26T04:44:48Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795661841455_0003_01_000006",
+   "run": "e5_w4_e2std2_p100_none_r1",
+   "run_file": "e5_w4_e2std2_p100_none_r1.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 10,
+   "kind": "oom_killer",
+   "cluster": "otto-e5r2",
+   "node": "otto-e5r2-w-3",
+   "timestamp": "2026-11-26T05:16:05Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795669001269_0001_01_000004",
+   "run": "e5_w4_e2std2_p100_memory_r2",
+   "run_file": "e5_w4_e2std2_p100_memory_r2.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 11,
+   "kind": "oom_killer",
+   "cluster": "otto-e5r2",
+   "node": "otto-e5r2-w-0",
+   "timestamp": "2026-11-26T05:16:17Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795669001269_0001_01_000002",
+   "run": "e5_w4_e2std2_p100_memory_r2",
+   "run_file": "e5_w4_e2std2_p100_memory_r2.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 12,
+   "kind": "oom_killer",
+   "cluster": "otto-e5r2",
+   "node": "otto-e5r2-w-1",
+   "timestamp": "2026-11-26T05:18:18Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795669001269_0001_01_000008",
+   "run": "e5_w4_e2std2_p100_memory_r2",
+   "run_file": "e5_w4_e2std2_p100_memory_r2.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 13,
+   "kind": "oom_killer",
+   "cluster": "otto-e5r2",
+   "node": "otto-e5r2-w-2",
+   "timestamp": "2026-11-26T05:18:40Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795669001269_0001_01_000006",
+   "run": "e5_w4_e2std2_p100_memory_r2",
+   "run_file": "e5_w4_e2std2_p100_memory_r2.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 14,
+   "kind": "oom_killer",
+   "cluster": "otto-e5r2",
+   "node": "otto-e5r2-w-0",
+   "timestamp": "2026-11-26T05:26:57Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795669001269_0001_01_000003",
+   "run": "e5_w4_e2std2_p100_memory_r2",
+   "run_file": "e5_w4_e2std2_p100_memory_r2.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 15,
+   "kind": "oom_killer",
+   "cluster": "otto-e5r2",
+   "node": "otto-e5r2-w-3",
+   "timestamp": "2026-11-26T05:30:57Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795669001269_0001_01_000009",
+   "run": "e5_w4_e2std2_p100_memory_r2",
+   "run_file": "e5_w4_e2std2_p100_memory_r2.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 16,
+   "kind": "oom_killer",
+   "cluster": "otto-e5r2",
+   "node": "otto-e5r2-w-3",
+   "timestamp": "2026-11-26T05:44:45Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795669001269_0002_01_000001",
+   "run": "e5_w4_e2std2_p100_none_r2",
+   "run_file": "e5_w4_e2std2_p100_none_r2.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 17,
+   "kind": "oom_killer",
+   "cluster": "otto-e5r2",
+   "node": "otto-e5r2-w-0",
+   "timestamp": "2026-11-26T06:08:08Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795669001269_0002_01_000009",
+   "run": "e5_w4_e2std2_p100_none_r2",
+   "run_file": "e5_w4_e2std2_p100_none_r2.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 18,
+   "kind": "oom_killer",
+   "cluster": "otto-e5r3",
+   "node": "otto-e5r3-w-2",
+   "timestamp": "2026-11-26T07:25:27Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795676345997_0001_01_000006",
+   "run": "e5_w4_e2std2_p100_none_r3",
+   "run_file": "e5_w4_e2std2_p100_none_r3.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 19,
+   "kind": "oom_killer",
+   "cluster": "otto-e5r3",
+   "node": "otto-e5r3-w-0",
+   "timestamp": "2026-11-26T08:33:48Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795676345997_0003_01_000008",
+   "run": "e5_w4_e2std2_p100_memory_r3",
+   "run_file": "e5_w4_e2std2_p100_memory_r3.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 20,
+   "kind": "oom_killer",
+   "cluster": "otto-e5r3",
+   "node": "otto-e5r3-w-3",
+   "timestamp": "2026-11-26T08:33:51Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795676345997_0003_01_000001",
+   "run": "e5_w4_e2std2_p100_memory_r3",
+   "run_file": "e5_w4_e2std2_p100_memory_r3.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 21,
+   "kind": "oom_killer",
+   "cluster": "otto-e5r3",
+   "node": "otto-e5r3-w-2",
+   "timestamp": "2026-11-26T08:35:38Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795676345997_0003_01_000003",
+   "run": "e5_w4_e2std2_p100_memory_r3",
+   "run_file": "e5_w4_e2std2_p100_memory_r3.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 22,
+   "kind": "oom_killer",
+   "cluster": "otto-e5r3",
+   "node": "otto-e5r3-w-1",
+   "timestamp": "2026-11-26T08:35:41Z",
+   "killed_process": "Spark executor",
+   "xmx": "2893m",
+   "container": "container_1795676345997_0003_01_000005",
+   "run": "e5_w4_e2std2_p100_memory_r3",
+   "run_file": "e5_w4_e2std2_p100_memory_r3.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 23,
+   "kind": "oom_killer",
+   "cluster": "otto-e6s",
+   "node": "otto-e6s-m",
+   "timestamp": "2026-11-28T13:19:16Z",
+   "killed_process": "Spark driver (SparkSubmit)",
+   "xmx": "8192m",
+   "container": null,
+   "run": "e6_single_e2std8_x2_r1 (failed attempt, no run JSON)",
+   "run_file": null,
+   "matched_by": "results/overnight_e6.log (local, not in the repo): the only job on otto-e6s after x1_r1 was x2_r1, which failed once with exit 143"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 24,
+   "kind": "oom_killer",
+   "cluster": "otto-e6nw",
+   "node": "otto-e6nw-w-0",
+   "timestamp": "2026-11-28T14:38:42Z",
+   "killed_process": "Spark executor",
+   "xmx": "5900m",
+   "container": "container_1795872665537_0005_01_000003",
+   "run": "e6_w4_n2std2_x4_r1",
+   "run_file": "e6_w4_n2std2_x4_r1.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 25,
+   "kind": "oom_killer",
+   "cluster": "otto-e6nw",
+   "node": "otto-e6nw-w-3",
+   "timestamp": "2026-11-28T15:10:59Z",
+   "killed_process": "Spark executor",
+   "xmx": "5900m",
+   "container": "container_1795872665537_0006_01_000004",
+   "run": "e6_w4_n2std2_x4_r2",
+   "run_file": "e6_w4_n2std2_x4_r2.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 26,
+   "kind": "oom_killer",
+   "cluster": "otto-e6nw",
+   "node": "otto-e6nw-w-1",
+   "timestamp": "2026-11-28T15:11:00Z",
+   "killed_process": "Spark executor",
+   "xmx": "5900m",
+   "container": "container_1795872665537_0006_01_000003",
+   "run": "e6_w4_n2std2_x4_r2",
+   "run_file": "e6_w4_n2std2_x4_r2.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 27,
+   "kind": "oom_killer",
+   "cluster": "otto-e6ns",
+   "node": "otto-e6ns-m",
+   "timestamp": "2026-11-28T17:13:38Z",
+   "killed_process": "Spark driver (SparkSubmit)",
+   "xmx": "8192m",
+   "container": null,
+   "run": "e6_single_n2std8_x4_r1",
+   "run_file": "e6_single_failures.json",
+   "matched_by": "cluster name and time between submit and failure of the failed attempt",
+   "attempt": 1,
+   "setting": "default"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 28,
+   "kind": "oom_killer",
+   "cluster": "otto-i2w",
+   "node": "otto-i2w-w-2",
+   "timestamp": "2026-11-28T23:28:27Z",
+   "killed_process": "Spark executor",
+   "xmx": "5900m",
+   "container": "container_1795904262967_0007_01_000004",
+   "run": "i2_w4_n2std2_x4_packoff_r1",
+   "run_file": "i2_w4_n2std2_x4_packoff_r1.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 29,
+   "kind": "oom_killer",
+   "cluster": "otto-i2w",
+   "node": "otto-i2w-w-0",
+   "timestamp": "2026-11-29T13:25:51Z",
+   "killed_process": "Spark executor",
+   "xmx": "5900m",
+   "container": "container_1795958326139_0001_01_000004",
+   "run": "i2_w4_n2std2_x4_packoff_r2",
+   "run_file": "i2_w4_n2std2_x4_packoff_r2.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "oom_killer_lines.txt",
+   "line": 30,
+   "kind": "oom_killer",
+   "cluster": "otto-i2w",
+   "node": "otto-i2w-w-2",
+   "timestamp": "2026-11-29T14:32:37Z",
+   "killed_process": "Spark executor",
+   "xmx": "5900m",
+   "container": "container_1795958326139_0003_01_000002",
+   "run": "i2_w4_n2std2_x4_packoff_r3",
+   "run_file": "i2_w4_n2std2_x4_packoff_r3.json",
+   "matched_by": "YARN container id = app id of the run"
+  },
+  {
+   "file": "driver_kill_lines.txt",
+   "line": 1,
+   "kind": "driver_killed",
+   "log": "google.dataproc.oom-killer",
+   "cluster": "otto-e6s",
+   "node": "otto-e6s-m",
+   "timestamp": "2026-11-28T13:19:16Z",
+   "run": "e6_single_e2std8_x2_r1 (failed attempt, no run JSON)",
+   "run_file": null,
+   "matched_by": "results/overnight_e6.log (local, not in the repo): the only job on otto-e6s after x1_r1 was x2_r1, which failed once with exit 143"
+  },
+  {
+   "file": "driver_kill_lines.txt",
+   "line": 2,
+   "kind": "driver_killed",
+   "log": "google.dataproc.oom-killer",
+   "cluster": "otto-e6ns",
+   "node": "otto-e6ns-m",
+   "timestamp": "2026-11-28T17:13:38Z",
+   "run": "e6_single_n2std8_x4_r1",
+   "run_file": "e6_single_failures.json",
+   "matched_by": "cluster name and time between submit and failure of the failed attempt",
+   "attempt": 1,
+   "setting": "default"
+  },
+  {
+   "file": "driver_kill_lines.txt",
+   "line": 3,
+   "kind": "driver_killed",
+   "log": "google.dataproc.agent",
+   "cluster": "otto-e6s",
+   "node": "otto-e6s-m",
+   "timestamp": "2026-11-28T13:19:17.093Z",
+   "run": "e6_single_e2std8_x2_r1 (failed attempt, no run JSON)",
+   "run_file": null,
+   "matched_by": "results/overnight_e6.log (local, not in the repo): the only job on otto-e6s after x1_r1 was x2_r1, which failed once with exit 143"
+  },
+  {
+   "file": "driver_kill_lines.txt",
+   "line": 4,
+   "kind": "driver_killed",
+   "log": "google.dataproc.agent",
+   "cluster": "otto-e6ns",
+   "node": "otto-e6ns-m",
+   "timestamp": "2026-11-28T17:13:38.726Z",
+   "run": "e6_single_n2std8_x4_r1",
+   "run_file": "e6_single_failures.json",
+   "matched_by": "cluster name and time between submit and failure of the failed attempt",
+   "attempt": 1,
+   "setting": "default"
+  }
+ ]
+}
