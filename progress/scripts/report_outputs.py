@@ -2,7 +2,7 @@ import json, glob, os, statistics as st, sys
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-HERE = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(HERE); R = f"{P}/results"; OUT = f"{P}/report"; EDA = f"{os.path.dirname(P)}/eda"
+HERE = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(HERE); R = f"{P}/results"; OUT = os.environ.get("REPORT_OUT", f"{P}/report"); EDA = f"{os.path.dirname(P)}/eda"
 J = lambda p: json.load(open(p))
 def runs(pre, d=R): return [r for r in (J(f) for f in sorted(glob.glob(f"{d}/{pre}_r?.json"))) if "timings" in r]
 comp = lambda r: r["timings"]["total_s"] - r["timings"]["session_s"]
@@ -45,11 +45,14 @@ for name, pre, vcpu in CFG:
     fact("Cloud: full data (64 partitions, AQE off)", f"{name}: disk spill GB / shuffle write GB", f'{rows[name]["spill"]:.2f} / {rows[name]["shuffle"]:.2f}', src)
     fact("Cloud: full data (64 partitions, AQE off)", f"{name}: peak worker RAM GiB / total; executor peak RSS GiB", f"{mem[0]} / {mem[1]}; {rows[name]['rss']:.2f}", src)
     fact("Cloud: full data (64 partitions, AQE off)", f"{name}: executors; warm-up s; $/run", f'{"; ".join(rows[name]["execs"])}; {ms(rows[name]["warm"])}; {rows[name]["cost"]:.3f}', src)
-lap = runs("lref_p100", f"{R}/local")
+on_ac = lambda r: all("AC Power" in r.get(k, {}).get("pmset_batt", "") and r.get(k, {}).get("lowpowermode", "").split()[-1:] == ["0"] for k in ("power_before", "power_after"))
+lap_all = runs("lref_p100", f"{R}/local") + runs("lref2_p100", f"{R}/local"); lap = [r for r in lap_all if on_ac(r)]
+for r in lap_all:
+    fact("Laptop reference (M2 Pro, local[*], Spark 4.2.0)", f'{r["label"]}: compute s; power state; used', f'{comp(r):.1f}; {"AC power, Low Power Mode off (before and after the run)" if on_ac(r) else "not recorded"}; {"yes" if on_ac(r) else "no (only runs with a recorded AC power state are used)"}', f'progress/results/local/{r["label"]}.json')
 if lap:
     lc = [comp(r) for r in lap]
-    fact("Laptop reference (M2 Pro, local[*], Spark 4.2.0)", "compute s per run / mean", f'{", ".join(f"{x:.1f}" for x in lc)} / {mean(lc):.1f} ± {sd(lc):.1f}', "progress/results/local/lref_p100_r*.json")
-    fact("Laptop reference (M2 Pro, local[*], Spark 4.2.0)", "total s per run; disk spill GB; process RSS peak GiB; cores", f'{[r["timings"]["total_s"] for r in lap]}; {[r["eventlog"]["totals"]["disk_spill_gb"] for r in lap]}; {[r["process_tree_rss_peak_gib"] for r in lap]}; {lap[0]["conf"]["default_parallelism"]}', "progress/results/local/lref_p100_r*.json")
+    fact("Laptop reference (M2 Pro, local[*], Spark 4.2.0)", "compute s per run / mean", f'{", ".join(f"{x:.1f}" for x in lc)} / {mean(lc):.1f} ± {sd(lc):.1f}', "progress/results/local/lref2_p100_r*.json")
+    fact("Laptop reference (M2 Pro, local[*], Spark 4.2.0)", "total s per run; disk spill GB; process RSS peak GiB; cores", f'{[r["timings"]["total_s"] for r in lap]}; {[r["eventlog"]["totals"]["disk_spill_gb"] for r in lap]}; {[r["process_tree_rss_peak_gib"] for r in lap]}; {lap[0]["conf"]["default_parallelism"]}', "progress/results/local/lref2_p100_r*.json")
 e1 = {}
 for pct in (25, 100):
     for w in (2, 3, 4, 5):
@@ -149,6 +152,43 @@ if IM:
             fact(SEC, f'executor death in {r["label"]}: stage; s after app start; s into stage / stage wall s; tasks lost; run time of lost tasks s; replacement executor after s; host RAM used before death GiB / total; dead executor peak JVM RSS GiB',
                  f'{x["stage"]}; {x["t_after_app_start_s"]:.0f}; {x["s_into_stage"]:.0f} / {x["stage_wall_s"]:.0f}; {x["tasks_lost"]}; {x["lost_task_run_s"]:.1f}; {x["replacement_added_after_s"]:.1f}; {x["host_mem_used_last_60s_max_gib"]} / {x["host_mem_total_gib"]}; {x["dead_executor_jvm_rss_peak_gib"]}', src)
     for k in ("node_mem", "node_mem_series_missing", "executor_peaks", "death_cost"): fact(SEC, f"note: {k}", IM["notes"][k], src)
+WD = J(f"{R}/why_distributed.json") if os.path.exists(f"{R}/why_distributed.json") else None
+if WD:
+    SEC = "Why distributed: scaling table and data funnel"; src = "progress/results/why_distributed.json"
+    for r in WD["scaling_table"]:
+        if r["status"] == "ok":
+            sdv = "" if r["compute_std_s"] is None else f' ± {r["compute_std_s"]:.0f}'
+            fact(SEC, f'{r["config_name"]}, {r["scale"]}x data: compute s (n); disk spill GB; peak node RAM GiB; executors lost per run', f'{r["compute_mean_s"]:.0f}{sdv} (n={r["n"]}); {r["disk_spill_gb"]}; {r["peak_node_ram_gib"]}; {r["executors_lost_per_run"]}', src)
+        else: fact(SEC, f'{r["config_name"]}, {r["scale"]}x data', f'{r["status"]}; attempts {r["attempts"]}; s from submit to failure {r["s_from_submit_to_failure"]}', src)
+    l = WD["laptop_reference"]; fact(SEC, f'{l["config_name"]}, 1x data: compute s (n); runs', f'{l["compute_mean_s"]} ± {l["compute_std_s"]} (n={l["n"]}); {l["compute_runs_s"]}', src)
+    for f in WD["data_funnel"]: fact(SEC, f'funnel: {f["step"]}', "; ".join(f"{k} {v:,}" if isinstance(v, int) else f"{k} {v}" for k, v in f.items() if k not in ("step", "source", "measured", "note")) + f' [{f["source"]}]' + (f' (note: {f["note"]})' if f.get("note") else ""), src)
+    for k, v in WD["notes"].items(): fact(SEC, f"note: {k}", v, src)
+SA = J(f"{R}/shuffle_anatomy.json") if os.path.exists(f"{R}/shuffle_anatomy.json") else None
+if SA:
+    SEC = "Shuffle anatomy by stage (from event logs)"; src = "progress/results/shuffle_anatomy.json"
+    for g, v in SA["groups"].items():
+        t = v["totals"]; ps = v["first_pair_stage"]
+        fact(SEC, f'{g}: compute s; total shuffle GB; disk spill GB; memory spill GB; same stage layout in all runs', f'{v["compute_mean_s"]}; {t["shuffle_write_gb"]:.2f}; {t["disk_spill_gb"]:.2f}; {t["memory_spill_gb"]:.1f}; {v["same_stage_layout_in_all_runs"]}', src)
+        fact(SEC, f'{g}: first pair stage: shuffle records written; per raw pair; shuffle GB; bytes per record', f'{ps["shuffle_records_written"]:,}; {ps["records_per_raw_pair"]}; {ps["shuffle_write_gb"]:.2f}; {ps["bytes_per_record"]}', src)
+        for x in v["stages"]:
+            fact(SEC, f'{g} | {x["phase"]} | {x["role"]}: wall s; shuffle write GB; shuffle read GB; disk spill GB; memory spill GB; shuffle records written; output records', f'{x["wall_s"]:.0f}; {x["shuffle_write_gb"]:.2f}; {x["shuffle_read_gb"]:.2f}; {x["disk_spill_gb"]:.2f}; {x["memory_spill_gb"]:.1f}; {x["shuffle_records_written"]:,}; {x["output_records"]:,}', src)
+    for k in ("role_rule", "values", "pair_stage_ratio"): fact(SEC, f"note: {k}", SA["notes"][k], src)
+    for k, v in SA["notes"]["roles"].items(): fact(SEC, f"role: {k}", v, src)
+CR = J(f"{R}/combiner_ratio.json") if os.path.exists(f"{R}/combiner_ratio.json") else None
+if CR:
+    SEC = "Combiner (local pre-aggregation) count, laptop"; src = "progress/results/combiner_ratio.json"
+    for k, v in CR.items():
+        fact(SEC, f'{v["data"]}, {v["partitions"]} partitions: raw pairs; rows after local pre-aggregation; ratio; global distinct pairs; rows sent per distinct pair; per-partition ratio min / median / max',
+             f'{v["raw_pairs"]:,}; {v["rows_after_local_preaggregation"]:,}; {v["ratio_rows_sent_per_raw_pair"]}; {v["global_distinct_pairs"]:,}; {v["rows_sent_per_global_distinct_pair"]}; {v["per_partition_ratio_min_median_max"]}', src)
+        fact(SEC, f'{v["data"]}: note: partition rule', v["partition_rule"], src)
+GE = J(f"{R}/gcp_log_evidence/index.json") if os.path.exists(f"{R}/gcp_log_evidence/index.json") else None
+if GE:
+    SEC = "Cloud Logging evidence (saved copies)"; src = "progress/results/gcp_log_evidence/index.json"
+    for k, v in GE["files"].items(): fact(SEC, f"{k}: entries returned by the query; lines kept", f'{v["entries_returned"]}; {v["lines_kept"]}', src)
+    byrun = {}
+    for l in GE["lines"]:
+        if l["kind"] != "cpu_platform": byrun.setdefault((l["kind"], l.get("run")), []).append(l["timestamp"])
+    for (kind, run), ts in sorted(byrun.items(), key=lambda x: str(x[0])): fact(SEC, f"{kind} lines for run {run}", len(ts), src)
 rec = sorted(glob.glob(f"{R}/recall_*.json"))
 for f in rec:
     r = J(f)
@@ -203,6 +243,7 @@ for sec, desc, val, src in FACTS:
     L.append(f"| {desc} | {val} | `{src}` |")
 open(f"{OUT}/facts.md", "w").write("\n".join(L) + "\n")
 json.dump([dict(section=a, what=b, value=c, source=d) for a, b, c, d in FACTS], open(f"{OUT}/facts.json", "w"), indent=1, ensure_ascii=False)
+if "--facts-only" in sys.argv: print("facts:", len(FACTS)); sys.exit(0)
 
 T = ["\\begin{table}[t]", "\\caption{Full-data runs (64 partitions, mean $\\pm$ std of 3 runs; spill in GB, peak node RAM in GiB without page cache; CPU: BDW = Intel Broadwell, CLX = Cascade Lake, Rome = AMD Rome)}", "\\label{tab:configs}", "\\centering", "\\footnotesize", "\\setlength{\\tabcolsep}{3pt}",
      "\\begin{tabular}{lrlrrrr}", "\\hline", "Workers & vCPU & CPU & Time (s) & Spill & RAM & \\$/run \\\\", "\\hline"]
