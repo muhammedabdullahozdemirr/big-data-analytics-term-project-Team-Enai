@@ -1,0 +1,259 @@
+{
+ "notes": {
+  "compute_s": "total - session start; mean over n runs",
+  "peak_node_ram_gib": "sampler (scripts/dataproc/memsample.sh.tmpl) records MemTotal - MemAvailable from /proc/meminfo, so page cache is not included",
+  "data_scaling": "2x and 4x are the full train set repeated with shifted session and item ids (scripts/e6_gen.py)",
+  "cpu": "all cloud rows ran on Intel Ice Lake nodes (results/gcp_log_evidence/cpu_platform_lines.txt); the laptop is different hardware and is shown only as a reference point",
+  "estimates": "no value in this file is an estimate; every row names its source file"
+ },
+ "scaling_table": [
+  {
+   "config": "w4_n2std2",
+   "config_name": "4 x n2-standard-2 cluster (1 executor per worker, 5900m x 2 cores)",
+   "scale": 1,
+   "status": "ok",
+   "n": 1,
+   "compute_mean_s": 464.4,
+   "compute_std_s": null,
+   "disk_spill_gb": 0.21,
+   "peak_node_ram_gib": 6.56,
+   "executors_lost_per_run": [
+    0
+   ],
+   "shuffle_gb": 13.4,
+   "source": "results/e6_summary.json"
+  },
+  {
+   "config": "w4_n2std2",
+   "config_name": "4 x n2-standard-2 cluster (1 executor per worker, 5900m x 2 cores)",
+   "scale": 2,
+   "status": "ok",
+   "n": 3,
+   "compute_mean_s": 837.0,
+   "compute_std_s": 6.8,
+   "disk_spill_gb": 0.53,
+   "peak_node_ram_gib": 7.25,
+   "executors_lost_per_run": [
+    0,
+    0,
+    0
+   ],
+   "shuffle_gb": 28.19,
+   "source": "results/e6_summary.json"
+  },
+  {
+   "config": "w4_n2std2",
+   "config_name": "4 x n2-standard-2 cluster (1 executor per worker, 5900m x 2 cores)",
+   "scale": 4,
+   "status": "ok",
+   "n": 3,
+   "compute_mean_s": 1762.4,
+   "compute_std_s": 5.6,
+   "disk_spill_gb": 11.26,
+   "peak_node_ram_gib": 7.66,
+   "executors_lost_per_run": [
+    1,
+    2,
+    0
+   ],
+   "shuffle_gb": 58.83,
+   "source": "results/e6_summary.json"
+  },
+  {
+   "config": "single_n2std8",
+   "config_name": "1 x n2-standard-8, Dataproc default executors",
+   "scale": 1,
+   "status": "ok",
+   "n": 1,
+   "compute_mean_s": 411.1,
+   "compute_std_s": null,
+   "disk_spill_gb": 0.0,
+   "peak_node_ram_gib": 27.67,
+   "executors_lost_per_run": [
+    0
+   ],
+   "shuffle_gb": 13.4,
+   "source": "results/e6_summary.json"
+  },
+  {
+   "config": "single_n2std8",
+   "config_name": "1 x n2-standard-8, Dataproc default executors",
+   "scale": 2,
+   "status": "ok",
+   "n": 3,
+   "compute_mean_s": 818.8,
+   "compute_std_s": 15.9,
+   "disk_spill_gb": 0.0,
+   "peak_node_ram_gib": 28.68,
+   "executors_lost_per_run": [
+    0,
+    0,
+    0
+   ],
+   "shuffle_gb": 28.19,
+   "source": "results/e6_summary.json"
+  },
+  {
+   "config": "single_n2std8",
+   "config_name": "1 x n2-standard-8, Dataproc default executors",
+   "scale": 4,
+   "status": "failed: driver killed by the Dataproc oom-killer (exit 143)",
+   "attempts": 1,
+   "compute_mean_s": null,
+   "s_from_submit_to_failure": [
+    443
+   ],
+   "source": "results/e6_single_failures.json, results/gcp_log_evidence/driver_kill_lines.txt"
+  },
+  {
+   "config": "single_n2std8_tuned",
+   "config_name": "1 x n2-standard-8, tuned (2 executors, 9600m x 4 cores, driver 4096m)",
+   "scale": 1,
+   "status": "ok",
+   "n": 1,
+   "compute_mean_s": 467.2,
+   "compute_std_s": null,
+   "disk_spill_gb": 6.51,
+   "peak_node_ram_gib": 27.73,
+   "executors_lost_per_run": [
+    0
+   ],
+   "shuffle_gb": 12.6,
+   "source": "results/e6_summary.json"
+  },
+  {
+   "config": "single_n2std8_tuned",
+   "config_name": "1 x n2-standard-8, tuned (2 executors, 9600m x 4 cores, driver 4096m)",
+   "scale": 2,
+   "status": "ok",
+   "n": 3,
+   "compute_mean_s": 993.5,
+   "compute_std_s": 28.0,
+   "disk_spill_gb": 13.66,
+   "peak_node_ram_gib": 26.2,
+   "executors_lost_per_run": [
+    0,
+    0,
+    0
+   ],
+   "shuffle_gb": 26.77,
+   "source": "results/e6_summary.json"
+  },
+  {
+   "config": "single_n2std8_tuned",
+   "config_name": "1 x n2-standard-8, tuned (2 executors, 9600m x 4 cores, driver 4096m)",
+   "scale": 4,
+   "status": "ok",
+   "n": 3,
+   "compute_mean_s": 2127.0,
+   "compute_std_s": 17.8,
+   "disk_spill_gb": 46.63,
+   "peak_node_ram_gib": 28.0,
+   "executors_lost_per_run": [
+    0,
+    0,
+    0
+   ],
+   "shuffle_gb": 56.74,
+   "source": "results/e6_summary.json"
+  }
+ ],
+ "laptop_reference": {
+  "config": "laptop",
+  "config_name": "Laptop, Apple M2 Pro, Spark local[*], 10 cores (different hardware, not a cloud node)",
+  "scale": 1,
+  "n": 2,
+  "compute_mean_s": 259.2,
+  "compute_std_s": 10.6,
+  "compute_runs_s": [
+   266.7,
+   251.7
+  ],
+  "runs_used": [
+   "lref2_p100_r1",
+   "lref2_p100_r2"
+  ],
+  "power": "AC power, Low Power Mode off, recorded with pmset before and after each run",
+  "runs_excluded": [
+   {
+    "label": "lref_p100_r1",
+    "compute_s": 270.8,
+    "reason": "power state was not recorded"
+   },
+   {
+    "label": "lref_p100_r2",
+    "compute_s": 244.8,
+    "reason": "power state was not recorded"
+   }
+  ],
+  "source": "results/local/lref2_p100_r*.json"
+ },
+ "data_funnel": [
+  {
+   "step": "raw JSON lines (train.jsonl)",
+   "bytes": 11307535945,
+   "gb": 11.31,
+   "measured": true,
+   "source": "results/local/jsonl_vs_parquet_check.json"
+  },
+  {
+   "step": "Parquet (train.parquet)",
+   "bytes": 1614349506,
+   "gb": 1.61,
+   "measured": true,
+   "source": "results/local/jsonl_vs_parquet_check.json"
+  },
+  {
+   "step": "events / sessions",
+   "rows": 216716096,
+   "sessions": 12899779,
+   "measured": true,
+   "source": "results/local/jsonl_vs_parquet_check.json"
+  },
+  {
+   "step": "rows shuffled by session (session grouping stage)",
+   "rows": 134701433,
+   "gb": 2.2,
+   "measured": true,
+   "source": "results/shuffle_anatomy.json (i2_w4_n2std2_1x_unpacked, mean of 3 runs)",
+   "note": "fewer rows than events; the reason was not isolated (the job keeps only the last 30 events of a session)"
+  },
+  {
+   "step": "raw ordered pairs (before any aggregation)",
+   "rows": 1360138462,
+   "measured": true,
+   "source": "results/e1_w2_e2std2_p100_r1.json fingerprint sum_count (sum of all pair counts)"
+  },
+  {
+   "step": "rows sent to the pair shuffle after local pre-aggregation",
+   "rows": 599296422,
+   "gb": 8.238,
+   "gb_packed_key": 6.014,
+   "rows_per_raw_pair": 0.4406,
+   "measured": true,
+   "source": "results/shuffle_anatomy.json (i2_w4_n2std2_1x_unpacked, mean of 3 runs); packed key size from i2_w4_n2std2_1x_packed"
+  },
+  {
+   "step": "distinct ordered pairs (count matrix rows)",
+   "rows": 403500606,
+   "rows_written_by_final_stage": 403500606,
+   "measured": true,
+   "source": "results/e1_w2_e2std2_p100_r1.json fingerprint rows; results/shuffle_anatomy.json (i2_w4_n2std2_1x_unpacked, mean of 3 runs)"
+  },
+  {
+   "step": "rows shuffled by item for top-20",
+   "rows": 259874137,
+   "gb": 2.926,
+   "matrix_parquet_read_gb": 3.554,
+   "measured": true,
+   "source": "results/shuffle_anatomy.json (i2_w4_n2std2_1x_unpacked, mean of 3 runs)"
+  },
+  {
+   "step": "top-20 neighbour rows / items",
+   "rows": 34251044,
+   "items": 1835930,
+   "measured": true,
+   "source": "results/e1_w2_e2std2_p100_r1.json topk.count"
+  }
+ ]
+}
