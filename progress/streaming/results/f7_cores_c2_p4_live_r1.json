@@ -1,0 +1,269 @@
+{
+ "run": "f7_cores_c2_p4_live_r1",
+ "mode": "live replay",
+ "speed": 100.0,
+ "session_mod_lt": 100,
+ "rep": 1,
+ "slice": {
+  "parquet": "test_sessions_full.parquet",
+  "start_h": 0.0,
+  "hours": 24.0,
+  "session_mod_lt": 100,
+  "ts_from": 1661119200,
+  "ts_to_excl": 1661205600,
+  "events": 1840512,
+  "sessions": 283389
+ },
+ "trigger_s": 5.0,
+ "max_offsets_per_trigger": 0,
+ "cores": 2,
+ "kafka_partitions": 4,
+ "driver_mem": "4g",
+ "machine_before": {
+  "time": "2026-11-30T03:58:57",
+  "load_avg_1m_5m_15m": [
+   2.87,
+   4.45,
+   4.91
+  ],
+  "cpu_pct_sum_all_processes": 86.4,
+  "memory_free_pct": 61,
+  "swap_used_mb": 2831.38,
+  "top_cpu": [
+   {
+    "pid": 5302,
+    "cpu_pct": 37.5,
+    "rss_mb": 44,
+    "cmd": "System/Library/CoreServices/Finder.app/Contents/MacOS/Finder"
+   },
+   {
+    "pid": 622,
+    "cpu_pct": 22.1,
+    "rss_mb": 33,
+    "cmd": "/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+   },
+   {
+    "pid": 16498,
+    "cpu_pct": 16.5,
+    "rss_mb": 1987,
+    "cmd": "e.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine"
+   },
+   {
+    "pid": 599,
+    "cpu_pct": 3.4,
+    "rss_mb": 17,
+    "cmd": "/usr/libexec/locationd"
+   },
+   {
+    "pid": 16468,
+    "cpu_pct": 1.1,
+    "rss_mb": 124,
+    "cmd": "/Applications/Docker.app/Contents/MacOS/com.docker.backend"
+   }
+  ],
+  "top_rss": [
+   {
+    "pid": 16498,
+    "cpu_pct": 16.5,
+    "rss_mb": 1987,
+    "cmd": "e.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine"
+   },
+   {
+    "pid": 84038,
+    "cpu_pct": 0.0,
+    "rss_mb": 778,
+    "cmd": "python3"
+   },
+   {
+    "pid": 837,
+    "cpu_pct": 0.1,
+    "rss_mb": 390,
+    "cmd": "ations/Cloudflare WARP.app/Contents/Resources/CloudflareWARP"
+   },
+   {
+    "pid": 88919,
+    "cpu_pct": 0.0,
+    "rss_mb": 334,
+    "cmd": "elper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)"
+   },
+   {
+    "pid": 88862,
+    "cpu_pct": 0.3,
+    "rss_mb": 247,
+    "cmd": "/Applications/Claude.app/Contents/MacOS/Claude"
+   }
+  ],
+  "warnings": []
+ },
+ "machine_after": {
+  "time": "2026-11-30T04:13:57",
+  "load_avg_1m_5m_15m": [
+   8.31,
+   6.1,
+   5.42
+  ],
+  "cpu_pct_sum_all_processes": 123.5,
+  "memory_free_pct": 58,
+  "swap_used_mb": 2823.38,
+  "top_cpu": [
+   {
+    "pid": 88862,
+    "cpu_pct": 43.3,
+    "rss_mb": 334,
+    "cmd": "/Applications/Claude.app/Contents/MacOS/Claude"
+   },
+   {
+    "pid": 5302,
+    "cpu_pct": 35.0,
+    "rss_mb": 43,
+    "cmd": "System/Library/CoreServices/Finder.app/Contents/MacOS/Finder"
+   },
+   {
+    "pid": 622,
+    "cpu_pct": 21.1,
+    "rss_mb": 32,
+    "cmd": "/PrivateFrameworks/SkyLight.framework/Resources/WindowServer"
+   },
+   {
+    "pid": 16498,
+    "cpu_pct": 12.8,
+    "rss_mb": 2329,
+    "cmd": "e.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine"
+   },
+   {
+    "pid": 91618,
+    "cpu_pct": 5.7,
+    "rss_mb": 152,
+    "cmd": "elper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)"
+   }
+  ],
+  "top_rss": [
+   {
+    "pid": 16498,
+    "cpu_pct": 12.8,
+    "rss_mb": 2329,
+    "cmd": "e.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine"
+   },
+   {
+    "pid": 88862,
+    "cpu_pct": 43.3,
+    "rss_mb": 334,
+    "cmd": "/Applications/Claude.app/Contents/MacOS/Claude"
+   },
+   {
+    "pid": 88919,
+    "cpu_pct": 0.0,
+    "rss_mb": 333,
+    "cmd": "elper (Renderer).app/Contents/MacOS/Claude Helper (Renderer)"
+   },
+   {
+    "pid": 93879,
+    "cpu_pct": 0.4,
+    "rss_mb": 211,
+    "cmd": "e-code/2.1.331/5cdc5c10ac5c/claude.app/Contents/MacOS/claude"
+   },
+   {
+    "pid": 837,
+    "cpu_pct": 1.6,
+    "rss_mb": 197,
+    "cmd": "ations/Cloudflare WARP.app/Contents/Resources/CloudflareWARP"
+   }
+  ],
+  "warnings": []
+ },
+ "machine_note": "before: warns on load average > 3, free memory < 30%, other busy processes (waited 150 s for idle); after: taken 10 s after the run, load average includes this run",
+ "load_flag": false,
+ "swap_growth_mb": -8.0,
+ "input_rows": 1840512,
+ "rows_dropped_by_watermark": 0,
+ "pairs_total": 28338032,
+ "offered_events_per_s": 2130.2,
+ "processed_events_per_s_wall": 2127.8,
+ "capacity_events_per_s": 3598.2,
+ "batches": 171,
+ "batch_ms_median": 3183,
+ "batch_ms_p95": 5882,
+ "batch_ms_max": 6711,
+ "state_rows_max": 283389,
+ "state_rows_last": 283389,
+ "state_memory_bytes_max": 70574201,
+ "state_dir_mb": 746.5,
+ "checkpoint_dir_mb": 746.6,
+ "batches_over_trigger": 17,
+ "batches_over_trigger_pct": 9.9,
+ "peak_batch_input_events_per_s": 6048.8,
+ "catch_up_after_producer_end_s": 5.17,
+ "latency_kafka_to_delta": {
+  "events": 1840512,
+  "mean_s": 6.696,
+  "p50_s": 6.624,
+  "p95_s": 10.599,
+  "p99_s": 12.271,
+  "max_s": 13.291
+ },
+ "refresh_wait_derived": {
+  "note": "top-20 refreshes at the end of each event hour; wall wait = remaining event time / speed",
+  "mean_s": 18.0,
+  "max_s": 36.0
+ },
+ "sustained": false,
+ "capacity_vs_real_peak": 6.55,
+ "bench_run_name": "f7tmp_s100_100x_r1",
+ "experiment": "F7 cores",
+ "spark_master": "local[2]",
+ "shuffle_partitions": 8,
+ "bench_wall_s": 1075.7,
+ "power_before": {
+  "time": "2026-11-30T03:55:26",
+  "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=37027939)\t79%; AC attached; not charging present: true",
+  "lowpowermode": "lowpowermode         0",
+  "on_ac": true,
+  "low_power_mode": false,
+  "ok": true
+ },
+ "power_after": {
+  "time": "2026-11-30T04:14:22",
+  "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=37027939)\t79%; AC attached; not charging present: true",
+  "lowpowermode": "lowpowermode         0",
+  "on_ac": true,
+  "low_power_mode": false,
+  "ok": true
+ },
+ "power_wait_s": 0,
+ "busy_postponed_s": 60,
+ "busy_processes_seen": [
+  {
+   "pid": 555,
+   "cpu_pct": 52.1,
+   "cmd": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework"
+  },
+  {
+   "pid": 579,
+   "cpu_pct": 58.4,
+   "cmd": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework"
+  },
+  {
+   "pid": 879,
+   "cpu_pct": 58.6,
+   "cmd": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework"
+  }
+ ],
+ "busy_at_start": [],
+ "peak_rss": {
+  "total_mb": 2575,
+  "jvm_mb": 2169,
+  "python_mb": 406,
+  "processes": 5,
+  "s_after_start": 1039,
+  "samples": 433,
+  "note": "sum of RSS over the stream_job.py process tree (Python driver, JVM, Python workers), sampled every 2 s with ps; Kafka runs in Docker and is not included"
+ },
+ "fingerprint_vs_reference": {
+  "pairs_total": 28338032,
+  "distinct_keys": 11347316,
+  "keys_count_differs": 0,
+  "keys_only_in_reference": 0,
+  "keys_only_in_run": 0,
+  "equal": true
+ }
+}

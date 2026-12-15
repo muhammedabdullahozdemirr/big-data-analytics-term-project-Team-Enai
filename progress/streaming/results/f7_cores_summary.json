@@ -1,0 +1,588 @@
+{
+ "experiment": "F7: stream throughput vs Spark local cores",
+ "written": "2026-11-30T04:57:43",
+ "elapsed_h": 3.42,
+ "f5_settings": {
+  "source": "results/f5_s100_cap_r1..3.json and stream_job.py",
+  "spark_master": "local[4]",
+  "shuffle_partitions": 8,
+  "kafka_topic_partitions": 4,
+  "trigger": "availableNow (back-to-back batches)",
+  "max_offsets_per_trigger": 10000,
+  "driver_mem": "4g",
+  "slice": {
+   "parquet": "test_sessions_full.parquet",
+   "start_h": 0.0,
+   "hours": 24.0,
+   "session_mod_lt": 100,
+   "ts_from": 1661119200,
+   "ts_to_excl": 1661205600,
+   "events": 1840512,
+   "sessions": 283389
+  },
+  "message_key": "session id",
+  "capacity_events_per_s_runs": [
+   5251.5,
+   5413.9,
+   5423.4
+  ],
+  "batch_ms_median_runs": [
+   1925,
+   1831,
+   1825
+  ]
+ },
+ "reference": {
+  "source": "deltas of run d1_100x under ~/data/otto/streaming, which results/d1_equality.json reports equal to the Polars reference",
+  "pairs_total": 28338032,
+  "distinct_keys": 11347316
+ },
+ "notes": {
+  "machine": "Apple M2 Pro: 6 performance + 4 efficiency cores, 16 GB RAM; local[8] has more threads than performance cores; Kafka (Docker container otto-kafka), the producer and Spark share this machine",
+  "throughput": "capacity_events_per_s = input rows / sum of micro-batch times, backlog run with maxOffsetsPerTrigger 10000 (same as F5 capacity)",
+  "latency": "Kafka-to-delta latency is only defined for live replay; a backlog run has no meaningful arrival time, so capacity runs have no latency value",
+  "efficiency": "speedup divided by the ratio of cores, both relative to the smallest core count measured on the 4-partition topic",
+  "only_changed": "Spark master local[N]; shuffle partitions stay 8 (fixed in stream_job.py), driver memory 4g, slice and key unchanged"
+ },
+ "findings": [
+  {
+   "finding": "watermark loss on the 8-partition test topic in backlog (capacity) runs",
+   "measured": [
+    {
+     "run": "f7_cores_c2_p8_cap_r1",
+     "cores": 2,
+     "rows_dropped_by_watermark": 9093,
+     "input_rows": 1840512,
+     "pairs_total": 28131802,
+     "reference_pairs_total": 28338032,
+     "fingerprint": {
+      "pairs_total": 28131802,
+      "distinct_keys": 11284222,
+      "keys_count_differs": 50994,
+      "keys_only_in_reference": 70706,
+      "keys_only_in_run": 7612,
+      "equal": false
+     },
+     "capacity_events_per_s": 3106.5
+    },
+    {
+     "run": "f7_cores_c4_p8_cap_r1",
+     "cores": 4,
+     "rows_dropped_by_watermark": 9093,
+     "input_rows": 1840512,
+     "pairs_total": 28131802,
+     "reference_pairs_total": 28338032,
+     "fingerprint": {
+      "pairs_total": 28131802,
+      "distinct_keys": 11284222,
+      "keys_count_differs": 50994,
+      "keys_only_in_reference": 70706,
+      "keys_only_in_run": 7612,
+      "equal": false
+     },
+     "capacity_events_per_s": 5219.5
+    }
+   ],
+   "same_night_control": "f7_cores_c4_p4_cap_r1 (original 4-partition layout): rows dropped 0, counts equal to the reference",
+   "explanation_not_measured": "likely cause (Muhammed, 02:07): the watermark is global, the 8 partitions of a preloaded topic are read unevenly in event time, and events of a partition that lags more than the 10 minute watermark delay are dropped as late; this was not isolated by a separate test",
+   "deviation": "the plan asked for an 8-partition topic; after this result the 8-partition topic was dropped and the core sweep (local[2], local[4], local[8], 3 reps each) runs on the original 4-partition layout, as instructed by Muhammed at 02:07. spark.sql.shuffle.partitions stays 8 in every run (fixed in stream_job.py), so the stateful stage has 8 tasks; the Kafka read stage has 4 tasks. Every run starts with a new topic and an empty checkpoint (stream_job.py deletes the run directory). Stream logic and the watermark setting were not changed. The 8-partition runs are kept as diagnostics and are not part of the speedup table."
+  }
+ ],
+ "capacity": [
+  {
+   "cores": 2,
+   "spark_master": "local[2]",
+   "kafka_partitions": 4,
+   "capacity_events_per_s": {
+    "mean": 3182.4,
+    "std": 31.3,
+    "runs": [
+     3149.1,
+     3211.3,
+     3186.8
+    ],
+    "n": 3
+   },
+   "batch_ms_median": {
+    "mean": 3145.7,
+    "std": 20.8,
+    "runs": [
+     3169,
+     3129,
+     3139
+    ],
+    "n": 3
+   },
+   "batch_ms_p95": {
+    "mean": 3599.7,
+    "std": 27.7,
+    "runs": [
+     3629,
+     3574,
+     3596
+    ],
+    "n": 3
+   },
+   "peak_rss_mb": {
+    "mean": 2582,
+    "std": 52.5,
+    "runs": [
+     2638,
+     2574,
+     2534
+    ],
+    "n": 3
+   },
+   "fingerprint_equal_runs": [
+    true,
+    true,
+    true
+   ],
+   "rows_dropped_by_watermark_runs": [
+    0,
+    0,
+    0
+   ],
+   "runs_with_bench_load_flag": [
+    "f7_cores_c2_p4_cap_r1",
+    "f7_cores_c2_p4_cap_r3"
+   ],
+   "runs_started_while_busy": [],
+   "capacity_vs_real_peak": 5.8,
+   "speedup_vs_local2": 1.0,
+   "efficiency": 1.0
+  },
+  {
+   "cores": 4,
+   "spark_master": "local[4]",
+   "kafka_partitions": 4,
+   "capacity_events_per_s": {
+    "mean": 5361.0,
+    "std": 48.4,
+    "runs": [
+     5306.6,
+     5399.1,
+     5377.4
+    ],
+    "n": 3
+   },
+   "batch_ms_median": {
+    "mean": 1854,
+    "std": 13.0,
+    "runs": [
+     1867,
+     1841,
+     1854
+    ],
+    "n": 3
+   },
+   "batch_ms_p95": {
+    "mean": 2101.3,
+    "std": 25.7,
+    "runs": [
+     2131,
+     2085,
+     2088
+    ],
+    "n": 3
+   },
+   "peak_rss_mb": {
+    "mean": 2823.7,
+    "std": 159.0,
+    "runs": [
+     2827,
+     2981,
+     2663
+    ],
+    "n": 3
+   },
+   "fingerprint_equal_runs": [
+    true,
+    true,
+    true
+   ],
+   "rows_dropped_by_watermark_runs": [
+    0,
+    0,
+    0
+   ],
+   "runs_with_bench_load_flag": [
+    "f7_cores_c4_p4_cap_r1",
+    "f7_cores_c4_p4_cap_r2",
+    "f7_cores_c4_p4_cap_r3"
+   ],
+   "runs_started_while_busy": [],
+   "capacity_vs_real_peak": 9.77,
+   "speedup_vs_local2": 1.68,
+   "efficiency": 0.84
+  },
+  {
+   "cores": 8,
+   "spark_master": "local[8]",
+   "kafka_partitions": 4,
+   "capacity_events_per_s": {
+    "mean": 7085.4,
+    "std": 22.9,
+    "runs": [
+     7099.0,
+     7058.9,
+     7098.2
+    ],
+    "n": 3
+   },
+   "batch_ms_median": {
+    "mean": 1392,
+    "std": 4.6,
+    "runs": [
+     1387,
+     1396,
+     1393
+    ],
+    "n": 3
+   },
+   "batch_ms_p95": {
+    "mean": 1572.3,
+    "std": 7.6,
+    "runs": [
+     1564,
+     1574,
+     1579
+    ],
+    "n": 3
+   },
+   "peak_rss_mb": {
+    "mean": 3193.7,
+    "std": 366.8,
+    "runs": [
+     3133,
+     3587,
+     2861
+    ],
+    "n": 3
+   },
+   "fingerprint_equal_runs": [
+    true,
+    true,
+    true
+   ],
+   "rows_dropped_by_watermark_runs": [
+    0,
+    0,
+    0
+   ],
+   "runs_with_bench_load_flag": [
+    "f7_cores_c8_p4_cap_r1",
+    "f7_cores_c8_p4_cap_r2",
+    "f7_cores_c8_p4_cap_r3"
+   ],
+   "runs_started_while_busy": [],
+   "capacity_vs_real_peak": 12.91,
+   "speedup_vs_local2": 2.23,
+   "efficiency": 0.56
+  },
+  {
+   "cores": 2,
+   "spark_master": "local[2]",
+   "kafka_partitions": 8,
+   "capacity_events_per_s": {
+    "mean": 3106.5,
+    "std": null,
+    "runs": [
+     3106.5
+    ],
+    "n": 1
+   },
+   "batch_ms_median": {
+    "mean": 3179,
+    "std": null,
+    "runs": [
+     3179
+    ],
+    "n": 1
+   },
+   "batch_ms_p95": {
+    "mean": 3873,
+    "std": null,
+    "runs": [
+     3873
+    ],
+    "n": 1
+   },
+   "peak_rss_mb": {
+    "mean": 2224,
+    "std": null,
+    "runs": [
+     2224
+    ],
+    "n": 1
+   },
+   "fingerprint_equal_runs": [
+    false
+   ],
+   "rows_dropped_by_watermark_runs": [
+    9093
+   ],
+   "runs_with_bench_load_flag": [
+    "f7_cores_c2_p8_cap_r1"
+   ],
+   "runs_started_while_busy": [],
+   "capacity_vs_real_peak": 5.66
+  },
+  {
+   "cores": 4,
+   "spark_master": "local[4]",
+   "kafka_partitions": 8,
+   "capacity_events_per_s": {
+    "mean": 5219.5,
+    "std": null,
+    "runs": [
+     5219.5
+    ],
+    "n": 1
+   },
+   "batch_ms_median": {
+    "mean": 1898,
+    "std": null,
+    "runs": [
+     1898
+    ],
+    "n": 1
+   },
+   "batch_ms_p95": {
+    "mean": 2129,
+    "std": null,
+    "runs": [
+     2129
+    ],
+    "n": 1
+   },
+   "peak_rss_mb": {
+    "mean": 2880,
+    "std": null,
+    "runs": [
+     2880
+    ],
+    "n": 1
+   },
+   "fingerprint_equal_runs": [
+    false
+   ],
+   "rows_dropped_by_watermark_runs": [
+    9093
+   ],
+   "runs_with_bench_load_flag": [],
+   "runs_started_while_busy": [],
+   "capacity_vs_real_peak": 9.51
+  }
+ ],
+ "live_replay": [
+  {
+   "cores": 2,
+   "kafka_partitions": 4,
+   "speed": 100.0,
+   "n": 1,
+   "offered_events_per_s": [
+    2130.2
+   ],
+   "sustained": [
+    false
+   ],
+   "batch_ms_median": [
+    3183
+   ],
+   "batch_ms_p95": [
+    5882
+   ],
+   "batches_over_trigger_pct": [
+    9.9
+   ],
+   "latency_kafka_to_delta_mean_s": [
+    6.696
+   ],
+   "latency_kafka_to_delta_p95_s": [
+    10.599
+   ],
+   "latency_kafka_to_delta_max_s": [
+    13.291
+   ],
+   "catch_up_after_producer_end_s": [
+    5.17
+   ],
+   "peak_rss_mb": [
+    2575
+   ],
+   "fingerprint_equal_runs": [
+    true
+   ],
+   "runs_with_load_flag": []
+  },
+  {
+   "cores": 4,
+   "kafka_partitions": 4,
+   "speed": 100.0,
+   "n": 1,
+   "offered_events_per_s": [
+    2130.2
+   ],
+   "sustained": [
+    true
+   ],
+   "batch_ms_median": [
+    1946
+   ],
+   "batch_ms_p95": [
+    3200
+   ],
+   "batches_over_trigger_pct": [
+    0.0
+   ],
+   "latency_kafka_to_delta_mean_s": [
+    4.831
+   ],
+   "latency_kafka_to_delta_p95_s": [
+    7.326
+   ],
+   "latency_kafka_to_delta_max_s": [
+    8.335
+   ],
+   "catch_up_after_producer_end_s": [
+    5.84
+   ],
+   "peak_rss_mb": [
+    2633
+   ],
+   "fingerprint_equal_runs": [
+    true
+   ],
+   "runs_with_load_flag": [
+    "f7_cores_c4_p4_live_r1"
+   ]
+  },
+  {
+   "cores": 8,
+   "kafka_partitions": 4,
+   "speed": 100.0,
+   "n": 1,
+   "offered_events_per_s": [
+    2130.2
+   ],
+   "sustained": [
+    true
+   ],
+   "batch_ms_median": [
+    1428.5
+   ],
+   "batch_ms_p95": [
+    2278
+   ],
+   "batches_over_trigger_pct": [
+    0.0
+   ],
+   "latency_kafka_to_delta_mean_s": [
+    4.193
+   ],
+   "latency_kafka_to_delta_p95_s": [
+    6.564
+   ],
+   "latency_kafka_to_delta_max_s": [
+    7.42
+   ],
+   "catch_up_after_producer_end_s": [
+    5.75
+   ],
+   "peak_rss_mb": [
+    3451
+   ],
+   "fingerprint_equal_runs": [
+    true
+   ],
+   "runs_with_load_flag": [
+    "f7_cores_c8_p4_live_r1"
+   ]
+  }
+ ],
+ "stopped_configs": {
+  "c2_p8": "fingerprint differs in f7_cores_c2_p8_cap_r1",
+  "c4_p8": "fingerprint differs in f7_cores_c4_p8_cap_r1",
+  "c8_p8": "8-partition topic dropped (Muhammed, 02:07); not run"
+ },
+ "errors": {},
+ "decisions": [
+  {
+   "time": "2026-11-30T01:32:38",
+   "decision": "Busy rule: another process above 50% CPU postpones the run in 60 s steps for at most 1200 s; after that the run starts and is flagged."
+  },
+  {
+   "time": "2026-11-30T01:46:58",
+   "decision": "f7_cores_c2_p8_cap_r1: postponed 180 s because of busy processes [('Versions/A/Frameworks/FSEvents.framework', 55.6), ('Versions/A/Frameworks/Metadata.framework', 60.1), ('k/Versions/A/XPCServices/com.apple.Virtu', 61.2)]; machine idle again"
+  },
+  {
+   "time": "2026-11-30T02:02:27",
+   "decision": "config c2_p8 stopped: pair counts differ from the reference in f7_cores_c2_p8_cap_r1: {'pairs_total': 28131802, 'distinct_keys': 11284222, 'keys_count_differs': 50994, 'keys_only_in_reference': 70706, 'keys_only_in_run': 7612, 'equal': False}"
+  },
+  {
+   "time": "2026-11-30T01:32:38",
+   "decision": "F5 topic has 4 partitions (< 8): every F7 run uses a new test topic with 8 partitions, same data slice and same key (session id), created and deleted by bench.py; existing topics are not touched. The F5 setting (local[4]) on the new topic is covered by the local[4] runs; one extra run with the original F5 topic layout (4 partitions) is added as a same-night control."
+  },
+  {
+   "time": "2026-11-30T01:32:38",
+   "decision": "Kafka-to-delta latency cannot be measured in a backlog (capacity) run, so each core count also gets one live replay run at 100x (full day) for latency; throughput comes from the capacity runs."
+  },
+  {
+   "time": "2026-11-30T01:32:38",
+   "decision": "Power rule read as: must be on AC power ('AC Power' in pmset -g batt) and lowpowermode 0; 'AC attached; not charging' with a nearly full battery counts as on AC."
+  },
+  {
+   "time": "2026-11-30T02:02:32",
+   "decision": "Busy rule (changed by Muhammed at 02:00): the Docker VM runs Kafka and is not counted as outside load; another unrelated process above 50% CPU postpones the run by 60 s; after 3 postponements in a row the run starts and is flagged. bench.py keeps its own idle check (waits up to 300 s on load average > 3 or a busy process, Docker VM included) and its load_flag is unchanged."
+  },
+  {
+   "time": "2026-11-30T02:03:32",
+   "decision": "f7_cores_c4_p8_cap_r1: postponed 60 s because of busy processes [('afe.directory=* -c core.fsmonitor= -c co', 50.5)]; machine idle again"
+  },
+  {
+   "time": "2026-11-30T02:12:27",
+   "decision": "config c4_p8 stopped: pair counts differ from the reference in f7_cores_c4_p8_cap_r1: {'pairs_total': 28131802, 'distinct_keys': 11284222, 'keys_count_differs': 50994, 'keys_only_in_reference': 70706, 'keys_only_in_run': 7612, 'equal': False}"
+  },
+  {
+   "time": "2026-11-30T02:12:43",
+   "decision": "8-partition topic dropped after the diagnostic run f7_cores_c4_p8_cap_r1 (rows dropped by watermark 9093, counts equal False); instruction from Muhammed at 02:07: core sweep on the original 4-partition layout, shuffle partitions fixed at 8, clean checkpoint per run; local[8] on 8 partitions is not run. Live 100x latency runs also use 4 partitions."
+  },
+  {
+   "time": "2026-11-30T02:13:43",
+   "decision": "f7_cores_c2_p4_cap_r1: postponed 60 s because of busy processes [('afe.directory=* -c core.fsmonitor= -c co', 57.0), ('e Helper (Renderer).app/Contents/MacOS/C', 112.2)]; machine idle again"
+  },
+  {
+   "time": "2026-11-30T02:30:03",
+   "decision": "f7_cores_c8_p4_cap_r1: postponed 60 s because of busy processes [('Versions/A/Frameworks/FSEvents.framework', 52.3)]; machine idle again"
+  },
+  {
+   "time": "2026-11-30T02:40:52",
+   "decision": "f7_cores_c4_p4_cap_r2: postponed 60 s because of busy processes [('Versions/A/Frameworks/Metadata.framework', 57.9)]; machine idle again"
+  },
+  {
+   "time": "2026-11-30T02:53:05",
+   "decision": "f7_cores_c8_p4_cap_r2: postponed 60 s because of busy processes [('Versions/A/Frameworks/FSEvents.framework', 59.4), ('Versions/A/Frameworks/Metadata.framework', 57.6)]; machine idle again"
+  },
+  {
+   "time": "2026-11-30T03:03:58",
+   "decision": "f7_cores_c2_p4_cap_r2: postponed 60 s because of busy processes [('Versions/A/Frameworks/Metadata.framework', 52.4)]; machine idle again"
+  },
+  {
+   "time": "2026-11-30T03:28:57",
+   "decision": "f7_cores_c2_p4_cap_r3: postponed 60 s because of busy processes [('Versions/A/Frameworks/Metadata.framework', 53.7)]; machine idle again"
+  },
+  {
+   "time": "2026-11-30T03:56:26",
+   "decision": "f7_cores_c2_p4_live_r1: postponed 60 s because of busy processes [('Versions/A/Frameworks/FSEvents.framework', 52.1), ('Versions/A/Frameworks/Metadata.framework', 58.4), ('Versions/A/Frameworks/Metadata.framework', 58.6)]; machine idle again"
+  },
+  {
+   "time": "2026-11-30T04:15:24",
+   "decision": "f7_cores_c4_p4_live_r1: postponed 60 s because of busy processes [('Versions/A/Frameworks/FSEvents.framework', 59.5), ('Versions/A/Frameworks/Metadata.framework', 52.2)]; machine idle again"
+  },
+  {
+   "time": "2026-11-30T04:36:53",
+   "decision": "f7_cores_c8_p4_live_r1: postponed 60 s because of busy processes [('Versions/A/Frameworks/FSEvents.framework', 56.5), ('Versions/A/Frameworks/Metadata.framework', 54.7)]; machine idle again"
+  }
+ ]
+}
