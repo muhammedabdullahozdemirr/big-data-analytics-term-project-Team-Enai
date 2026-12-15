@@ -1,0 +1,696 @@
+{
+ "pct20": {
+  "what": "count only, no timing: rows that leave a partition after local pre-aggregation (distinct (aid_a, aid_b) inside the partition) divided by raw pairs",
+  "data": "train.parquet, sessions with session % 100 < 20",
+  "pct": 20,
+  "partitions": 64,
+  "partition_rule": "polars hash(session, seed 0) % 64; Spark uses its own Murmur3 hash, so the split is the same kind (sessions spread by hash over 64 parts) but not the same assignment",
+  "pair_rule": "batch_counts copied unchanged from freshness/check_batch.py (that file cannot be imported, it runs on import): last 30 events of a session by (ts, idx), ordered pairs with aid_a != aid_b and |ts difference| <= 86400 s",
+  "events": 43333926,
+  "sessions": 2579960,
+  "raw_pairs": 272302576,
+  "rows_after_local_preaggregation": 126721244,
+  "ratio_rows_sent_per_raw_pair": 0.4654,
+  "global_distinct_pairs": 98915646,
+  "global_raw_pairs_check": 272302576,
+  "ratio_global_distinct_per_raw_pair": 0.3633,
+  "rows_sent_per_global_distinct_pair": 1.2811,
+  "per_partition_ratio_min_median_max": [
+   0.4602,
+   0.4656,
+   0.4707
+  ],
+  "wall_s_not_a_benchmark": 131.6,
+  "process_peak_rss_gib": 3.12,
+  "per_partition": [
+   {
+    "partition": 0,
+    "raw_pairs": 4266650,
+    "distinct_pairs_in_partition": 1981830
+   },
+   {
+    "partition": 1,
+    "raw_pairs": 4284564,
+    "distinct_pairs_in_partition": 1993810
+   },
+   {
+    "partition": 2,
+    "raw_pairs": 4251596,
+    "distinct_pairs_in_partition": 1956764
+   },
+   {
+    "partition": 3,
+    "raw_pairs": 4227350,
+    "distinct_pairs_in_partition": 1953406
+   },
+   {
+    "partition": 4,
+    "raw_pairs": 4303448,
+    "distinct_pairs_in_partition": 2008580
+   },
+   {
+    "partition": 5,
+    "raw_pairs": 4237940,
+    "distinct_pairs_in_partition": 1980750
+   },
+   {
+    "partition": 6,
+    "raw_pairs": 4234998,
+    "distinct_pairs_in_partition": 1983444
+   },
+   {
+    "partition": 7,
+    "raw_pairs": 4228020,
+    "distinct_pairs_in_partition": 1989984
+   },
+   {
+    "partition": 8,
+    "raw_pairs": 4228672,
+    "distinct_pairs_in_partition": 1968504
+   },
+   {
+    "partition": 9,
+    "raw_pairs": 4276078,
+    "distinct_pairs_in_partition": 1994420
+   },
+   {
+    "partition": 10,
+    "raw_pairs": 4240638,
+    "distinct_pairs_in_partition": 1969508
+   },
+   {
+    "partition": 11,
+    "raw_pairs": 4350924,
+    "distinct_pairs_in_partition": 2014392
+   },
+   {
+    "partition": 12,
+    "raw_pairs": 4209184,
+    "distinct_pairs_in_partition": 1941282
+   },
+   {
+    "partition": 13,
+    "raw_pairs": 4292230,
+    "distinct_pairs_in_partition": 1991022
+   },
+   {
+    "partition": 14,
+    "raw_pairs": 4258244,
+    "distinct_pairs_in_partition": 1989884
+   },
+   {
+    "partition": 15,
+    "raw_pairs": 4246196,
+    "distinct_pairs_in_partition": 1979424
+   },
+   {
+    "partition": 16,
+    "raw_pairs": 4250276,
+    "distinct_pairs_in_partition": 1965018
+   },
+   {
+    "partition": 17,
+    "raw_pairs": 4268462,
+    "distinct_pairs_in_partition": 1985178
+   },
+   {
+    "partition": 18,
+    "raw_pairs": 4288378,
+    "distinct_pairs_in_partition": 1996638
+   },
+   {
+    "partition": 19,
+    "raw_pairs": 4278936,
+    "distinct_pairs_in_partition": 2000084
+   },
+   {
+    "partition": 20,
+    "raw_pairs": 4291946,
+    "distinct_pairs_in_partition": 2001968
+   },
+   {
+    "partition": 21,
+    "raw_pairs": 4309676,
+    "distinct_pairs_in_partition": 1994456
+   },
+   {
+    "partition": 22,
+    "raw_pairs": 4194728,
+    "distinct_pairs_in_partition": 1946280
+   },
+   {
+    "partition": 23,
+    "raw_pairs": 4306196,
+    "distinct_pairs_in_partition": 2001204
+   },
+   {
+    "partition": 24,
+    "raw_pairs": 4316576,
+    "distinct_pairs_in_partition": 2006054
+   },
+   {
+    "partition": 25,
+    "raw_pairs": 4240462,
+    "distinct_pairs_in_partition": 1966184
+   },
+   {
+    "partition": 26,
+    "raw_pairs": 4271908,
+    "distinct_pairs_in_partition": 1981722
+   },
+   {
+    "partition": 27,
+    "raw_pairs": 4172922,
+    "distinct_pairs_in_partition": 1957416
+   },
+   {
+    "partition": 28,
+    "raw_pairs": 4223242,
+    "distinct_pairs_in_partition": 1956000
+   },
+   {
+    "partition": 29,
+    "raw_pairs": 4243250,
+    "distinct_pairs_in_partition": 1973490
+   },
+   {
+    "partition": 30,
+    "raw_pairs": 4201750,
+    "distinct_pairs_in_partition": 1950808
+   },
+   {
+    "partition": 31,
+    "raw_pairs": 4263508,
+    "distinct_pairs_in_partition": 1995778
+   },
+   {
+    "partition": 32,
+    "raw_pairs": 4283130,
+    "distinct_pairs_in_partition": 2000468
+   },
+   {
+    "partition": 33,
+    "raw_pairs": 4286370,
+    "distinct_pairs_in_partition": 2003664
+   },
+   {
+    "partition": 34,
+    "raw_pairs": 4213296,
+    "distinct_pairs_in_partition": 1964510
+   },
+   {
+    "partition": 35,
+    "raw_pairs": 4222248,
+    "distinct_pairs_in_partition": 1972098
+   },
+   {
+    "partition": 36,
+    "raw_pairs": 4269370,
+    "distinct_pairs_in_partition": 2004500
+   },
+   {
+    "partition": 37,
+    "raw_pairs": 4258962,
+    "distinct_pairs_in_partition": 1969344
+   },
+   {
+    "partition": 38,
+    "raw_pairs": 4300482,
+    "distinct_pairs_in_partition": 2009938
+   },
+   {
+    "partition": 39,
+    "raw_pairs": 4261340,
+    "distinct_pairs_in_partition": 1988070
+   },
+   {
+    "partition": 40,
+    "raw_pairs": 4226662,
+    "distinct_pairs_in_partition": 1971042
+   },
+   {
+    "partition": 41,
+    "raw_pairs": 4208186,
+    "distinct_pairs_in_partition": 1966184
+   },
+   {
+    "partition": 42,
+    "raw_pairs": 4243434,
+    "distinct_pairs_in_partition": 1970050
+   },
+   {
+    "partition": 43,
+    "raw_pairs": 4279540,
+    "distinct_pairs_in_partition": 1974984
+   },
+   {
+    "partition": 44,
+    "raw_pairs": 4255212,
+    "distinct_pairs_in_partition": 1995810
+   },
+   {
+    "partition": 45,
+    "raw_pairs": 4253286,
+    "distinct_pairs_in_partition": 1965790
+   },
+   {
+    "partition": 46,
+    "raw_pairs": 4274706,
+    "distinct_pairs_in_partition": 1990960
+   },
+   {
+    "partition": 47,
+    "raw_pairs": 4220214,
+    "distinct_pairs_in_partition": 1967782
+   },
+   {
+    "partition": 48,
+    "raw_pairs": 4265610,
+    "distinct_pairs_in_partition": 1976732
+   },
+   {
+    "partition": 49,
+    "raw_pairs": 4269816,
+    "distinct_pairs_in_partition": 1991866
+   },
+   {
+    "partition": 50,
+    "raw_pairs": 4262602,
+    "distinct_pairs_in_partition": 1983786
+   },
+   {
+    "partition": 51,
+    "raw_pairs": 4296114,
+    "distinct_pairs_in_partition": 1976908
+   },
+   {
+    "partition": 52,
+    "raw_pairs": 4271464,
+    "distinct_pairs_in_partition": 1993398
+   },
+   {
+    "partition": 53,
+    "raw_pairs": 4181490,
+    "distinct_pairs_in_partition": 1930118
+   },
+   {
+    "partition": 54,
+    "raw_pairs": 4153960,
+    "distinct_pairs_in_partition": 1942922
+   },
+   {
+    "partition": 55,
+    "raw_pairs": 4281146,
+    "distinct_pairs_in_partition": 1982248
+   },
+   {
+    "partition": 56,
+    "raw_pairs": 4237746,
+    "distinct_pairs_in_partition": 1966960
+   },
+   {
+    "partition": 57,
+    "raw_pairs": 4273862,
+    "distinct_pairs_in_partition": 1995028
+   },
+   {
+    "partition": 58,
+    "raw_pairs": 4316872,
+    "distinct_pairs_in_partition": 2008948
+   },
+   {
+    "partition": 59,
+    "raw_pairs": 4243706,
+    "distinct_pairs_in_partition": 1982358
+   },
+   {
+    "partition": 60,
+    "raw_pairs": 4225726,
+    "distinct_pairs_in_partition": 1973586
+   },
+   {
+    "partition": 61,
+    "raw_pairs": 4276868,
+    "distinct_pairs_in_partition": 1989338
+   },
+   {
+    "partition": 62,
+    "raw_pairs": 4230006,
+    "distinct_pairs_in_partition": 1980810
+   },
+   {
+    "partition": 63,
+    "raw_pairs": 4200202,
+    "distinct_pairs_in_partition": 1955762
+   }
+  ]
+ },
+ "pct100": {
+  "what": "count only, no timing: rows that leave a partition after local pre-aggregation (distinct (aid_a, aid_b) inside the partition) divided by raw pairs",
+  "data": "train.parquet",
+  "pct": 100,
+  "partitions": 64,
+  "partition_rule": "polars hash(session, seed 0) % 64; Spark uses its own Murmur3 hash, so the split is the same kind (sessions spread by hash over 64 parts) but not the same assignment",
+  "pair_rule": "batch_counts copied unchanged from freshness/check_batch.py (that file cannot be imported, it runs on import): last 30 events of a session by (ts, idx), ordered pairs with aid_a != aid_b and |ts difference| <= 86400 s",
+  "events": 216716096,
+  "sessions": 12899779,
+  "raw_pairs": 1360138462,
+  "rows_after_local_preaggregation": 599304732,
+  "ratio_rows_sent_per_raw_pair": 0.4406,
+  "global_distinct_pairs": 403500606,
+  "global_raw_pairs_check": 1360138462,
+  "raw_pairs_match_check": true,
+  "global_source": "results/e1_w2_e2std2_p100_r1.json fingerprint (not recomputed here: the full key set does not fit in laptop memory at once)",
+  "ratio_global_distinct_per_raw_pair": 0.2967,
+  "rows_sent_per_global_distinct_pair": 1.4853,
+  "per_partition_ratio_min_median_max": [
+   0.4381,
+   0.4407,
+   0.4425
+  ],
+  "wall_s_not_a_benchmark": 67.0,
+  "process_peak_rss_gib": 5.1,
+  "per_partition": [
+   {
+    "partition": 0,
+    "raw_pairs": 21170758,
+    "distinct_pairs_in_partition": 9320952
+   },
+   {
+    "partition": 1,
+    "raw_pairs": 21346538,
+    "distinct_pairs_in_partition": 9427146
+   },
+   {
+    "partition": 2,
+    "raw_pairs": 21254380,
+    "distinct_pairs_in_partition": 9359776
+   },
+   {
+    "partition": 3,
+    "raw_pairs": 21171530,
+    "distinct_pairs_in_partition": 9293492
+   },
+   {
+    "partition": 4,
+    "raw_pairs": 21339864,
+    "distinct_pairs_in_partition": 9426524
+   },
+   {
+    "partition": 5,
+    "raw_pairs": 21260008,
+    "distinct_pairs_in_partition": 9354058
+   },
+   {
+    "partition": 6,
+    "raw_pairs": 21183808,
+    "distinct_pairs_in_partition": 9333298
+   },
+   {
+    "partition": 7,
+    "raw_pairs": 21182222,
+    "distinct_pairs_in_partition": 9350760
+   },
+   {
+    "partition": 8,
+    "raw_pairs": 21264586,
+    "distinct_pairs_in_partition": 9376876
+   },
+   {
+    "partition": 9,
+    "raw_pairs": 21183166,
+    "distinct_pairs_in_partition": 9339814
+   },
+   {
+    "partition": 10,
+    "raw_pairs": 21235276,
+    "distinct_pairs_in_partition": 9334418
+   },
+   {
+    "partition": 11,
+    "raw_pairs": 21495776,
+    "distinct_pairs_in_partition": 9449350
+   },
+   {
+    "partition": 12,
+    "raw_pairs": 21125394,
+    "distinct_pairs_in_partition": 9297472
+   },
+   {
+    "partition": 13,
+    "raw_pairs": 21136210,
+    "distinct_pairs_in_partition": 9279134
+   },
+   {
+    "partition": 14,
+    "raw_pairs": 21285830,
+    "distinct_pairs_in_partition": 9407416
+   },
+   {
+    "partition": 15,
+    "raw_pairs": 21355980,
+    "distinct_pairs_in_partition": 9437442
+   },
+   {
+    "partition": 16,
+    "raw_pairs": 21107760,
+    "distinct_pairs_in_partition": 9268378
+   },
+   {
+    "partition": 17,
+    "raw_pairs": 21281758,
+    "distinct_pairs_in_partition": 9388778
+   },
+   {
+    "partition": 18,
+    "raw_pairs": 21209812,
+    "distinct_pairs_in_partition": 9341346
+   },
+   {
+    "partition": 19,
+    "raw_pairs": 21216672,
+    "distinct_pairs_in_partition": 9336096
+   },
+   {
+    "partition": 20,
+    "raw_pairs": 21275762,
+    "distinct_pairs_in_partition": 9333096
+   },
+   {
+    "partition": 21,
+    "raw_pairs": 21183872,
+    "distinct_pairs_in_partition": 9320518
+   },
+   {
+    "partition": 22,
+    "raw_pairs": 21290052,
+    "distinct_pairs_in_partition": 9375312
+   },
+   {
+    "partition": 23,
+    "raw_pairs": 21345084,
+    "distinct_pairs_in_partition": 9384244
+   },
+   {
+    "partition": 24,
+    "raw_pairs": 21269830,
+    "distinct_pairs_in_partition": 9374768
+   },
+   {
+    "partition": 25,
+    "raw_pairs": 21283348,
+    "distinct_pairs_in_partition": 9374060
+   },
+   {
+    "partition": 26,
+    "raw_pairs": 21272246,
+    "distinct_pairs_in_partition": 9379894
+   },
+   {
+    "partition": 27,
+    "raw_pairs": 21064348,
+    "distinct_pairs_in_partition": 9321928
+   },
+   {
+    "partition": 28,
+    "raw_pairs": 21302836,
+    "distinct_pairs_in_partition": 9348456
+   },
+   {
+    "partition": 29,
+    "raw_pairs": 21217232,
+    "distinct_pairs_in_partition": 9371106
+   },
+   {
+    "partition": 30,
+    "raw_pairs": 21198254,
+    "distinct_pairs_in_partition": 9358604
+   },
+   {
+    "partition": 31,
+    "raw_pairs": 21289866,
+    "distinct_pairs_in_partition": 9401072
+   },
+   {
+    "partition": 32,
+    "raw_pairs": 21287780,
+    "distinct_pairs_in_partition": 9389344
+   },
+   {
+    "partition": 33,
+    "raw_pairs": 21340336,
+    "distinct_pairs_in_partition": 9411448
+   },
+   {
+    "partition": 34,
+    "raw_pairs": 21242238,
+    "distinct_pairs_in_partition": 9374212
+   },
+   {
+    "partition": 35,
+    "raw_pairs": 21271590,
+    "distinct_pairs_in_partition": 9360534
+   },
+   {
+    "partition": 36,
+    "raw_pairs": 21189844,
+    "distinct_pairs_in_partition": 9347042
+   },
+   {
+    "partition": 37,
+    "raw_pairs": 21253406,
+    "distinct_pairs_in_partition": 9380688
+   },
+   {
+    "partition": 38,
+    "raw_pairs": 21341854,
+    "distinct_pairs_in_partition": 9443498
+   },
+   {
+    "partition": 39,
+    "raw_pairs": 21370196,
+    "distinct_pairs_in_partition": 9419076
+   },
+   {
+    "partition": 40,
+    "raw_pairs": 21276438,
+    "distinct_pairs_in_partition": 9358138
+   },
+   {
+    "partition": 41,
+    "raw_pairs": 21286420,
+    "distinct_pairs_in_partition": 9361362
+   },
+   {
+    "partition": 42,
+    "raw_pairs": 21207266,
+    "distinct_pairs_in_partition": 9368128
+   },
+   {
+    "partition": 43,
+    "raw_pairs": 21272074,
+    "distinct_pairs_in_partition": 9353176
+   },
+   {
+    "partition": 44,
+    "raw_pairs": 21156946,
+    "distinct_pairs_in_partition": 9355054
+   },
+   {
+    "partition": 45,
+    "raw_pairs": 21292010,
+    "distinct_pairs_in_partition": 9383244
+   },
+   {
+    "partition": 46,
+    "raw_pairs": 21198980,
+    "distinct_pairs_in_partition": 9318270
+   },
+   {
+    "partition": 47,
+    "raw_pairs": 21106752,
+    "distinct_pairs_in_partition": 9278306
+   },
+   {
+    "partition": 48,
+    "raw_pairs": 21312514,
+    "distinct_pairs_in_partition": 9385784
+   },
+   {
+    "partition": 49,
+    "raw_pairs": 21308956,
+    "distinct_pairs_in_partition": 9420122
+   },
+   {
+    "partition": 50,
+    "raw_pairs": 21337676,
+    "distinct_pairs_in_partition": 9420628
+   },
+   {
+    "partition": 51,
+    "raw_pairs": 21278328,
+    "distinct_pairs_in_partition": 9343116
+   },
+   {
+    "partition": 52,
+    "raw_pairs": 21281208,
+    "distinct_pairs_in_partition": 9379446
+   },
+   {
+    "partition": 53,
+    "raw_pairs": 21131190,
+    "distinct_pairs_in_partition": 9311514
+   },
+   {
+    "partition": 54,
+    "raw_pairs": 21243282,
+    "distinct_pairs_in_partition": 9349114
+   },
+   {
+    "partition": 55,
+    "raw_pairs": 21416788,
+    "distinct_pairs_in_partition": 9383606
+   },
+   {
+    "partition": 56,
+    "raw_pairs": 21250458,
+    "distinct_pairs_in_partition": 9362330
+   },
+   {
+    "partition": 57,
+    "raw_pairs": 21218104,
+    "distinct_pairs_in_partition": 9376802
+   },
+   {
+    "partition": 58,
+    "raw_pairs": 21250238,
+    "distinct_pairs_in_partition": 9367446
+   },
+   {
+    "partition": 59,
+    "raw_pairs": 21245224,
+    "distinct_pairs_in_partition": 9370768
+   },
+   {
+    "partition": 60,
+    "raw_pairs": 21219730,
+    "distinct_pairs_in_partition": 9355920
+   },
+   {
+    "partition": 61,
+    "raw_pairs": 21321830,
+    "distinct_pairs_in_partition": 9399916
+   },
+   {
+    "partition": 62,
+    "raw_pairs": 21328242,
+    "distinct_pairs_in_partition": 9397134
+   },
+   {
+    "partition": 63,
+    "raw_pairs": 21100506,
+    "distinct_pairs_in_partition": 9313982
+   }
+  ]
+ }
+}
