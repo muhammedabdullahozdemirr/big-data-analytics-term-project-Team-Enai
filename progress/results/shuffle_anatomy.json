@@ -1,0 +1,2585 @@
+{
+ "notes": {
+  "source": "run JSONs under results/ (stage totals from the Spark event log) and the event logs under results/eventlogs (record counts, successful tasks only)",
+  "roles": {
+   "session": "session grouping: read events, shuffle by session",
+   "pairs": "pair generation + local pre-aggregation (map side), shuffle by pair key",
+   "final": "final aggregation + write/collect",
+   "final_topk": "final aggregation, then shuffle by item for top-20 (matrix recomputed)",
+   "topk_map": "top-20: read matrix, shuffle by item",
+   "topk_rank": "top-20: rank per item + write",
+   "other": "other (file listing, fingerprint, small collect)"
+  },
+  "role_rule": "phase = the timers of covis_job.py (matrix_*, topk_*) matched in order to the jobs that move more than 0.2 GB of shuffle; inside the matrix phase, and inside every top-20 phase when the cache is 'none', a stage with shuffle write only is session grouping, the first stage with shuffle read and write is pair generation, a later one is the final aggregation feeding top-20, and a stage with shuffle read only is the final aggregation (matrix) or the ranking (top-20); with a cache, a top-20 stage that writes shuffle is the map side (shuffle_read_gb > 0 there means part of the matrix was rebuilt from shuffle files), the other is the ranking",
+  "values": "stages are summed per (phase, role) inside a run, then averaged over the runs of the group; same_stage_layout_in_all_runs = false means the runs did not have the same stages (stages_per_run shows the counts)",
+  "small_stages": "stages moving under 0.2 GB of shuffle are summed into one 'other' row per group",
+  "pair_stage_ratio": "shuffle records written by the pair stage / raw pairs (fingerprint sum_count) = rows left after the local pre-aggregation"
+ },
+ "groups": {
+  "e1_w4_e2std2_1x": {
+   "description": "E1: 4 x e2-standard-2, 2 executors per worker, count matrix, cache parquet",
+   "runs": [
+    "e1_w4_e2std2_p100_r1",
+    "e1_w4_e2std2_p100_r2",
+    "e1_w4_e2std2_p100_r3"
+   ],
+   "executor": "2893m x 1 core",
+   "shuffle_partitions": 64,
+   "compute_mean_s": 771.5,
+   "raw_pairs": 1360138462,
+   "distinct_pairs": 403500606,
+   "totals": {
+    "shuffle_write_gb": 13.397,
+    "memory_spill_gb": 17.18,
+    "disk_spill_gb": 0.431,
+    "task_time_s": 5389.8,
+    "gc_s": 60.8
+   },
+   "first_pair_stage": {
+    "shuffle_records_written": 599296422,
+    "records_per_raw_pair": 0.4406,
+    "shuffle_write_gb": 8.238,
+    "bytes_per_record": 13.75
+   },
+   "pair_stage_rows": 1,
+   "same_stage_layout_in_all_runs": true,
+   "stages": [
+    {
+     "phase": "matrix_write_s",
+     "role": "session",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      13,
+      13,
+      13
+     ],
+     "stage_ids_first_run": [
+      1
+     ],
+     "wall_runs_s": [
+      83.58,
+      94.5,
+      90.22
+     ],
+     "wall_s": 89.433,
+     "task_sum_s": 470.833,
+     "shuffle_write_gb": 2.2,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 1.596,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 9.845,
+     "shuffle_records_written": 134701433,
+     "shuffle_records_read": 0,
+     "input_records": 216716096,
+     "output_records": 0
+    },
+    {
+     "phase": "matrix_write_s",
+     "role": "pairs",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      2
+     ],
+     "wall_runs_s": [
+      223.77,
+      237.96,
+      227.23
+     ],
+     "wall_s": 229.653,
+     "task_sum_s": 1780.667,
+     "shuffle_write_gb": 8.238,
+     "shuffle_read_gb": 4.401,
+     "input_gb": 0.0,
+     "memory_spill_gb": 17.18,
+     "disk_spill_gb": 0.431,
+     "gc_s": 15.976,
+     "shuffle_records_written": 599296422,
+     "shuffle_records_read": 269402866,
+     "input_records": 0,
+     "output_records": 0
+    },
+    {
+     "phase": "matrix_write_s",
+     "role": "final",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      3
+     ],
+     "wall_runs_s": [
+      137.28,
+      144.7,
+      143.0
+     ],
+     "wall_s": 141.66,
+     "task_sum_s": 1078.9,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 8.238,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 15.553,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 599296422,
+     "input_records": 0,
+     "output_records": 403500606
+    },
+    {
+     "phase": "topk_count_s",
+     "role": "topk_map",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      32,
+      32,
+      32
+     ],
+     "stage_ids_first_run": [
+      7
+     ],
+     "wall_runs_s": [
+      185.21,
+      177.41,
+      184.63
+     ],
+     "wall_s": 182.417,
+     "task_sum_s": 1408.8,
+     "shuffle_write_gb": 2.926,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 3.555,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 10.011,
+     "shuffle_records_written": 259874932,
+     "shuffle_records_read": 0,
+     "input_records": 403500606,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_count_s",
+     "role": "topk_rank",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      8
+     ],
+     "wall_runs_s": [
+      67.05,
+      65.87,
+      65.12
+     ],
+     "wall_s": 66.013,
+     "task_sum_s": 512.633,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 2.926,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 5.85,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 259874932,
+     "input_records": 0,
+     "output_records": 34251044
+    }
+   ],
+   "other_stages": {
+    "role": "other",
+    "stages_per_run": [
+     8,
+     8,
+     8
+    ],
+    "wall_s": 25.347,
+    "task_sum_s": 137.967
+   }
+  },
+  "e5_w4_e2std2_cache_none": {
+   "description": "E5: 4 x e2-standard-2, four matrices, no cache (every top-20 recomputes the pairs)",
+   "runs": [
+    "e5_w4_e2std2_p100_none_r1",
+    "e5_w4_e2std2_p100_none_r2",
+    "e5_w4_e2std2_p100_none_r3"
+   ],
+   "executor": "2893m x 1 core",
+   "shuffle_partitions": 64,
+   "compute_mean_s": 3025.0,
+   "raw_pairs": 1360138462,
+   "distinct_pairs": 403500606,
+   "totals": {
+    "shuffle_write_gb": 72.184,
+    "memory_spill_gb": 161.598,
+    "disk_spill_gb": 11.005,
+    "task_time_s": 22124.467,
+    "gc_s": 201.633
+   },
+   "first_pair_stage": {
+    "shuffle_records_written": 599296422,
+    "records_per_raw_pair": 0.4406,
+    "shuffle_write_gb": 11.584,
+    "bytes_per_record": 19.33
+   },
+   "pair_stage_rows": 5,
+   "same_stage_layout_in_all_runs": true,
+   "stages": [
+    {
+     "phase": "matrix_fingerprint_s",
+     "role": "session",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      13,
+      13,
+      13
+     ],
+     "stage_ids_first_run": [
+      1
+     ],
+     "wall_runs_s": [
+      96.44,
+      109.57,
+      87.79
+     ],
+     "wall_s": 97.933,
+     "task_sum_s": 496.633,
+     "shuffle_write_gb": 2.278,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 1.616,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 10.162,
+     "shuffle_records_written": 134701433,
+     "shuffle_records_read": 0,
+     "input_records": 216716096,
+     "output_records": 0
+    },
+    {
+     "phase": "matrix_fingerprint_s",
+     "role": "pairs",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      65,
+      64
+     ],
+     "stage_ids_first_run": [
+      2
+     ],
+     "wall_runs_s": [
+      478.21,
+      492.49,
+      451.03
+     ],
+     "wall_s": 473.91,
+     "task_sum_s": 3668.367,
+     "shuffle_write_gb": 11.584,
+     "shuffle_read_gb": 4.557,
+     "input_gb": 0.0,
+     "memory_spill_gb": 92.879,
+     "disk_spill_gb": 9.259,
+     "gc_s": 43.805,
+     "shuffle_records_written": 599296422,
+     "shuffle_records_read": 269402866,
+     "input_records": 0,
+     "output_records": 0
+    },
+    {
+     "phase": "matrix_fingerprint_s",
+     "role": "final",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      65,
+      64
+     ],
+     "stage_ids_first_run": [
+      3
+     ],
+     "wall_runs_s": [
+      98.86,
+      97.13,
+      82.91
+     ],
+     "wall_s": 92.967,
+     "task_sum_s": 709.667,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 11.584,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 1.329,
+     "shuffle_records_written": 64,
+     "shuffle_records_read": 599296422,
+     "input_records": 0,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_count_s",
+     "role": "session",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      13,
+      13,
+      13
+     ],
+     "stage_ids_first_run": [
+      7
+     ],
+     "wall_runs_s": [
+      59.99,
+      49.77,
+      55.23
+     ],
+     "wall_s": 54.997,
+     "task_sum_s": 321.2,
+     "shuffle_write_gb": 2.2,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 1.596,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 9.482,
+     "shuffle_records_written": 134701433,
+     "shuffle_records_read": 0,
+     "input_records": 216716096,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_count_s",
+     "role": "pairs",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      8
+     ],
+     "wall_runs_s": [
+      257.67,
+      229.42,
+      207.82
+     ],
+     "wall_s": 231.637,
+     "task_sum_s": 1771.933,
+     "shuffle_write_gb": 8.238,
+     "shuffle_read_gb": 4.401,
+     "input_gb": 0.0,
+     "memory_spill_gb": 17.18,
+     "disk_spill_gb": 0.431,
+     "gc_s": 17.535,
+     "shuffle_records_written": 599296422,
+     "shuffle_records_read": 269402866,
+     "input_records": 0,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_count_s",
+     "role": "final_topk",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      9
+     ],
+     "wall_runs_s": [
+      253.08,
+      259.95,
+      215.26
+     ],
+     "wall_s": 242.763,
+     "task_sum_s": 1852.233,
+     "shuffle_write_gb": 3.589,
+     "shuffle_read_gb": 8.238,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 4.98,
+     "shuffle_records_written": 312251622,
+     "shuffle_records_read": 599296422,
+     "input_records": 0,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_count_s",
+     "role": "topk_rank",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      10
+     ],
+     "wall_runs_s": [
+      92.86,
+      97.49,
+      87.58
+     ],
+     "wall_s": 92.643,
+     "task_sum_s": 709.433,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 3.589,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 3.499,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 312251622,
+     "input_records": 0,
+     "output_records": 34251044
+    },
+    {
+     "phase": "topk_general_s",
+     "role": "session",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      13,
+      13,
+      13
+     ],
+     "stage_ids_first_run": [
+      15
+     ],
+     "wall_runs_s": [
+      56.94,
+      56.32,
+      47.91
+     ],
+     "wall_s": 53.723,
+     "task_sum_s": 309.0,
+     "shuffle_write_gb": 2.2,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 1.596,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 6.702,
+     "shuffle_records_written": 134701433,
+     "shuffle_records_read": 0,
+     "input_records": 216716096,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_general_s",
+     "role": "pairs",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      65
+     ],
+     "stage_ids_first_run": [
+      16
+     ],
+     "wall_runs_s": [
+      244.76,
+      237.41,
+      225.0
+     ],
+     "wall_s": 235.723,
+     "task_sum_s": 1818.633,
+     "shuffle_write_gb": 10.497,
+     "shuffle_read_gb": 4.401,
+     "input_gb": 0.0,
+     "memory_spill_gb": 17.18,
+     "disk_spill_gb": 0.431,
+     "gc_s": 17.461,
+     "shuffle_records_written": 599296422,
+     "shuffle_records_read": 269402866,
+     "input_records": 0,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_general_s",
+     "role": "final_topk",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      17
+     ],
+     "wall_runs_s": [
+      259.05,
+      249.75,
+      225.06
+     ],
+     "wall_s": 244.62,
+     "task_sum_s": 1882.767,
+     "shuffle_write_gb": 4.569,
+     "shuffle_read_gb": 10.497,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 5.301,
+     "shuffle_records_written": 312251622,
+     "shuffle_records_read": 599296422,
+     "input_records": 0,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_general_s",
+     "role": "topk_rank",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      18
+     ],
+     "wall_runs_s": [
+      89.26,
+      94.47,
+      85.37
+     ],
+     "wall_s": 89.7,
+     "task_sum_s": 682.5,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 4.569,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 3.116,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 312251622,
+     "input_records": 0,
+     "output_records": 34251044
+    },
+    {
+     "phase": "topk_cartorder_s",
+     "role": "session",
+     "stages_per_run": [
+      2,
+      2,
+      2
+     ],
+     "tasks_per_run": [
+      26,
+      27,
+      26
+     ],
+     "stage_ids_first_run": [
+      23,
+      24
+     ],
+     "wall_runs_s": [
+      166.73,
+      210.05,
+      152.02
+     ],
+     "wall_s": 176.267,
+     "task_sum_s": 689.633,
+     "shuffle_write_gb": 4.479,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 3.212,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 16.295,
+     "shuffle_records_written": 269402866,
+     "shuffle_records_read": 0,
+     "input_records": 433432192,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_cartorder_s",
+     "role": "pairs",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      25
+     ],
+     "wall_runs_s": [
+      234.49,
+      237.59,
+      216.43
+     ],
+     "wall_s": 229.503,
+     "task_sum_s": 1718.8,
+     "shuffle_write_gb": 8.405,
+     "shuffle_read_gb": 4.479,
+     "input_gb": 0.0,
+     "memory_spill_gb": 17.18,
+     "disk_spill_gb": 0.438,
+     "gc_s": 16.032,
+     "shuffle_records_written": 599296422,
+     "shuffle_records_read": 269402866,
+     "input_records": 0,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_cartorder_s",
+     "role": "final_topk",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      26
+     ],
+     "wall_runs_s": [
+      253.13,
+      244.2,
+      233.12
+     ],
+     "wall_s": 243.483,
+     "task_sum_s": 1852.367,
+     "shuffle_write_gb": 3.696,
+     "shuffle_read_gb": 8.405,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 5.61,
+     "shuffle_records_written": 312251622,
+     "shuffle_records_read": 599296422,
+     "input_records": 0,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_cartorder_s",
+     "role": "topk_rank",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      27
+     ],
+     "wall_runs_s": [
+      83.68,
+      86.86,
+      80.0
+     ],
+     "wall_s": 83.513,
+     "task_sum_s": 645.567,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 3.696,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 1.469,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 312251622,
+     "input_records": 0,
+     "output_records": 34251044
+    },
+    {
+     "phase": "topk_buy2buy_s",
+     "role": "session",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      14,
+      13,
+      13
+     ],
+     "stage_ids_first_run": [
+      32
+     ],
+     "wall_runs_s": [
+      58.73,
+      57.25,
+      53.97
+     ],
+     "wall_s": 56.65,
+     "task_sum_s": 329.933,
+     "shuffle_write_gb": 2.278,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 1.616,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 8.323,
+     "shuffle_records_written": 134701433,
+     "shuffle_records_read": 0,
+     "input_records": 216716096,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_buy2buy_s",
+     "role": "pairs",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      33
+     ],
+     "wall_runs_s": [
+      234.15,
+      235.57,
+      205.57
+     ],
+     "wall_s": 225.097,
+     "task_sum_s": 1732.733,
+     "shuffle_write_gb": 7.8,
+     "shuffle_read_gb": 4.557,
+     "input_gb": 0.0,
+     "memory_spill_gb": 17.18,
+     "disk_spill_gb": 0.446,
+     "gc_s": 20.274,
+     "shuffle_records_written": 599296422,
+     "shuffle_records_read": 269402866,
+     "input_records": 0,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_buy2buy_s",
+     "role": "final_topk",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      34
+     ],
+     "wall_runs_s": [
+      92.21,
+      99.83,
+      79.47
+     ],
+     "wall_s": 90.503,
+     "task_sum_s": 684.567,
+     "shuffle_write_gb": 0.253,
+     "shuffle_read_gb": 7.8,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 3.375,
+     "shuffle_records_written": 20287609,
+     "shuffle_records_read": 599296422,
+     "input_records": 0,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_buy2buy_s",
+     "role": "topk_rank",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      35
+     ],
+     "wall_runs_s": [
+      11.53,
+      11.99,
+      10.51
+     ],
+     "wall_s": 11.343,
+     "task_sum_s": 86.133,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 0.253,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 3.843,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 20287609,
+     "input_records": 0,
+     "output_records": 8184471
+    }
+   ],
+   "other_stages": {
+    "role": "other",
+    "stages_per_run": [
+     20,
+     20,
+     20
+    ],
+    "wall_s": 34.127,
+    "task_sum_s": 162.367
+   }
+  },
+  "e5_w4_e2std2_cache_memory": {
+   "description": "E5: 4 x e2-standard-2, four matrices, matrix cached in memory",
+   "runs": [
+    "e5_w4_e2std2_p100_memory_r1",
+    "e5_w4_e2std2_p100_memory_r2",
+    "e5_w4_e2std2_p100_memory_r3"
+   ],
+   "executor": "2893m x 1 core",
+   "shuffle_partitions": 64,
+   "compute_mean_s": 1728.0,
+   "raw_pairs": 1360138462,
+   "distinct_pairs": 403500606,
+   "totals": {
+    "shuffle_write_gb": 26.086,
+    "memory_spill_gb": 92.879,
+    "disk_spill_gb": 9.259,
+    "task_time_s": 12243.433,
+    "gc_s": 167.4
+   },
+   "first_pair_stage": {
+    "shuffle_records_written": 599296422,
+    "records_per_raw_pair": 0.4406,
+    "shuffle_write_gb": 11.584,
+    "bytes_per_record": 19.33
+   },
+   "pair_stage_rows": 1,
+   "same_stage_layout_in_all_runs": true,
+   "stages": [
+    {
+     "phase": "matrix_fingerprint_s",
+     "role": "session",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      13,
+      13,
+      13
+     ],
+     "stage_ids_first_run": [
+      1
+     ],
+     "wall_runs_s": [
+      89.44,
+      99.63,
+      81.06
+     ],
+     "wall_s": 90.043,
+     "task_sum_s": 472.9,
+     "shuffle_write_gb": 2.278,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 1.616,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 9.435,
+     "shuffle_records_written": 134701433,
+     "shuffle_records_read": 0,
+     "input_records": 216716096,
+     "output_records": 0
+    },
+    {
+     "phase": "matrix_fingerprint_s",
+     "role": "pairs",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      65,
+      65
+     ],
+     "stage_ids_first_run": [
+      2
+     ],
+     "wall_runs_s": [
+      471.64,
+      490.59,
+      458.98
+     ],
+     "wall_s": 473.737,
+     "task_sum_s": 3582.3,
+     "shuffle_write_gb": 11.584,
+     "shuffle_read_gb": 4.557,
+     "input_gb": 0.0,
+     "memory_spill_gb": 92.879,
+     "disk_spill_gb": 9.259,
+     "gc_s": 43.253,
+     "shuffle_records_written": 599296422,
+     "shuffle_records_read": 269402866,
+     "input_records": 0,
+     "output_records": 0
+    },
+    {
+     "phase": "matrix_fingerprint_s",
+     "role": "final",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      3
+     ],
+     "wall_runs_s": [
+      260.3,
+      256.69,
+      245.02
+     ],
+     "wall_s": 254.003,
+     "task_sum_s": 1927.367,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 11.584,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 39.709,
+     "shuffle_records_written": 64,
+     "shuffle_records_read": 599296422,
+     "input_records": 0,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_count_s",
+     "role": "topk_map",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      68,
+      66
+     ],
+     "stage_ids_first_run": [
+      9
+     ],
+     "wall_runs_s": [
+      117.32,
+      207.09,
+      169.03
+     ],
+     "wall_s": 164.48,
+     "task_sum_s": 1149.6,
+     "shuffle_write_gb": 3.589,
+     "shuffle_read_gb": 1.568,
+     "input_gb": 4.215,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 11.4,
+     "shuffle_records_written": 312251622,
+     "shuffle_records_read": 81137825,
+     "input_records": 34916,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_count_s",
+     "role": "topk_rank",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      10
+     ],
+     "wall_runs_s": [
+      103.65,
+      106.47,
+      96.19
+     ],
+     "wall_s": 102.103,
+     "task_sum_s": 767.867,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 3.589,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 5.82,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 312251622,
+     "input_records": 0,
+     "output_records": 34251044
+    },
+    {
+     "phase": "topk_general_s",
+     "role": "topk_map",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      65,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      17
+     ],
+     "wall_runs_s": [
+      121.82,
+      204.82,
+      196.91
+     ],
+     "wall_s": 174.517,
+     "task_sum_s": 1285.033,
+     "shuffle_write_gb": 4.569,
+     "shuffle_read_gb": 2.474,
+     "input_gb": 3.835,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 18.736,
+     "shuffle_records_written": 312251622,
+     "shuffle_records_read": 127986840,
+     "input_records": 31762,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_general_s",
+     "role": "topk_rank",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      18
+     ],
+     "wall_runs_s": [
+      94.53,
+      92.97,
+      91.71
+     ],
+     "wall_s": 93.07,
+     "task_sum_s": 707.833,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 4.569,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 6.035,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 312251622,
+     "input_records": 0,
+     "output_records": 34251044
+    },
+    {
+     "phase": "topk_cartorder_s",
+     "role": "topk_map",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      67,
+      65,
+      64
+     ],
+     "stage_ids_first_run": [
+      25
+     ],
+     "wall_runs_s": [
+      169.61,
+      156.62,
+      109.47
+     ],
+     "wall_s": 145.233,
+     "task_sum_s": 1030.5,
+     "shuffle_write_gb": 3.696,
+     "shuffle_read_gb": 1.086,
+     "input_gb": 4.419,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 12.13,
+     "shuffle_records_written": 312251622,
+     "shuffle_records_read": 56171843,
+     "input_records": 36599,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_cartorder_s",
+     "role": "topk_rank",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      26
+     ],
+     "wall_runs_s": [
+      100.5,
+      91.92,
+      84.35
+     ],
+     "wall_s": 92.257,
+     "task_sum_s": 684.133,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 3.696,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 5.674,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 312251622,
+     "input_records": 0,
+     "output_records": 34251044
+    },
+    {
+     "phase": "topk_buy2buy_s",
+     "role": "topk_map",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      33
+     ],
+     "wall_runs_s": [
+      119.09,
+      35.94,
+      16.09
+     ],
+     "wall_s": 57.04,
+     "task_sum_s": 380.2,
+     "shuffle_write_gb": 0.253,
+     "shuffle_read_gb": 1.569,
+     "input_gb": 4.215,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 8.931,
+     "shuffle_records_written": 20287609,
+     "shuffle_records_read": 81153154,
+     "input_records": 34916,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_buy2buy_s",
+     "role": "topk_rank",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      34
+     ],
+     "wall_runs_s": [
+      8.59,
+      11.34,
+      8.59
+     ],
+     "wall_s": 9.507,
+     "task_sum_s": 67.9,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 0.253,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 0.73,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 20287609,
+     "input_records": 0,
+     "output_records": 8184471
+    }
+   ],
+   "other_stages": {
+    "role": "other",
+    "stages_per_run": [
+     20,
+     20,
+     20
+    ],
+    "wall_s": 37.43,
+    "task_sum_s": 187.8
+   }
+  },
+  "e5_w4_e2std2_cache_parquet": {
+   "description": "E5: 4 x e2-standard-2, four matrices, matrix written to Parquet and read back",
+   "runs": [
+    "e5_w4_e2std2_p100_parquet_r1",
+    "e5_w4_e2std2_p100_parquet_r2",
+    "e5_w4_e2std2_p100_parquet_r3"
+   ],
+   "executor": "2893m x 1 core",
+   "shuffle_partitions": 64,
+   "compute_mean_s": 1454.2,
+   "raw_pairs": 1360138462,
+   "distinct_pairs": 403500606,
+   "totals": {
+    "shuffle_write_gb": 26.086,
+    "memory_spill_gb": 92.879,
+    "disk_spill_gb": 9.259,
+    "task_time_s": 10454.6,
+    "gc_s": 134.6
+   },
+   "first_pair_stage": {
+    "shuffle_records_written": 599296422,
+    "records_per_raw_pair": 0.4406,
+    "shuffle_write_gb": 11.584,
+    "bytes_per_record": 19.33
+   },
+   "pair_stage_rows": 1,
+   "same_stage_layout_in_all_runs": true,
+   "stages": [
+    {
+     "phase": "matrix_write_s",
+     "role": "session",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      13,
+      13,
+      13
+     ],
+     "stage_ids_first_run": [
+      1
+     ],
+     "wall_runs_s": [
+      94.17,
+      93.9,
+      87.41
+     ],
+     "wall_s": 91.827,
+     "task_sum_s": 469.1,
+     "shuffle_write_gb": 2.278,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 1.616,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 9.85,
+     "shuffle_records_written": 134701433,
+     "shuffle_records_read": 0,
+     "input_records": 216716096,
+     "output_records": 0
+    },
+    {
+     "phase": "matrix_write_s",
+     "role": "pairs",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      65,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      2
+     ],
+     "wall_runs_s": [
+      480.88,
+      483.84,
+      453.11
+     ],
+     "wall_s": 472.61,
+     "task_sum_s": 3558.633,
+     "shuffle_write_gb": 11.584,
+     "shuffle_read_gb": 4.557,
+     "input_gb": 0.0,
+     "memory_spill_gb": 92.879,
+     "disk_spill_gb": 9.259,
+     "gc_s": 43.631,
+     "shuffle_records_written": 599296422,
+     "shuffle_records_read": 269402866,
+     "input_records": 0,
+     "output_records": 0
+    },
+    {
+     "phase": "matrix_write_s",
+     "role": "final",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      3
+     ],
+     "wall_runs_s": [
+      190.99,
+      199.02,
+      172.62
+     ],
+     "wall_s": 187.543,
+     "task_sum_s": 1443.367,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 11.584,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 22.276,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 599296422,
+     "input_records": 0,
+     "output_records": 403500606
+    },
+    {
+     "phase": "topk_count_s",
+     "role": "topk_map",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      9
+     ],
+     "wall_runs_s": [
+      111.14,
+      113.67,
+      105.75
+     ],
+     "wall_s": 110.187,
+     "task_sum_s": 846.167,
+     "shuffle_write_gb": 3.589,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 3.449,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 13.021,
+     "shuffle_records_written": 312251622,
+     "shuffle_records_read": 0,
+     "input_records": 403500606,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_count_s",
+     "role": "topk_rank",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      10
+     ],
+     "wall_runs_s": [
+      88.47,
+      87.79,
+      85.25
+     ],
+     "wall_s": 87.17,
+     "task_sum_s": 663.1,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 3.589,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 6.847,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 312251622,
+     "input_records": 0,
+     "output_records": 34251044
+    },
+    {
+     "phase": "topk_general_s",
+     "role": "topk_map",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      15
+     ],
+     "wall_runs_s": [
+      115.91,
+      112.08,
+      107.11
+     ],
+     "wall_s": 111.7,
+     "task_sum_s": 849.767,
+     "shuffle_write_gb": 4.569,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 5.585,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 6.641,
+     "shuffle_records_written": 312251622,
+     "shuffle_records_read": 0,
+     "input_records": 403500606,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_general_s",
+     "role": "topk_rank",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      16
+     ],
+     "wall_runs_s": [
+      88.03,
+      90.09,
+      83.62
+     ],
+     "wall_s": 87.247,
+     "task_sum_s": 669.333,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 4.569,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 6.213,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 312251622,
+     "input_records": 0,
+     "output_records": 34251044
+    },
+    {
+     "phase": "topk_cartorder_s",
+     "role": "topk_map",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      21
+     ],
+     "wall_runs_s": [
+      110.32,
+      113.14,
+      105.92
+     ],
+     "wall_s": 109.793,
+     "task_sum_s": 838.133,
+     "shuffle_write_gb": 3.696,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 3.493,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 9.836,
+     "shuffle_records_written": 312251622,
+     "shuffle_records_read": 0,
+     "input_records": 403500606,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_cartorder_s",
+     "role": "topk_rank",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      22
+     ],
+     "wall_runs_s": [
+      82.16,
+      83.49,
+      79.19
+     ],
+     "wall_s": 81.613,
+     "task_sum_s": 629.967,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 3.696,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 5.423,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 312251622,
+     "input_records": 0,
+     "output_records": 34251044
+    },
+    {
+     "phase": "topk_buy2buy_s",
+     "role": "topk_map",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      27
+     ],
+     "wall_runs_s": [
+      15.27,
+      13.3,
+      13.41
+     ],
+     "wall_s": 13.993,
+     "task_sum_s": 106.433,
+     "shuffle_write_gb": 0.253,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 3.188,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 2.654,
+     "shuffle_records_written": 20287609,
+     "shuffle_records_read": 0,
+     "input_records": 403500606,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_buy2buy_s",
+     "role": "topk_rank",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      28
+     ],
+     "wall_runs_s": [
+      8.77,
+      8.81,
+      8.34
+     ],
+     "wall_s": 8.64,
+     "task_sum_s": 64.6,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 0.253,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 0.872,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 20287609,
+     "input_records": 0,
+     "output_records": 8184471
+    }
+   ],
+   "other_stages": {
+    "role": "other",
+    "stages_per_run": [
+     22,
+     22,
+     22
+    ],
+    "wall_s": 53.077,
+    "task_sum_s": 316.0
+   }
+  },
+  "i2_w4_n2std2_1x_unpacked": {
+   "description": "I2: 4 x n2-standard-2, 1x data, pair key as two ints",
+   "runs": [
+    "i2_w4_n2std2_x1_packoff_r1",
+    "i2_w4_n2std2_x1_packoff_r2",
+    "i2_w4_n2std2_x1_packoff_r3"
+   ],
+   "executor": "5900m x 2 core",
+   "shuffle_partitions": 64,
+   "compute_mean_s": 449.1,
+   "raw_pairs": 1360138462,
+   "distinct_pairs": 403500606,
+   "totals": {
+    "shuffle_write_gb": 13.397,
+    "memory_spill_gb": 8.59,
+    "disk_spill_gb": 0.215,
+    "task_time_s": 3021.967,
+    "gc_s": 24.1
+   },
+   "first_pair_stage": {
+    "shuffle_records_written": 599296422,
+    "records_per_raw_pair": 0.4406,
+    "shuffle_write_gb": 8.238,
+    "bytes_per_record": 13.75
+   },
+   "pair_stage_rows": 1,
+   "same_stage_layout_in_all_runs": true,
+   "stages": [
+    {
+     "phase": "matrix_write_s",
+     "role": "session",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      13,
+      13,
+      13
+     ],
+     "stage_ids_first_run": [
+      1
+     ],
+     "wall_runs_s": [
+      52.15,
+      39.7,
+      42.15
+     ],
+     "wall_s": 44.667,
+     "task_sum_s": 243.467,
+     "shuffle_write_gb": 2.2,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 1.596,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 3.301,
+     "shuffle_records_written": 134701433,
+     "shuffle_records_read": 0,
+     "input_records": 216716096,
+     "output_records": 0
+    },
+    {
+     "phase": "matrix_write_s",
+     "role": "pairs",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      2
+     ],
+     "wall_runs_s": [
+      136.29,
+      137.79,
+      135.24
+     ],
+     "wall_s": 136.44,
+     "task_sum_s": 1020.4,
+     "shuffle_write_gb": 8.238,
+     "shuffle_read_gb": 4.401,
+     "input_gb": 0.0,
+     "memory_spill_gb": 8.59,
+     "disk_spill_gb": 0.215,
+     "gc_s": 6.821,
+     "shuffle_records_written": 599296422,
+     "shuffle_records_read": 269402866,
+     "input_records": 0,
+     "output_records": 0
+    },
+    {
+     "phase": "matrix_write_s",
+     "role": "final",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      3
+     ],
+     "wall_runs_s": [
+      77.43,
+      76.58,
+      76.28
+     ],
+     "wall_s": 76.763,
+     "task_sum_s": 594.933,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 8.238,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 7.585,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 599296422,
+     "input_records": 0,
+     "output_records": 403500606
+    },
+    {
+     "phase": "topk_count_s",
+     "role": "topk_map",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      32,
+      32,
+      32
+     ],
+     "stage_ids_first_run": [
+      7
+     ],
+     "wall_runs_s": [
+      110.41,
+      108.46,
+      108.59
+     ],
+     "wall_s": 109.153,
+     "task_sum_s": 828.633,
+     "shuffle_write_gb": 2.926,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 3.554,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 3.523,
+     "shuffle_records_written": 259874137,
+     "shuffle_records_read": 0,
+     "input_records": 403500606,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_count_s",
+     "role": "topk_rank",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      8
+     ],
+     "wall_runs_s": [
+      33.6,
+      33.8,
+      33.38
+     ],
+     "wall_s": 33.593,
+     "task_sum_s": 262.4,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 2.926,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 1.472,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 259874137,
+     "input_records": 0,
+     "output_records": 34251044
+    }
+   ],
+   "other_stages": {
+    "role": "other",
+    "stages_per_run": [
+     8,
+     8,
+     8
+    ],
+    "wall_s": 13.46,
+    "task_sum_s": 72.133
+   }
+  },
+  "i2_w4_n2std2_1x_packed": {
+   "description": "I2: 4 x n2-standard-2, 1x data, pair key packed into one int64",
+   "runs": [
+    "i2_w4_n2std2_x1_packon_r1",
+    "i2_w4_n2std2_x1_packon_r2",
+    "i2_w4_n2std2_x1_packon_r3"
+   ],
+   "executor": "5900m x 2 core",
+   "shuffle_partitions": 64,
+   "compute_mean_s": 468.4,
+   "raw_pairs": 1360138462,
+   "distinct_pairs": 403500606,
+   "totals": {
+    "shuffle_write_gb": 11.172,
+    "memory_spill_gb": 0.0,
+    "disk_spill_gb": 0.0,
+    "task_time_s": 2906.2,
+    "gc_s": 24.6
+   },
+   "first_pair_stage": {
+    "shuffle_records_written": 599296422,
+    "records_per_raw_pair": 0.4406,
+    "shuffle_write_gb": 6.014,
+    "bytes_per_record": 10.04
+   },
+   "pair_stage_rows": 1,
+   "same_stage_layout_in_all_runs": true,
+   "stages": [
+    {
+     "phase": "matrix_write_s",
+     "role": "session",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      13,
+      13,
+      13
+     ],
+     "stage_ids_first_run": [
+      1
+     ],
+     "wall_runs_s": [
+      44.94,
+      42.49,
+      51.96
+     ],
+     "wall_s": 46.463,
+     "task_sum_s": 243.567,
+     "shuffle_write_gb": 2.2,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 1.596,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 3.452,
+     "shuffle_records_written": 134701433,
+     "shuffle_records_read": 0,
+     "input_records": 216716096,
+     "output_records": 0
+    },
+    {
+     "phase": "matrix_write_s",
+     "role": "pairs",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      2
+     ],
+     "wall_runs_s": [
+      121.64,
+      121.74,
+      120.32
+     ],
+     "wall_s": 121.233,
+     "task_sum_s": 910.367,
+     "shuffle_write_gb": 6.014,
+     "shuffle_read_gb": 4.401,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 6.272,
+     "shuffle_records_written": 599296422,
+     "shuffle_records_read": 269402866,
+     "input_records": 0,
+     "output_records": 0
+    },
+    {
+     "phase": "matrix_write_s",
+     "role": "final",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      3
+     ],
+     "wall_runs_s": [
+      74.94,
+      76.41,
+      75.14
+     ],
+     "wall_s": 75.497,
+     "task_sum_s": 579.833,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 6.014,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 8.468,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 599296422,
+     "input_records": 0,
+     "output_records": 403500606
+    },
+    {
+     "phase": "topk_count_s",
+     "role": "topk_map",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      32,
+      32,
+      32
+     ],
+     "stage_ids_first_run": [
+      7
+     ],
+     "wall_runs_s": [
+      106.24,
+      114.0,
+      111.13
+     ],
+     "wall_s": 110.457,
+     "task_sum_s": 839.3,
+     "shuffle_write_gb": 2.926,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 3.554,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 3.644,
+     "shuffle_records_written": 259873100,
+     "shuffle_records_read": 0,
+     "input_records": 403500606,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_count_s",
+     "role": "topk_rank",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      64,
+      64,
+      64
+     ],
+     "stage_ids_first_run": [
+      8
+     ],
+     "wall_runs_s": [
+      33.58,
+      33.27,
+      34.2
+     ],
+     "wall_s": 33.683,
+     "task_sum_s": 261.867,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 2.926,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 1.297,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 259873100,
+     "input_records": 0,
+     "output_records": 34251044
+    }
+   ],
+   "other_stages": {
+    "role": "other",
+    "stages_per_run": [
+     8,
+     8,
+     8
+    ],
+    "wall_s": 14.34,
+    "task_sum_s": 71.267
+   }
+  },
+  "i2_w4_n2std2_4x_unpacked": {
+   "description": "I2: 4 x n2-standard-2, 4x data, pair key as two ints",
+   "runs": [
+    "i2_w4_n2std2_x4_packoff_r1",
+    "i2_w4_n2std2_x4_packoff_r2",
+    "i2_w4_n2std2_x4_packoff_r3"
+   ],
+   "executor": "5900m x 2 core",
+   "shuffle_partitions": 256,
+   "compute_mean_s": 1741.0,
+   "raw_pairs": 5440553848,
+   "distinct_pairs": 1614002424,
+   "totals": {
+    "shuffle_write_gb": 58.833,
+    "memory_spill_gb": 213.227,
+    "disk_spill_gb": 11.312,
+    "task_time_s": 13349.967,
+    "gc_s": 82.367
+   },
+   "first_pair_stage": {
+    "shuffle_records_written": 2517343560,
+    "records_per_raw_pair": 0.4627,
+    "shuffle_write_gb": 34.055,
+    "bytes_per_record": 13.53
+   },
+   "pair_stage_rows": 1,
+   "same_stage_layout_in_all_runs": true,
+   "stages": [
+    {
+     "phase": "matrix_write_s",
+     "role": "session",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      55,
+      55,
+      55
+     ],
+     "stage_ids_first_run": [
+      1
+     ],
+     "wall_runs_s": [
+      124.11,
+      125.68,
+      121.57
+     ],
+     "wall_s": 123.787,
+     "task_sum_s": 921.633,
+     "shuffle_write_gb": 8.595,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 6.937,
+     "memory_spill_gb": 59.056,
+     "disk_spill_gb": 5.332,
+     "gc_s": 7.835,
+     "shuffle_records_written": 538806280,
+     "shuffle_records_read": 0,
+     "input_records": 866864384,
+     "output_records": 0
+    },
+    {
+     "phase": "matrix_write_s",
+     "role": "pairs",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      258,
+      258,
+      258
+     ],
+     "stage_ids_first_run": [
+      2
+     ],
+     "wall_runs_s": [
+      589.32,
+      578.35,
+      583.11
+     ],
+     "wall_s": 583.593,
+     "task_sum_s": 4594.533,
+     "shuffle_write_gb": 34.055,
+     "shuffle_read_gb": 17.191,
+     "input_gb": 0.0,
+     "memory_spill_gb": 34.226,
+     "disk_spill_gb": 1.22,
+     "gc_s": 19.743,
+     "shuffle_records_written": 2517343560,
+     "shuffle_records_read": 1077612560,
+     "input_records": 0,
+     "output_records": 0
+    },
+    {
+     "phase": "matrix_write_s",
+     "role": "final",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      256,
+      256,
+      256
+     ],
+     "stage_ids_first_run": [
+      3
+     ],
+     "wall_runs_s": [
+      294.2,
+      295.04,
+      292.68
+     ],
+     "wall_s": 293.973,
+     "task_sum_s": 2322.6,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 34.055,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 24.955,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 2517343560,
+     "input_records": 0,
+     "output_records": 1614002424
+    },
+    {
+     "phase": "topk_count_s",
+     "role": "topk_map",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      128,
+      128,
+      128
+     ],
+     "stage_ids_first_run": [
+      7
+     ],
+     "wall_runs_s": [
+      451.15,
+      450.56,
+      452.76
+     ],
+     "wall_s": 451.49,
+     "task_sum_s": 3547.4,
+     "shuffle_write_gb": 16.049,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 14.226,
+     "memory_spill_gb": 119.946,
+     "disk_spill_gb": 4.76,
+     "gc_s": 20.746,
+     "shuffle_records_written": 1415217782,
+     "shuffle_records_read": 0,
+     "input_records": 1614002424,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_count_s",
+     "role": "topk_rank",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      256,
+      256,
+      256
+     ],
+     "stage_ids_first_run": [
+      8
+     ],
+     "wall_runs_s": [
+      215.18,
+      213.88,
+      217.96
+     ],
+     "wall_s": 215.673,
+     "task_sum_s": 1706.733,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 16.049,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 3.395,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 1415217782,
+     "input_records": 0,
+     "output_records": 137004176
+    }
+   ],
+   "other_stages": {
+    "role": "other",
+    "stages_per_run": [
+     8,
+     8,
+     8
+    ],
+    "wall_s": 38.457,
+    "task_sum_s": 257.067
+   }
+  },
+  "i2_w4_n2std2_4x_packed": {
+   "description": "I2: 4 x n2-standard-2, 4x data, pair key packed into one int64",
+   "runs": [
+    "i2_w4_n2std2_x4_packon_r1",
+    "i2_w4_n2std2_x4_packon_r2",
+    "i2_w4_n2std2_x4_packon_r3"
+   ],
+   "executor": "5900m x 2 core",
+   "shuffle_partitions": 256,
+   "compute_mean_s": 1664.5,
+   "raw_pairs": 5440553848,
+   "distinct_pairs": 1614002424,
+   "totals": {
+    "shuffle_write_gb": 50.563,
+    "memory_spill_gb": 179.315,
+    "disk_spill_gb": 10.087,
+    "task_time_s": 12766.233,
+    "gc_s": 81.533
+   },
+   "first_pair_stage": {
+    "shuffle_records_written": 2517343560,
+    "records_per_raw_pair": 0.4627,
+    "shuffle_write_gb": 25.785,
+    "bytes_per_record": 10.24
+   },
+   "pair_stage_rows": 1,
+   "same_stage_layout_in_all_runs": true,
+   "stages": [
+    {
+     "phase": "matrix_write_s",
+     "role": "session",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      55,
+      55,
+      55
+     ],
+     "stage_ids_first_run": [
+      1
+     ],
+     "wall_runs_s": [
+      123.15,
+      121.45,
+      120.38
+     ],
+     "wall_s": 121.66,
+     "task_sum_s": 916.1,
+     "shuffle_write_gb": 8.595,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 6.937,
+     "memory_spill_gb": 59.056,
+     "disk_spill_gb": 5.314,
+     "gc_s": 8.024,
+     "shuffle_records_written": 538806280,
+     "shuffle_records_read": 0,
+     "input_records": 866864384,
+     "output_records": 0
+    },
+    {
+     "phase": "matrix_write_s",
+     "role": "pairs",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      256,
+      256,
+      256
+     ],
+     "stage_ids_first_run": [
+      2
+     ],
+     "wall_runs_s": [
+      521.83,
+      523.15,
+      522.08
+     ],
+     "wall_s": 522.353,
+     "task_sum_s": 4135.533,
+     "shuffle_write_gb": 25.785,
+     "shuffle_read_gb": 17.191,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 18.15,
+     "shuffle_records_written": 2517343560,
+     "shuffle_records_read": 1077612560,
+     "input_records": 0,
+     "output_records": 0
+    },
+    {
+     "phase": "matrix_write_s",
+     "role": "final",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      256,
+      256,
+      256
+     ],
+     "stage_ids_first_run": [
+      3
+     ],
+     "wall_runs_s": [
+      284.21,
+      280.68,
+      282.96
+     ],
+     "wall_s": 282.617,
+     "task_sum_s": 2235.8,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 25.785,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 26.122,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 2517343560,
+     "input_records": 0,
+     "output_records": 1614002424
+    },
+    {
+     "phase": "topk_count_s",
+     "role": "topk_map",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      128,
+      128,
+      128
+     ],
+     "stage_ids_first_run": [
+      7
+     ],
+     "wall_runs_s": [
+      451.86,
+      440.9,
+      459.45
+     ],
+     "wall_s": 450.737,
+     "task_sum_s": 3522.3,
+     "shuffle_write_gb": 16.049,
+     "shuffle_read_gb": 0.0,
+     "input_gb": 14.229,
+     "memory_spill_gb": 120.259,
+     "disk_spill_gb": 4.772,
+     "gc_s": 19.982,
+     "shuffle_records_written": 1415207903,
+     "shuffle_records_read": 0,
+     "input_records": 1614002424,
+     "output_records": 0
+    },
+    {
+     "phase": "topk_count_s",
+     "role": "topk_rank",
+     "stages_per_run": [
+      1,
+      1,
+      1
+     ],
+     "tasks_per_run": [
+      256,
+      256,
+      256
+     ],
+     "stage_ids_first_run": [
+      8
+     ],
+     "wall_runs_s": [
+      212.15,
+      210.6,
+      226.18
+     ],
+     "wall_s": 216.31,
+     "task_sum_s": 1706.7,
+     "shuffle_write_gb": 0.0,
+     "shuffle_read_gb": 16.049,
+     "input_gb": 0.0,
+     "memory_spill_gb": 0.0,
+     "disk_spill_gb": 0.0,
+     "gc_s": 3.348,
+     "shuffle_records_written": 0,
+     "shuffle_records_read": 1415207903,
+     "input_records": 0,
+     "output_records": 137004176
+    }
+   ],
+   "other_stages": {
+    "role": "other",
+    "stages_per_run": [
+     8,
+     8,
+     8
+    ],
+    "wall_s": 37.97,
+    "task_sum_s": 249.8
+   }
+  }
+ }
+}
