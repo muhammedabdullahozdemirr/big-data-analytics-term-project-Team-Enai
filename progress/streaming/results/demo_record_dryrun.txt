@@ -1,0 +1,422 @@
+demo_record.sh kuru çalıştırma çıktısı (17 Aralık 2026). Komut: zsh progress/streaming/demo_record.sh > bu dosya
+Düz metin: çıktı terminale gitmediği için renk/ekran temizleme kodları yazılmadı; her "----" satırı kayıtta ekranın yeniden çizildiği bir kareyi ayırır.
+Kararlar: (1) oturum 11108613, `python3 demo_record.py --select` sıralamasının ilk satırı (ilk 3 saat, %20: 10 öneride en çok yeni ürün; 2,160 oturumun 16'sında 10 öneriye yeni ürün giriyor) - seçim yanlı, örnek amaçlı.
+(2) Oturumun geçmişi sabit tutuldu (dilimdeki 2 olayı); ekranda değişen tek şey matris. (3) Dilim ilk 3 saat, %20 örneklem, baz matris base_counts_20pct, 180x hız; stream_job.py değiştirilmeden (trigger 5 s, watermark 10 dk, local[4], 4 partition).
+(4) Matris her micro-batch'ten sonra refresh_top20.chunk_top ile yalnızca delta alan ürünler için yenilendi; öneri kuralı recs.recommend, listenin ilk 10 ürünü gösterildi.
+Buradaki sayılar örnek amaçlıdır, sonuç olarak kullanılmamalı.
+
+------------------------------------------------------------------------
+
+   OTTO  ·  co-visitation önerileri
+
+   Hazırlanıyor: veri dilimi ve statik matris okunuyor…
+------------------------------------------------------------------------
+
+   OTTO  ·  statik matris  →  stream ile güncellenen matris
+
+   Oturum 11108613   ·   geçmişi sabit: 2 olay, 2 ürün   (◦ = oturumun kendi ürünü)
+   10 öneri: recs.recommend listesinin ilk 10 ürünü
+   Bu oturum, yenilenen matris önerilerini değiştirdiği için seçildi (örnek amaçlı)
+
+    #    STATİK MATRİS   
+
+    1    1079732 ◦       
+    2    1630317 ◦       
+    3    1077363         
+    4    1570044         
+    5    138431          
+    6    234966          
+    7    323715          
+    8    392049          
+    9    414306          
+   10    616210          
+
+   Spark Structured Streaming başlatılıyor…
+------------------------------------------------------------------------
+
+   OTTO  ·  statik matris  →  stream ile güncellenen matris
+
+   Oturum 11108613   ·   geçmişi sabit: 2 olay, 2 ürün   (◦ = oturumun kendi ürünü)
+   10 öneri: recs.recommend listesinin ilk 10 ürünü
+   Bu oturum, yenilenen matris önerilerini değiştirdiği için seçildi (örnek amaçlı)
+
+    #    STATİK MATRİS   
+
+    1    1079732 ◦       
+    2    1630317 ◦       
+    3    1077363         
+    4    1570044         
+    5    138431          
+    6    234966          
+    7    323715          
+    8    392049          
+    9    414306          
+   10    616210          
+
+   Olaylar Kafka'ya akıyor (180× hız)… ilk micro-batch bekleniyor
+------------------------------------------------------------------------
+
+   OTTO  ·  statik matris  →  stream ile güncellenen matris
+
+   Oturum 11108613   ·   geçmişi sabit: 2 olay, 2 ürün   (◦ = oturumun kendi ürünü)
+   10 öneri: recs.recommend listesinin ilk 10 ürünü
+   Bu oturum, yenilenen matris önerilerini değiştirdiği için seçildi (örnek amaçlı)
+
+   simüle saat 00:19 / 03:00   ·   matris güncellemesi #1
+   Kafka'dan gelen olay: 2,034 / 12,849
+
+    #    STATİK MATRİS   STREAM İLE GÜNCEL   DEĞİŞİM
+
+    1    1079732 ◦       1079732 ◦           
+    2    1630317 ◦       1630317 ◦           
+    3    1077363         1077363             
+    4    1570044         1570044             
+    5    138431          138431              
+    6    234966          234966              
+    7    323715          323715              
+    8    392049          392049              
+    9    414306          414306              
+   10    616210          616210              
+
+   Henüz fark yok: öneriler statik matrisle aynı
+   son micro-batch: +5,908 çift, 778 ürünün top-20 listesi yeniden hesaplandı
+------------------------------------------------------------------------
+
+   OTTO  ·  statik matris  →  stream ile güncellenen matris
+
+   Oturum 11108613   ·   geçmişi sabit: 2 olay, 2 ürün   (◦ = oturumun kendi ürünü)
+   10 öneri: recs.recommend listesinin ilk 10 ürünü
+   Bu oturum, yenilenen matris önerilerini değiştirdiği için seçildi (örnek amaçlı)
+
+   simüle saat 00:25 / 03:00   ·   matris güncellemesi #2
+   Kafka'dan gelen olay: 2,749 / 12,849
+
+    #    STATİK MATRİS   STREAM İLE GÜNCEL   DEĞİŞİM
+
+    1    1079732 ◦       1079732 ◦           
+    2    1630317 ◦       1630317 ◦           
+    3    1077363         1077363             
+    4    1570044         1570044             
+    5    138431          138431              
+    6    234966          234966              
+    7    323715          323715              
+    8    392049          392049              
+    9    414306          414306              
+   10    616210          616210              
+
+   Henüz fark yok: öneriler statik matrisle aynı
+   son micro-batch: +6,240 çift, 868 ürünün top-20 listesi yeniden hesaplandı
+------------------------------------------------------------------------
+
+   OTTO  ·  statik matris  →  stream ile güncellenen matris
+
+   Oturum 11108613   ·   geçmişi sabit: 2 olay, 2 ürün   (◦ = oturumun kendi ürünü)
+   10 öneri: recs.recommend listesinin ilk 10 ürünü
+   Bu oturum, yenilenen matris önerilerini değiştirdiği için seçildi (örnek amaçlı)
+
+   simüle saat 00:41 / 03:00   ·   matris güncellemesi #3
+   Kafka'dan gelen olay: 4,476 / 12,849
+
+    #    STATİK MATRİS   STREAM İLE GÜNCEL   DEĞİŞİM
+
+    1    1079732 ◦       1079732 ◦           
+    2    1630317 ◦       1630317 ◦           
+    3    1077363         1077363             
+    4    1570044         1570044             
+    5    138431          138431              
+    6    234966          234966              
+    7    323715          323715              
+    8    392049          392049              
+    9    414306          414306              
+   10    616210          616210              
+
+   Henüz fark yok: öneriler statik matrisle aynı
+   son micro-batch: +16,828 çift, 1,567 ürünün top-20 listesi yeniden hesaplandı
+------------------------------------------------------------------------
+
+   OTTO  ·  statik matris  →  stream ile güncellenen matris
+
+   Oturum 11108613   ·   geçmişi sabit: 2 olay, 2 ürün   (◦ = oturumun kendi ürünü)
+   10 öneri: recs.recommend listesinin ilk 10 ürünü
+   Bu oturum, yenilenen matris önerilerini değiştirdiği için seçildi (örnek amaçlı)
+
+   simüle saat 00:56 / 03:00   ·   matris güncellemesi #4
+   Kafka'dan gelen olay: 5,904 / 12,849
+
+    #    STATİK MATRİS   STREAM İLE GÜNCEL   DEĞİŞİM
+
+    1    1079732 ◦       1079732 ◦           
+    2    1630317 ◦       1630317 ◦           
+    3    1077363         3542                ● YENİ
+    4    1570044         1500816             ● YENİ
+    5    138431          331708              ● YENİ
+    6    234966          1077363             ▼ 3 sıra düştü
+    7    323715          1570044             ▼ 3 sıra düştü
+    8    392049          138431              ▼ 3 sıra düştü
+    9    414306          234966              ▼ 3 sıra düştü
+   10    616210          323715              ▼ 3 sıra düştü
+
+   10 önerinin 3 tanesi yeni, 8 sıra statik matristen farklı
+   son micro-batch: +18,950 çift, 1,504 ürünün top-20 listesi yeniden hesaplandı
+------------------------------------------------------------------------
+
+   OTTO  ·  statik matris  →  stream ile güncellenen matris
+
+   Oturum 11108613   ·   geçmişi sabit: 2 olay, 2 ürün   (◦ = oturumun kendi ürünü)
+   10 öneri: recs.recommend listesinin ilk 10 ürünü
+   Bu oturum, yenilenen matris önerilerini değiştirdiği için seçildi (örnek amaçlı)
+
+   simüle saat 01:10 / 03:00   ·   matris güncellemesi #5
+   Kafka'dan gelen olay: 7,505 / 12,849
+
+    #    STATİK MATRİS   STREAM İLE GÜNCEL   DEĞİŞİM
+
+    1    1079732 ◦       1079732 ◦           
+    2    1630317 ◦       1630317 ◦           
+    3    1077363         3542                ● YENİ
+    4    1570044         1500816             ● YENİ
+    5    138431          331708              ● YENİ
+    6    234966          1077363             ▼ 3 sıra düştü
+    7    323715          1570044             ▼ 3 sıra düştü
+    8    392049          138431              ▼ 3 sıra düştü
+    9    414306          234966              ▼ 3 sıra düştü
+   10    616210          323715              ▼ 3 sıra düştü
+
+   10 önerinin 3 tanesi yeni, 8 sıra statik matristen farklı
+   son micro-batch: +25,204 çift, 1,626 ürünün top-20 listesi yeniden hesaplandı
+------------------------------------------------------------------------
+
+   OTTO  ·  statik matris  →  stream ile güncellenen matris
+
+   Oturum 11108613   ·   geçmişi sabit: 2 olay, 2 ürün   (◦ = oturumun kendi ürünü)
+   10 öneri: recs.recommend listesinin ilk 10 ürünü
+   Bu oturum, yenilenen matris önerilerini değiştirdiği için seçildi (örnek amaçlı)
+
+   simüle saat 01:26 / 03:00   ·   matris güncellemesi #6
+   Kafka'dan gelen olay: 8,676 / 12,849
+
+    #    STATİK MATRİS   STREAM İLE GÜNCEL   DEĞİŞİM
+
+    1    1079732 ◦       1079732 ◦           
+    2    1630317 ◦       1630317 ◦           
+    3    1077363         3542                ● YENİ
+    4    1570044         1500816             ● YENİ
+    5    138431          331708              ● YENİ
+    6    234966          1077363             ▼ 3 sıra düştü
+    7    323715          1570044             ▼ 3 sıra düştü
+    8    392049          138431              ▼ 3 sıra düştü
+    9    414306          234966              ▼ 3 sıra düştü
+   10    616210          323715              ▼ 3 sıra düştü
+
+   10 önerinin 3 tanesi yeni, 8 sıra statik matristen farklı
+   son micro-batch: +24,862 çift, 1,570 ürünün top-20 listesi yeniden hesaplandı
+------------------------------------------------------------------------
+
+   OTTO  ·  statik matris  →  stream ile güncellenen matris
+
+   Oturum 11108613   ·   geçmişi sabit: 2 olay, 2 ürün   (◦ = oturumun kendi ürünü)
+   10 öneri: recs.recommend listesinin ilk 10 ürünü
+   Bu oturum, yenilenen matris önerilerini değiştirdiği için seçildi (örnek amaçlı)
+
+   simüle saat 01:40 / 03:00   ·   matris güncellemesi #7
+   Kafka'dan gelen olay: 9,586 / 12,849
+
+    #    STATİK MATRİS   STREAM İLE GÜNCEL   DEĞİŞİM
+
+    1    1079732 ◦       1079732 ◦           
+    2    1630317 ◦       1630317 ◦           
+    3    1077363         3542                ● YENİ
+    4    1570044         1500816             ● YENİ
+    5    138431          331708              ● YENİ
+    6    234966          1077363             ▼ 3 sıra düştü
+    7    323715          1570044             ▼ 3 sıra düştü
+    8    392049          138431              ▼ 3 sıra düştü
+    9    414306          234966              ▼ 3 sıra düştü
+   10    616210          323715              ▼ 3 sıra düştü
+
+   10 önerinin 3 tanesi yeni, 8 sıra statik matristen farklı
+   son micro-batch: +18,346 çift, 1,197 ürünün top-20 listesi yeniden hesaplandı
+------------------------------------------------------------------------
+
+   OTTO  ·  statik matris  →  stream ile güncellenen matris
+
+   Oturum 11108613   ·   geçmişi sabit: 2 olay, 2 ürün   (◦ = oturumun kendi ürünü)
+   10 öneri: recs.recommend listesinin ilk 10 ürünü
+   Bu oturum, yenilenen matris önerilerini değiştirdiği için seçildi (örnek amaçlı)
+
+   simüle saat 01:55 / 03:00   ·   matris güncellemesi #8
+   Kafka'dan gelen olay: 10,371 / 12,849
+
+    #    STATİK MATRİS   STREAM İLE GÜNCEL   DEĞİŞİM
+
+    1    1079732 ◦       1079732 ◦           
+    2    1630317 ◦       1630317 ◦           
+    3    1077363         3542                ● YENİ
+    4    1570044         1500816             ● YENİ
+    5    138431          331708              ● YENİ
+    6    234966          1077363             ▼ 3 sıra düştü
+    7    323715          1570044             ▼ 3 sıra düştü
+    8    392049          138431              ▼ 3 sıra düştü
+    9    414306          234966              ▼ 3 sıra düştü
+   10    616210          323715              ▼ 3 sıra düştü
+
+   10 önerinin 3 tanesi yeni, 8 sıra statik matristen farklı
+   son micro-batch: +13,872 çift, 1,098 ürünün top-20 listesi yeniden hesaplandı
+------------------------------------------------------------------------
+
+   OTTO  ·  statik matris  →  stream ile güncellenen matris
+
+   Oturum 11108613   ·   geçmişi sabit: 2 olay, 2 ürün   (◦ = oturumun kendi ürünü)
+   10 öneri: recs.recommend listesinin ilk 10 ürünü
+   Bu oturum, yenilenen matris önerilerini değiştirdiği için seçildi (örnek amaçlı)
+
+   simüle saat 02:09 / 03:00   ·   matris güncellemesi #9
+   Kafka'dan gelen olay: 11,020 / 12,849
+
+    #    STATİK MATRİS   STREAM İLE GÜNCEL   DEĞİŞİM
+
+    1    1079732 ◦       1079732 ◦           
+    2    1630317 ◦       1630317 ◦           
+    3    1077363         3542                ● YENİ
+    4    1570044         1500816             ● YENİ
+    5    138431          331708              ● YENİ
+    6    234966          1077363             ▼ 3 sıra düştü
+    7    323715          1570044             ▼ 3 sıra düştü
+    8    392049          138431              ▼ 3 sıra düştü
+    9    414306          234966              ▼ 3 sıra düştü
+   10    616210          323715              ▼ 3 sıra düştü
+
+   10 önerinin 3 tanesi yeni, 8 sıra statik matristen farklı
+   son micro-batch: +11,836 çift, 902 ürünün top-20 listesi yeniden hesaplandı
+------------------------------------------------------------------------
+
+   OTTO  ·  statik matris  →  stream ile güncellenen matris
+
+   Oturum 11108613   ·   geçmişi sabit: 2 olay, 2 ürün   (◦ = oturumun kendi ürünü)
+   10 öneri: recs.recommend listesinin ilk 10 ürünü
+   Bu oturum, yenilenen matris önerilerini değiştirdiği için seçildi (örnek amaçlı)
+
+   simüle saat 02:25 / 03:00   ·   matris güncellemesi #10
+   Kafka'dan gelen olay: 11,747 / 12,849
+
+    #    STATİK MATRİS   STREAM İLE GÜNCEL   DEĞİŞİM
+
+    1    1079732 ◦       1079732 ◦           
+    2    1630317 ◦       1630317 ◦           
+    3    1077363         3542                ● YENİ
+    4    1570044         1500816             ● YENİ
+    5    138431          331708              ● YENİ
+    6    234966          1077363             ▼ 3 sıra düştü
+    7    323715          1570044             ▼ 3 sıra düştü
+    8    392049          138431              ▼ 3 sıra düştü
+    9    414306          234966              ▼ 3 sıra düştü
+   10    616210          323715              ▼ 3 sıra düştü
+
+   10 önerinin 3 tanesi yeni, 8 sıra statik matristen farklı
+   son micro-batch: +9,504 çift, 792 ürünün top-20 listesi yeniden hesaplandı
+------------------------------------------------------------------------
+
+   OTTO  ·  statik matris  →  stream ile güncellenen matris
+
+   Oturum 11108613   ·   geçmişi sabit: 2 olay, 2 ürün   (◦ = oturumun kendi ürünü)
+   10 öneri: recs.recommend listesinin ilk 10 ürünü
+   Bu oturum, yenilenen matris önerilerini değiştirdiği için seçildi (örnek amaçlı)
+
+   simüle saat 02:40 / 03:00   ·   matris güncellemesi #11
+   Kafka'dan gelen olay: 12,248 / 12,849
+
+    #    STATİK MATRİS   STREAM İLE GÜNCEL   DEĞİŞİM
+
+    1    1079732 ◦       1079732 ◦           
+    2    1630317 ◦       1630317 ◦           
+    3    1077363         3542                ● YENİ
+    4    1570044         1500816             ● YENİ
+    5    138431          331708              ● YENİ
+    6    234966          1077363             ▼ 3 sıra düştü
+    7    323715          1570044             ▼ 3 sıra düştü
+    8    392049          138431              ▼ 3 sıra düştü
+    9    414306          234966              ▼ 3 sıra düştü
+   10    616210          323715              ▼ 3 sıra düştü
+
+   10 önerinin 3 tanesi yeni, 8 sıra statik matristen farklı
+   son micro-batch: +11,560 çift, 753 ürünün top-20 listesi yeniden hesaplandı
+------------------------------------------------------------------------
+
+   OTTO  ·  statik matris  →  stream ile güncellenen matris
+
+   Oturum 11108613   ·   geçmişi sabit: 2 olay, 2 ürün   (◦ = oturumun kendi ürünü)
+   10 öneri: recs.recommend listesinin ilk 10 ürünü
+   Bu oturum, yenilenen matris önerilerini değiştirdiği için seçildi (örnek amaçlı)
+
+   simüle saat 02:55 / 03:00   ·   matris güncellemesi #12
+   Kafka'dan gelen olay: 12,716 / 12,849
+
+    #    STATİK MATRİS   STREAM İLE GÜNCEL   DEĞİŞİM
+
+    1    1079732 ◦       1079732 ◦           
+    2    1630317 ◦       1630317 ◦           
+    3    1077363         3542                ● YENİ
+    4    1570044         1500816             ● YENİ
+    5    138431          331708              ● YENİ
+    6    234966          1077363             ▼ 3 sıra düştü
+    7    323715          1570044             ▼ 3 sıra düştü
+    8    392049          138431              ▼ 3 sıra düştü
+    9    414306          234966              ▼ 3 sıra düştü
+   10    616210          323715              ▼ 3 sıra düştü
+
+   10 önerinin 3 tanesi yeni, 8 sıra statik matristen farklı
+   son micro-batch: +6,942 çift, 552 ürünün top-20 listesi yeniden hesaplandı
+------------------------------------------------------------------------
+
+   OTTO  ·  statik matris  →  stream ile güncellenen matris
+
+   Oturum 11108613   ·   geçmişi sabit: 2 olay, 2 ürün   (◦ = oturumun kendi ürünü)
+   10 öneri: recs.recommend listesinin ilk 10 ürünü
+   Bu oturum, yenilenen matris önerilerini değiştirdiği için seçildi (örnek amaçlı)
+
+   simüle saat 02:59 / 03:00   ·   matris güncellemesi #13
+   Kafka'dan gelen olay: 12,849 / 12,849
+
+    #    STATİK MATRİS   STREAM İLE GÜNCEL   DEĞİŞİM
+
+    1    1079732 ◦       1079732 ◦           
+    2    1630317 ◦       1630317 ◦           
+    3    1077363         3542                ● YENİ
+    4    1570044         1500816             ● YENİ
+    5    138431          331708              ● YENİ
+    6    234966          1077363             ▼ 3 sıra düştü
+    7    323715          1570044             ▼ 3 sıra düştü
+    8    392049          138431              ▼ 3 sıra düştü
+    9    414306          234966              ▼ 3 sıra düştü
+   10    616210          323715              ▼ 3 sıra düştü
+
+   10 önerinin 3 tanesi yeni, 8 sıra statik matristen farklı
+   son micro-batch: +5,412 çift, 429 ürünün top-20 listesi yeniden hesaplandı
+------------------------------------------------------------------------
+
+   OTTO  ·  statik matris  →  stream ile güncellenen matris
+
+   Oturum 11108613   ·   geçmişi sabit: 2 olay, 2 ürün   (◦ = oturumun kendi ürünü)
+   10 öneri: recs.recommend listesinin ilk 10 ürünü
+   Bu oturum, yenilenen matris önerilerini değiştirdiği için seçildi (örnek amaçlı)
+
+   simüle saat 02:59 / 03:00   ·   matris güncellemesi #13
+   Kafka'dan gelen olay: 12,849 / 12,849
+
+    #    STATİK MATRİS   STREAM İLE GÜNCEL   DEĞİŞİM
+
+    1    1079732 ◦       1079732 ◦           
+    2    1630317 ◦       1630317 ◦           
+    3    1077363         3542                ● YENİ
+    4    1570044         1500816             ● YENİ
+    5    138431          331708              ● YENİ
+    6    234966          1077363             ▼ 3 sıra düştü
+    7    323715          1570044             ▼ 3 sıra düştü
+    8    392049          138431              ▼ 3 sıra düştü
+    9    414306          234966              ▼ 3 sıra düştü
+   10    616210          323715              ▼ 3 sıra düştü
+
+   10 önerinin 3 tanesi yeni, 8 sıra statik matristen farklı
+   Akış bitti: 12,849 olay, 13 micro-batch, 175,464 çift; öneri en son #4. güncellemede değişti
+   Not: tek oturumluk örnek; genel etki için Recall@20 sonuçlarına bakınız.
+   temizlendi: Kafka topic demo_rec_1797463122 ve geçici dosyalar silindi
