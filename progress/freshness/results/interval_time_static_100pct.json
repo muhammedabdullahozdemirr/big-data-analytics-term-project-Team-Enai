@@ -1,0 +1,51 @@
+{
+ "what": "compute time of one update policy for the count matrix: initial build plus one incremental top-20 refresh per snapshot",
+ "variant": "static",
+ "interval_s": 0,
+ "n_snapshots": 1,
+ "updates": 0,
+ "matrix_sample": "session % 100 < 100",
+ "base": "base_counts_100pct.parquet",
+ "prepare": "first snapshot: reads the base counts and ranks the initial top-20; for non-static policies it also stages the test-week pairs per snapshot",
+ "incremental": "time between two snapshots of snapgen.iter_snapshots: reads the interval's pairs, updates cumulative counts, re-ranks only items with new pairs",
+ "machine": "macOS-27.2-arm64-arm-64bit",
+ "cpu_count": 10,
+ "polars": "2.0.0",
+ "polars_threads": 10,
+ "passes": 3,
+ "measurement": {
+  "power": {
+   "source": "AC Power",
+   "low_power_mode": false
+  },
+  "decisions": [],
+  "busy_at_start": [],
+  "started_while_busy": false,
+  "loadavg_start": [
+   2.41064453125,
+   5.43310546875,
+   5.57666015625
+  ],
+  "loadavg_end": [
+   6.8681640625,
+   6.13330078125,
+   5.82568359375
+  ],
+  "power_end": {
+   "source": "AC Power",
+   "low_power_mode": false
+  }
+ },
+ "prepare_s": [
+  19.16,
+  19.22,
+  19.61
+ ],
+ "prepare_median_s": 19.22,
+ "incremental_summary": {
+  "steps": 0,
+  "sum_s": 0.0
+ },
+ "total_compute_s": 19.22,
+ "incremental_per_step": []
+}

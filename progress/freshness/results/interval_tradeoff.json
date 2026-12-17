@@ -1,0 +1,381 @@
+{
+ "what": "cost and benefit of the update interval for the count matrix: static, daily, hourly and 15-minute snapshots",
+ "metric": "official OTTO evaluator, weighted Recall@20 (0.1 clicks + 0.3 carts + 0.6 orders), all test sessions; day = (prediction time - start of test week) // 86400",
+ "leakage_rule": "a session predicted at time t uses the newest snapshot with T_k <= t, and the newest pair in that snapshot is older than t; checked for every prediction",
+ "matrix_sample": "session % 100 < 100",
+ "pair_rule": "sliding",
+ "eval_sessions": 1783737,
+ "timing_note": "initial_build_s for non-static policies also stages the test-week pairs per snapshot; total_compute_s = initial_build_s + sum of incremental refreshes; Recall runs are not timed",
+ "decisions": [
+  "Recall@20 of static, daily and hourly was not re-run: taken from the existing 100% results (full_*_100pct.json, same code and data, deterministic); only the 15-minute variant was newly evaluated",
+  "full data (100%) was used for every variant; no fallback to 20% was needed (peak RSS of the 15-minute run 5.48 GiB, swap did not grow)",
+  "timing: 3 passes per variant, run alone after the Recall run finished; per-update time is the median over the passes, then the median over the updates",
+  "Supabase containers were stopped before the measurements (owner's instruction)"
+ ],
+ "variants": [
+  {
+   "variant": "static",
+   "interval_s": 0,
+   "updates": 0,
+   "recall_source": "full_static_100pct.json",
+   "recall20": {
+    "clicks": 0.50034,
+    "carts": 0.39004,
+    "orders": 0.5827,
+    "total": 0.51667
+   },
+   "gain_vs_static": 0.0,
+   "by_day": {
+    "0": {
+     "clicks": 0.49887,
+     "carts": 0.39163,
+     "orders": 0.57865,
+     "total": 0.51456
+    },
+    "1": {
+     "clicks": 0.50593,
+     "carts": 0.40283,
+     "orders": 0.58368,
+     "total": 0.52165
+    },
+    "2": {
+     "clicks": 0.50503,
+     "carts": 0.40083,
+     "orders": 0.58258,
+     "total": 0.5203
+    },
+    "3": {
+     "clicks": 0.50455,
+     "carts": 0.39339,
+     "orders": 0.59796,
+     "total": 0.52725
+    },
+    "4": {
+     "clicks": 0.49834,
+     "carts": 0.38318,
+     "orders": 0.58866,
+     "total": 0.51799
+    },
+    "5": {
+     "clicks": 0.49716,
+     "carts": 0.37867,
+     "orders": 0.5809,
+     "total": 0.51186
+    },
+    "6": {
+     "clicks": 0.49421,
+     "carts": 0.38283,
+     "orders": 0.57363,
+     "total": 0.50845
+    }
+   },
+   "gain_vs_static_by_day": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0
+   },
+   "leakage_check": {
+    "sessions_checked": 1783737,
+    "violations": 0,
+    "min_margin_s": 1
+   },
+   "mean_staleness_s": 324762.6,
+   "mean_staleness_note": "matrix never updated: mean of (prediction time - start of test week) over the test sessions",
+   "timing": {
+    "measured": true,
+    "source": "results/interval_time_static_100pct.json",
+    "passes": 3,
+    "initial_build_s": 19.22,
+    "incremental_refresh_median_s": null,
+    "incremental_refresh_p95_s": null,
+    "incremental_refresh_max_s": null,
+    "incremental_refresh_sum_s": 0.0,
+    "total_compute_s": 19.22,
+    "median_touched_items": null,
+    "power": {
+     "source": "AC Power",
+     "low_power_mode": false
+    },
+    "started_while_busy": false,
+    "decisions": []
+   }
+  },
+  {
+   "variant": "daily",
+   "interval_s": 86400,
+   "updates": 6,
+   "recall_source": "full_daily_100pct.json",
+   "recall20": {
+    "clicks": 0.5033,
+    "carts": 0.39122,
+    "orders": 0.58345,
+    "total": 0.51776
+   },
+   "gain_vs_static": 0.00109,
+   "by_day": {
+    "0": {
+     "clicks": 0.49887,
+     "carts": 0.39163,
+     "orders": 0.57865,
+     "total": 0.51456
+    },
+    "1": {
+     "clicks": 0.50664,
+     "carts": 0.40316,
+     "orders": 0.58385,
+     "total": 0.52192
+    },
+    "2": {
+     "clicks": 0.5067,
+     "carts": 0.40148,
+     "orders": 0.58309,
+     "total": 0.52097
+    },
+    "3": {
+     "clicks": 0.50662,
+     "carts": 0.39453,
+     "orders": 0.59861,
+     "total": 0.52819
+    },
+    "4": {
+     "clicks": 0.50175,
+     "carts": 0.38451,
+     "orders": 0.58963,
+     "total": 0.51931
+    },
+    "5": {
+     "clicks": 0.5011,
+     "carts": 0.3808,
+     "orders": 0.58221,
+     "total": 0.51367
+    },
+    "6": {
+     "clicks": 0.5018,
+     "carts": 0.38509,
+     "orders": 0.57495,
+     "total": 0.51068
+    }
+   },
+   "gain_vs_static_by_day": {
+    "0": 0.0,
+    "1": 0.00027,
+    "2": 0.00067,
+    "3": 0.00094,
+    "4": 0.00132,
+    "5": 0.00181,
+    "6": 0.00223
+   },
+   "leakage_check": {
+    "sessions_checked": 1783737,
+    "violations": 0,
+    "min_margin_s": 1
+   },
+   "mean_staleness_s": 43200.0,
+   "mean_staleness_note": "interval / 2 (derived, not measured)",
+   "timing": {
+    "measured": true,
+    "source": "results/interval_time_daily_100pct.json",
+    "passes": 3,
+    "initial_build_s": 53.05,
+    "incremental_refresh_median_s": 3.4726999999999997,
+    "incremental_refresh_p95_s": 4.5241,
+    "incremental_refresh_max_s": 5.3051,
+    "incremental_refresh_sum_s": 21.8,
+    "total_compute_s": 74.85,
+    "median_touched_items": 420166.0,
+    "power": {
+     "source": "AC Power",
+     "low_power_mode": false
+    },
+    "started_while_busy": false,
+    "decisions": []
+   }
+  },
+  {
+   "variant": "hourly",
+   "interval_s": 3600,
+   "updates": 167,
+   "recall_source": "full_hourly_100pct.json",
+   "recall20": {
+    "clicks": 0.50446,
+    "carts": 0.39164,
+    "orders": 0.5838,
+    "total": 0.51822
+   },
+   "gain_vs_static": 0.00155,
+   "by_day": {
+    "0": {
+     "clicks": 0.49933,
+     "carts": 0.39174,
+     "orders": 0.57867,
+     "total": 0.51466
+    },
+    "1": {
+     "clicks": 0.50763,
+     "carts": 0.40345,
+     "orders": 0.58418,
+     "total": 0.52231
+    },
+    "2": {
+     "clicks": 0.50795,
+     "carts": 0.40229,
+     "orders": 0.58366,
+     "total": 0.52168
+    },
+    "3": {
+     "clicks": 0.50824,
+     "carts": 0.39494,
+     "orders": 0.59899,
+     "total": 0.5287
+    },
+    "4": {
+     "clicks": 0.50261,
+     "carts": 0.3849,
+     "orders": 0.58997,
+     "total": 0.51971
+    },
+    "5": {
+     "clicks": 0.50287,
+     "carts": 0.38109,
+     "orders": 0.58243,
+     "total": 0.51407
+    },
+    "6": {
+     "clicks": 0.50301,
+     "carts": 0.38566,
+     "orders": 0.57551,
+     "total": 0.51131
+    }
+   },
+   "gain_vs_static_by_day": {
+    "0": 0.0001,
+    "1": 0.00066,
+    "2": 0.00138,
+    "3": 0.00145,
+    "4": 0.00172,
+    "5": 0.00221,
+    "6": 0.00286
+   },
+   "leakage_check": {
+    "sessions_checked": 1783737,
+    "violations": 0,
+    "min_margin_s": 1
+   },
+   "mean_staleness_s": 1800.0,
+   "mean_staleness_note": "interval / 2 (derived, not measured)",
+   "timing": {
+    "measured": true,
+    "source": "results/interval_time_hourly_100pct.json",
+    "passes": 3,
+    "initial_build_s": 56.16,
+    "incremental_refresh_median_s": 1.6021,
+    "incremental_refresh_p95_s": 4.7871,
+    "incremental_refresh_max_s": 5.9362,
+    "incremental_refresh_sum_s": 321.25,
+    "total_compute_s": 377.41,
+    "median_touched_items": 65073,
+    "power": {
+     "source": "AC Power",
+     "low_power_mode": false
+    },
+    "started_while_busy": false,
+    "decisions": []
+   }
+  },
+  {
+   "variant": "15min",
+   "interval_s": 900,
+   "updates": 671,
+   "recall_source": "results/full_15min_100pct.json",
+   "recall20": {
+    "clicks": 0.50464,
+    "carts": 0.39173,
+    "orders": 0.58402,
+    "total": 0.5184
+   },
+   "gain_vs_static": 0.00173,
+   "by_day": {
+    "0": {
+     "clicks": 0.49939,
+     "carts": 0.39178,
+     "orders": 0.57876,
+     "total": 0.51473
+    },
+    "1": {
+     "clicks": 0.50796,
+     "carts": 0.40353,
+     "orders": 0.58445,
+     "total": 0.52252
+    },
+    "2": {
+     "clicks": 0.50808,
+     "carts": 0.40239,
+     "orders": 0.5839,
+     "total": 0.52187
+    },
+    "3": {
+     "clicks": 0.50835,
+     "carts": 0.39507,
+     "orders": 0.59924,
+     "total": 0.5289
+    },
+    "4": {
+     "clicks": 0.50269,
+     "carts": 0.38498,
+     "orders": 0.59017,
+     "total": 0.51986
+    },
+    "5": {
+     "clicks": 0.50324,
+     "carts": 0.38115,
+     "orders": 0.5827,
+     "total": 0.51429
+    },
+    "6": {
+     "clicks": 0.50314,
+     "carts": 0.38578,
+     "orders": 0.57573,
+     "total": 0.51149
+    }
+   },
+   "gain_vs_static_by_day": {
+    "0": 0.00017,
+    "1": 0.00087,
+    "2": 0.00157,
+    "3": 0.00165,
+    "4": 0.00187,
+    "5": 0.00243,
+    "6": 0.00304
+   },
+   "leakage_check": {
+    "sessions_checked": 1783737,
+    "violations": 0,
+    "min_margin_s": 1
+   },
+   "mean_staleness_s": 450.0,
+   "mean_staleness_note": "interval / 2 (derived, not measured)",
+   "timing": {
+    "measured": true,
+    "source": "results/interval_time_15min_100pct.json",
+    "passes": 3,
+    "initial_build_s": 97.76,
+    "incremental_refresh_median_s": 1.3489,
+    "incremental_refresh_p95_s": 2.9459,
+    "incremental_refresh_max_s": 3.7161,
+    "incremental_refresh_sum_s": 1020.85,
+    "total_compute_s": 1118.61,
+    "median_touched_items": 27341,
+    "power": {
+     "source": "AC Power",
+     "low_power_mode": false
+    },
+    "started_while_busy": false,
+    "decisions": []
+   }
+  }
+ ]
+}

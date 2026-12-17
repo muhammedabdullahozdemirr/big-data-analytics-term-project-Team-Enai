@@ -1,0 +1,128 @@
+{
+ "what": "compute time of one update policy for the count matrix: initial build plus one incremental top-20 refresh per snapshot",
+ "variant": "daily",
+ "interval_s": 86400,
+ "n_snapshots": 7,
+ "updates": 6,
+ "matrix_sample": "session % 100 < 100",
+ "base": "base_counts_100pct.parquet",
+ "prepare": "first snapshot: reads the base counts and ranks the initial top-20; for non-static policies it also stages the test-week pairs per snapshot",
+ "incremental": "time between two snapshots of snapgen.iter_snapshots: reads the interval's pairs, updates cumulative counts, re-ranks only items with new pairs",
+ "machine": "macOS-27.2-arm64-arm-64bit",
+ "cpu_count": 10,
+ "polars": "2.0.0",
+ "polars_threads": 10,
+ "passes": 3,
+ "measurement": {
+  "power": {
+   "source": "AC Power",
+   "low_power_mode": false
+  },
+  "decisions": [],
+  "busy_at_start": [],
+  "started_while_busy": false,
+  "loadavg_start": [
+   6.8681640625,
+   6.13330078125,
+   5.82568359375
+  ],
+  "loadavg_end": [
+   9.78564453125,
+   7.96484375,
+   6.68994140625
+  ],
+  "power_end": {
+   "source": "AC Power",
+   "low_power_mode": false
+  }
+ },
+ "prepare_s": [
+  53.72,
+  53.05,
+  53.03
+ ],
+ "prepare_median_s": 53.05,
+ "incremental_summary": {
+  "steps": 6,
+  "median_s": 3.4726999999999997,
+  "p95_s": 4.5241,
+  "max_s": 5.3051,
+  "sum_s": 21.8,
+  "median_touched_items": 420166.0
+ },
+ "total_compute_s": 74.85,
+ "incremental_per_step": [
+  {
+   "k": 1,
+   "t_k": 1661205600,
+   "touched_items": 390890,
+   "new_raw_pairs": 28338032,
+   "t_median_s": 2.0769,
+   "t_s": [
+    2.0798,
+    2.0531,
+    2.0769
+   ]
+  },
+  {
+   "k": 2,
+   "t_k": 1661292000,
+   "touched_items": 419797,
+   "new_raw_pairs": 32087672,
+   "t_median_s": 2.9499,
+   "t_s": [
+    2.9686,
+    2.9499,
+    2.9285
+   ]
+  },
+  {
+   "k": 3,
+   "t_k": 1661378400,
+   "touched_items": 420535,
+   "new_raw_pairs": 32182046,
+   "t_median_s": 3.299,
+   "t_s": [
+    3.3366,
+    3.2856,
+    3.299
+   ]
+  },
+  {
+   "k": 4,
+   "t_k": 1661464800,
+   "touched_items": 413154,
+   "new_raw_pairs": 31584758,
+   "t_median_s": 3.6464,
+   "t_s": [
+    3.6842,
+    3.6464,
+    3.6456
+   ]
+  },
+  {
+   "k": 5,
+   "t_k": 1661551200,
+   "touched_items": 429932,
+   "new_raw_pairs": 34956852,
+   "t_median_s": 4.5241,
+   "t_s": [
+    4.5529,
+    4.516,
+    4.5241
+   ]
+  },
+  {
+   "k": 6,
+   "t_k": 1661637600,
+   "touched_items": 455033,
+   "new_raw_pairs": 40780618,
+   "t_median_s": 5.3051,
+   "t_s": [
+    5.2613,
+    5.395,
+    5.3051
+   ]
+  }
+ ]
+}
