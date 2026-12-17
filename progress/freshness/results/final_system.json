@@ -1,0 +1,376 @@
+{
+ "what": "final system (type-specific matrices + hourly refresh) against its parts; weighted Recall@20 and per-type Recall@20, whole test week and by test day",
+ "metric": "official OTTO evaluator, Recall@20, total = 0.1 clicks + 0.3 carts + 0.6 orders; all 1,783,737 test sessions, matrices from 100% of local-train, sliding pair rule",
+ "computed": "nothing new is computed here; every number is read from the source JSON named in each system",
+ "eval_sessions": 1783737,
+ "figure_systems": [
+  "count_static",
+  "count_hourly",
+  "typed_static_sliding",
+  "final_typed_hourly"
+ ],
+ "systems": {
+  "count_static": {
+   "label": "Count matrix, static",
+   "source": "full_static_100pct.json",
+   "recall20": {
+    "clicks": 0.50034,
+    "carts": 0.39004,
+    "orders": 0.5827,
+    "total": 0.51667
+   },
+   "by_day": {
+    "0": {
+     "clicks": 0.49887,
+     "carts": 0.39163,
+     "orders": 0.57865,
+     "total": 0.51456
+    },
+    "1": {
+     "clicks": 0.50593,
+     "carts": 0.40283,
+     "orders": 0.58368,
+     "total": 0.52165
+    },
+    "2": {
+     "clicks": 0.50503,
+     "carts": 0.40083,
+     "orders": 0.58258,
+     "total": 0.5203
+    },
+    "3": {
+     "clicks": 0.50455,
+     "carts": 0.39339,
+     "orders": 0.59796,
+     "total": 0.52725
+    },
+    "4": {
+     "clicks": 0.49834,
+     "carts": 0.38318,
+     "orders": 0.58866,
+     "total": 0.51799
+    },
+    "5": {
+     "clicks": 0.49716,
+     "carts": 0.37867,
+     "orders": 0.5809,
+     "total": 0.51186
+    },
+    "6": {
+     "clicks": 0.49421,
+     "carts": 0.38283,
+     "orders": 0.57363,
+     "total": 0.50845
+    }
+   },
+   "leakage_check": {
+    "sessions_checked": 1783737,
+    "violations": 0,
+    "min_margin_s": 1
+   }
+  },
+  "count_hourly": {
+   "label": "Count matrix, hourly",
+   "source": "full_hourly_100pct.json",
+   "recall20": {
+    "clicks": 0.50446,
+    "carts": 0.39164,
+    "orders": 0.5838,
+    "total": 0.51822
+   },
+   "by_day": {
+    "0": {
+     "clicks": 0.49933,
+     "carts": 0.39174,
+     "orders": 0.57867,
+     "total": 0.51466
+    },
+    "1": {
+     "clicks": 0.50763,
+     "carts": 0.40345,
+     "orders": 0.58418,
+     "total": 0.52231
+    },
+    "2": {
+     "clicks": 0.50795,
+     "carts": 0.40229,
+     "orders": 0.58366,
+     "total": 0.52168
+    },
+    "3": {
+     "clicks": 0.50824,
+     "carts": 0.39494,
+     "orders": 0.59899,
+     "total": 0.5287
+    },
+    "4": {
+     "clicks": 0.50261,
+     "carts": 0.3849,
+     "orders": 0.58997,
+     "total": 0.51971
+    },
+    "5": {
+     "clicks": 0.50287,
+     "carts": 0.38109,
+     "orders": 0.58243,
+     "total": 0.51407
+    },
+    "6": {
+     "clicks": 0.50301,
+     "carts": 0.38566,
+     "orders": 0.57551,
+     "total": 0.51131
+    }
+   },
+   "leakage_check": {
+    "sessions_checked": 1783737,
+    "violations": 0,
+    "min_margin_s": 1
+   }
+  },
+  "typed_static_sliding": {
+   "label": "Typed matrices, static",
+   "source": "final_typed_hourly_100pct.json (static)",
+   "recall20": {
+    "clicks": 0.50058,
+    "carts": 0.3937,
+    "orders": 0.58583,
+    "total": 0.51967
+   },
+   "by_day": {
+    "0": {
+     "clicks": 0.49985,
+     "carts": 0.39493,
+     "orders": 0.58199,
+     "total": 0.51766
+    },
+    "1": {
+     "clicks": 0.50679,
+     "carts": 0.40669,
+     "orders": 0.58658,
+     "total": 0.52463
+    },
+    "2": {
+     "clicks": 0.50531,
+     "carts": 0.40472,
+     "orders": 0.58624,
+     "total": 0.52369
+    },
+    "3": {
+     "clicks": 0.50428,
+     "carts": 0.39692,
+     "orders": 0.60171,
+     "total": 0.53053
+    },
+    "4": {
+     "clicks": 0.49814,
+     "carts": 0.387,
+     "orders": 0.5913,
+     "total": 0.52069
+    },
+    "5": {
+     "clicks": 0.49729,
+     "carts": 0.38199,
+     "orders": 0.58349,
+     "total": 0.51442
+    },
+    "6": {
+     "clicks": 0.49414,
+     "carts": 0.38665,
+     "orders": 0.57674,
+     "total": 0.51145
+    }
+   },
+   "leakage_check": {
+    "sessions_checked": 3567474,
+    "violations": 0,
+    "min_margin_s": 1
+   },
+   "note": "sliding-rule matrices; same matrices as the final system, so this is the static baseline of the final system"
+  },
+  "typed_static_batch": {
+   "label": "Typed matrices, static (batch-rule cluster matrices)",
+   "source": "i11_typed_matrices_100pct.json (fixed_rule_beta_1)",
+   "recall20": {
+    "clicks": 0.50175,
+    "carts": 0.39363,
+    "orders": 0.58591,
+    "total": 0.51981
+   },
+   "by_day": {
+    "0": {
+     "clicks": 0.50166,
+     "carts": 0.39541,
+     "orders": 0.58208,
+     "total": 0.51804
+    },
+    "1": {
+     "clicks": 0.50855,
+     "carts": 0.40665,
+     "orders": 0.58716,
+     "total": 0.52514
+    },
+    "2": {
+     "clicks": 0.50584,
+     "carts": 0.40495,
+     "orders": 0.58696,
+     "total": 0.52424
+    },
+    "3": {
+     "clicks": 0.5058,
+     "carts": 0.3977,
+     "orders": 0.60117,
+     "total": 0.53059
+    },
+    "4": {
+     "clicks": 0.49913,
+     "carts": 0.38561,
+     "orders": 0.59066,
+     "total": 0.51999
+    },
+    "5": {
+     "clicks": 0.49828,
+     "carts": 0.38157,
+     "orders": 0.58374,
+     "total": 0.51454
+    },
+    "6": {
+     "clicks": 0.49488,
+     "carts": 0.3866,
+     "orders": 0.57674,
+     "total": 0.51151
+    }
+   },
+   "note": "batch-rule top-k from the cluster run; kept for reference, not the baseline of the final system"
+  },
+  "final_typed_hourly": {
+   "label": "Final: typed matrices, hourly",
+   "source": "final_typed_hourly_100pct.json (fresh)",
+   "recall20": {
+    "clicks": 0.50578,
+    "carts": 0.39547,
+    "orders": 0.58739,
+    "total": 0.52165
+   },
+   "by_day": {
+    "0": {
+     "clicks": 0.50033,
+     "carts": 0.39548,
+     "orders": 0.5824,
+     "total": 0.51812
+    },
+    "1": {
+     "clicks": 0.50864,
+     "carts": 0.40727,
+     "orders": 0.58759,
+     "total": 0.5256
+    },
+    "2": {
+     "clicks": 0.50882,
+     "carts": 0.40605,
+     "orders": 0.58737,
+     "total": 0.52512
+    },
+    "3": {
+     "clicks": 0.50938,
+     "carts": 0.3988,
+     "orders": 0.60326,
+     "total": 0.53254
+    },
+    "4": {
+     "clicks": 0.50358,
+     "carts": 0.38871,
+     "orders": 0.59306,
+     "total": 0.52281
+    },
+    "5": {
+     "clicks": 0.50489,
+     "carts": 0.38421,
+     "orders": 0.58493,
+     "total": 0.51671
+    },
+    "6": {
+     "clicks": 0.50501,
+     "carts": 0.39013,
+     "orders": 0.57973,
+     "total": 0.51538
+    }
+   },
+   "leakage_check": {
+    "sessions_checked": 3567474,
+    "violations": 0,
+    "min_margin_s": 1
+   }
+  }
+ },
+ "gains_of_final_system": {
+  "vs_typed_static_sliding": {
+   "recall20": {
+    "clicks": 0.0052,
+    "carts": 0.00177,
+    "orders": 0.00156,
+    "total": 0.00198
+   },
+   "by_day_total": {
+    "0": 0.00046,
+    "1": 0.00097,
+    "2": 0.00143,
+    "3": 0.00201,
+    "4": 0.00212,
+    "5": 0.00229,
+    "6": 0.00393
+   }
+  },
+  "vs_count_hourly": {
+   "recall20": {
+    "clicks": 0.00132,
+    "carts": 0.00383,
+    "orders": 0.00359,
+    "total": 0.00343
+   },
+   "by_day_total": {
+    "0": 0.00346,
+    "1": 0.00329,
+    "2": 0.00344,
+    "3": 0.00384,
+    "4": 0.0031,
+    "5": 0.00264,
+    "6": 0.00407
+   }
+  },
+  "vs_count_static": {
+   "recall20": {
+    "clicks": 0.00544,
+    "carts": 0.00543,
+    "orders": 0.00469,
+    "total": 0.00498
+   },
+   "by_day_total": {
+    "0": 0.00356,
+    "1": 0.00395,
+    "2": 0.00482,
+    "3": 0.00529,
+    "4": 0.00482,
+    "5": 0.00485,
+    "6": 0.00693
+   }
+  },
+  "vs_typed_static_batch": {
+   "recall20": {
+    "clicks": 0.00403,
+    "carts": 0.00184,
+    "orders": 0.00148,
+    "total": 0.00184
+   },
+   "by_day_total": {
+    "0": 8e-05,
+    "1": 0.00046,
+    "2": 0.00088,
+    "3": 0.00195,
+    "4": 0.00282,
+    "5": 0.00217,
+    "6": 0.00387
+   }
+  }
+ }
+}
