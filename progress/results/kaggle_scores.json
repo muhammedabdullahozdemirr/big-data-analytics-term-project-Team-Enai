@@ -13,6 +13,19 @@
       "private_score": 0.53417,
       "late_submission": true,
       "source": "kaggle competitions submissions -c otto-recommender-system --csv"
+    },
+    {
+      "name": "v2",
+      "file": "submission_v2.csv.zip",
+      "source_file": "~/data/otto/kaggle/submission_v2.csv",
+      "rows": 5015409,
+      "date_utc": "2026-12-24 11:47:45",
+      "description": "v2: + Deotte-style rules (history weighting, separate lists, buy2buy), hourly refresh, no ranker",
+      "status": "COMPLETE",
+      "public_score": 0.57342,
+      "private_score": 0.57325,
+      "late_submission": true,
+      "source": "kaggle competitions submissions -c otto-recommender-system --csv"
     }
   ]
 }
