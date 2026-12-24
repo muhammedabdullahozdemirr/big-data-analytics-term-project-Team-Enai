@@ -189,6 +189,53 @@ if GE:
     for l in GE["lines"]:
         if l["kind"] != "cpu_platform": byrun.setdefault((l["kind"], l.get("run")), []).append(l["timestamp"])
     for (kind, run), ts in sorted(byrun.items(), key=lambda x: str(x[0])): fact(SEC, f"{kind} lines for run {run}", len(ts), src)
+opt = lambda n: J(f"{R}/{n}.json") if os.path.exists(f"{R}/{n}.json") else None
+S4 = opt("scaling_4x")
+if S4:
+    SEC = "Worker scaling at 1x and 4x data (n2-standard-2, Ice Lake)"; src = "progress/results/scaling_4x.json"
+    for k, rs in S4["n2_standard_2"].items():
+        for r in rs:
+            if not r.get("compute_mean_s"): fact(SEC, f'{k}, {r["workers"]} workers', "not run", src); continue
+            sdv = "" if r["compute_std_s"] is None else f' ± {r["compute_std_s"]:.0f}'
+            fact(SEC, f'{k} data, {r["workers"]} workers ({r["source"]}, worker disk {r["worker_disk_gb"]} GB): compute s (n); speedup vs {r["base_workers"]} workers; efficiency; disk spill GB; peak worker RAM GiB; peak worker disk GiB; executors lost per run; $ per run',
+                 f'{r["compute_mean_s"]:.0f}{sdv} (n={r["n"]}); {r["speedup_vs_base"]}; {r["efficiency"]}; {r["disk_spill_gb"]}; {r["node_mem_peak_gib"]}; {r["node_disk_peak_gib"]}; {r["executors_lost_per_run"]}; {r["usd_per_run"]}', src)
+    for k, rs in S4["e1_e2_standard_2"].items():
+        for r in rs: fact(SEC, f'E1 (e2-standard-2, different hardware), {r["pct"]}% of 1x data, {r["workers"]} workers: compute s (n); speedup vs 2 workers; efficiency', f'{r["compute_mean_s"]:.0f} ± {r["compute_std_s"] or 0:.0f} (n={r["n"]}); {r["speedup_vs_base"]}; {r["efficiency"]}', src)
+    for k, v in S4["other_4_worker_runs"].items():
+        if v: fact(SEC, f"other 4-worker run group, not used for efficiency: {k}: compute s (n)", f'{v["compute_mean_s"]} (n={v["n"]})', src)
+    for k, v in S4["notes"].items(): fact(SEC, f"note: {k}", v, src)
+HS = opt("highmem_single")
+if HS:
+    SEC = "One larger machine vs cluster at 4x data"; src = "progress/results/highmem_single.json"
+    for r in HS["rows"]:
+        sdv = "" if r["compute_std_s"] is None else f' ± {r["compute_std_s"]:.0f}'
+        fact(SEC, f'{r["config"]} [{r["source"]}]: compute s (n); disk spill GB; shuffle GB; peak node RAM GiB / total; peak node disk GiB; executors lost per run; $ per hour; $ per run; executor setting; driver',
+             f'{r["compute_mean_s"]:.0f}{sdv} (n={r["n"]}); {r["disk_spill_gb"]}; {r["shuffle_gb"]}; {r["node_mem_peak_gib"]} / {r["node_mem_total_gib"]}; {r["node_disk_peak_gib"]}; {r["executors_lost_per_run"]}; {r["usd_per_h"]}; {r["usd_per_run"]}; {r["executor_setting"]}; {r["driver"]}', src)
+    for k, v in HS["notes"].items(): fact(SEC, f"note: {k}", v, src)
+FI = opt("fault_injection")
+if FI:
+    SEC = "Fault injection (1x data, 4 x n2-standard-2)"; src = "progress/results/fault_injection.json"
+    b = FI["base"]; fact(SEC, "undisturbed base run on the same cluster: total s; compute s; task ends; executors removed", f'{b["total_s"]}; {b["compute_s"]}; {b["task_ends"]}; {len(b["executors_removed"])}', src)
+    for key in ("executor_kill", "vm_stop"):
+        f = FI[key]
+        fact(SEC, f'{key} ({f["kind"]}, target {f["target"]}): job finished; fingerprint equal to base; total s; compute s; compute lost vs same-cluster base s; vs E6 1x s', f'{f["job_finished"]}; {f["fingerprint_equal_to_base"]}; {f["total_s"]}; {f["compute_s"]}; {f["compute_lost_vs_same_cluster_base_s"]}; {f["compute_lost_vs_e6_1x_s"]}', src)
+        fact(SEC, f"{key}: injection s after job start; pair stage window s; inside pair stage", f'{f["injection_s_after_job_start"]}; {f["pair_stage_window_s_after_job_start"]}; {f["injection_inside_pair_stage"]}', src)
+        fact(SEC, f"{key}: task ends; tasks not successful; resubmitted stage attempts; tasks in resubmitted attempts", f'{f["task_ends"]}; {f["tasks_not_successful"]}; {f["resubmitted_stage_attempts"]}; {f["tasks_in_resubmitted_attempts"]}', src)
+        fact(SEC, f"{key}: executors removed (id, s after job start, reason)", "; ".join(f'{x["executor"]} @ {x["s_after_job_start"]} s: {x["reason"][:70]}' for x in f["executors_removed"]), src)
+        for w in ("hdfs_during_job", "hdfs_after_job"): fact(SEC, f"{key}: {w}", json.dumps(f[w]), src)
+        if f["slowest_task_s_by_stage"]: fact(SEC, f"{key}: stages with a task over 40 s (stage: slowest task s)", json.dumps(f["slowest_task_s_by_stage"]), src)
+    fact(SEC, "HDFS before injection", json.dumps(FI["hdfs_before_injection"])[:300], src)
+    if FI["missed_first_kill_attempt"]: fact(SEC, "first kill attempt (missed, undisturbed): total s", f'{FI["missed_first_kill_attempt"]["total_s"]} ({FI["missed_first_kill_attempt"]["note"]})', src)
+    fact(SEC, "cluster deletion check", json.dumps(FI["cluster_deletion"]), src)
+    for k, v in FI["notes"].items(): fact(SEC, f"note: {k}", v, src)
+PJ = opt("projection")
+if PJ:
+    SEC = "Projection to 13x data (projeksiyon, ölçüm değil)"; src = "progress/results/projection.json"
+    for k, v in PJ["time"].items():
+        fact(SEC, f"{k}: measured points (scale: compute s)", "; ".join(f'{p["scale"]}x: {p["compute_mean_s"]}' for p in v["points"]), src)
+        fact(SEC, f"{k}: PROJECTED 13x compute hours, linear / power fit; projected $ per run; power exponent", f'{v["projected_13x_h"]["linear"]} / {v["projected_13x_h"]["power"]}; {v.get("projected_13x_usd_per_run")}; {v["power"]["exponent"]}', src)
+    for k, v in PJ["resources"].items(): fact(SEC, f"{k}: PROJECTED 13x peak disk GiB (disk in measured runs GiB); projected shuffle GB", f'{v["projected_13x_disk_peak_gib"]} ({v["disk_total_gib"]}); {v["projected_13x_shuffle_gb"]}', src)
+    for k, v in PJ["notes"].items(): fact(SEC, f"note: {k}", v, src)
 rec = sorted(glob.glob(f"{R}/recall_*.json"))
 for f in rec:
     r = J(f)
