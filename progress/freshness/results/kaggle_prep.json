@@ -108,7 +108,7 @@
   },
   "free_disk_gb_after": 20.57
  },
- "peak_rss_gib": 5.3,
+ "peak_rss_gib": 5.78,
  "kaggle_check": {
   "time": "2026-12-24T02:44",
   "cli": "Kaggle API 1.7.4.5",
@@ -154,5 +154,65 @@
   "build parameters --step 50000 --parts-per-pass 8 --merge-splits 1 --buckets 200 were chosen after three validation attempts were stopped by the swap guard",
   "first start of the build failed at once (guard.sh not executable); restarted with zsh guard.sh, nothing had run",
   "nothing was submitted to Kaggle; no score exists for this file"
+ ],
+ "predict_v2": {
+  "recs": "v2",
+  "neighbours_per_item": 20,
+  "system": "recs_v2 rules on the general, cartorder and buy2buy matrices; popularity of the 7 days before each snapshot time, sliding rule, refreshed every hour with the pairs of the truncated test sessions that are older than the prediction time",
+  "difference_from_local_evaluation": "locally the refresh reads the untruncated test-week sessions (test_sessions_full.parquet); the official test set only has the truncated sessions, so the refresh sees fewer pairs",
+  "interval_s": 3600,
+  "snapshots": {
+   "general": 168,
+   "cartorder": 168
+  },
+  "snapshots_used": {
+   "general": 168,
+   "cartorder": 168
+  },
+  "test_sessions": 1671803,
+  "test_events": 6928123,
+  "test_ts_range": [
+   1661724000,
+   1662328791
+  ],
+  "leakage_check": {
+   "sessions_checked": 3343606,
+   "violations": 0,
+   "min_margin_s": 1
+  },
+  "submission": {
+   "file": "/Users/muhammedabdullahozdemir/data/otto/kaggle/submission_v2.csv",
+   "rows": 5015409,
+   "expected_rows": 5015409,
+   "header": "session_type,labels",
+   "first_rows": [
+    "12899779_clicks,59625 1130911 1854910 737445 894169 225209 5",
+    "12899779_carts,59625 1130911 397451 737445 689970 1493965 16",
+    "12899779_orders,59625 1130911 397451 737445 689970 1493965 1"
+   ],
+   "labels_per_row": 20,
+   "duplicate_labels_in_a_row": 0,
+   "size_bytes": 819905206
+  },
+  "free_disk_gb_after": 19.45
+ },
+ "independent_file_check_v2": {
+  "rows": 5015409,
+  "unique_session_type": 5015409,
+  "labels_per_row_min": 20,
+  "labels_per_row_max": 20,
+  "rows_with_duplicate_labels": 0,
+  "rows_per_type": {
+   "clicks": 1671803,
+   "carts": 1671803,
+   "orders": 1671803
+  },
+  "session_set_equals_test_parquet": true,
+  "rows_identical_to_first_submission": 2541047
+ },
+ "v2_notes": [
+  "variant: recs_v2 rules, hourly refresh, 20 neighbours per item (best local Recall@20, see recs_v2.json)",
+  "the base matrices and buy2buy of the first build were reused (same depth); *_v2 files in the work folder are symlinks to them",
+  "not submitted; no Kaggle score exists for this file"
  ]
 }
