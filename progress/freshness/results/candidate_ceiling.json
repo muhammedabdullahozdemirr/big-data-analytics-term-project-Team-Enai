@@ -1,0 +1,948 @@
+{
+ "what": "Recall when the candidate list grows from 20 to 50, 100 and 200; same matrices, same scoring and same leakage rule as the Recall@20 runs",
+ "k": [
+  20,
+  50,
+  100,
+  200
+ ],
+ "matrix_sample": "session % 100 < 100",
+ "pair_rule": "sliding",
+ "eval_sessions": 1783737,
+ "metric": "hits in the first k candidates / official Recall@20 denominator (clicks 1, carts and orders min(20, labels)); hits of one session are capped at that denominator, so k=20 is the official Recall@20 and larger k is the recall a perfect re-ranker of the k candidates could reach",
+ "candidate_order": "recs.recommend order (session history, then summed neighbour weights, then popular items); popular items 21..200 are placed after all other candidates",
+ "evaluator": "Polars join against test_labels.jsonl; k=20 hit counts are compared with the official-evaluator runs (k20_check)",
+ "neighbours_per_item": 20,
+ "history_items": 10,
+ "systems": {
+  "count_static": {
+   "matrix": "pair counts",
+   "refresh": "none",
+   "matrices": 1,
+   "leakage_check": {
+    "sessions_checked": 1783737,
+    "violations": 0,
+    "min_margin_s": 1
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "by_k": {
+    "20": {
+     "recall": {
+      "clicks": 0.50034,
+      "carts": 0.39004,
+      "orders": 0.5827,
+      "total": 0.51667
+     },
+     "hits": {
+      "clicks": 869572,
+      "carts": 220805,
+      "orders": 181165
+     },
+     "by_day": {
+      "0": 0.51456,
+      "1": 0.52165,
+      "2": 0.5203,
+      "3": 0.52725,
+      "4": 0.51799,
+      "5": 0.51186,
+      "6": 0.50845
+     }
+    },
+    "50": {
+     "recall": {
+      "clicks": 0.54125,
+      "carts": 0.43249,
+      "orders": 0.61147,
+      "total": 0.55075
+     },
+     "hits": {
+      "clicks": 940670,
+      "carts": 244832,
+      "orders": 190110
+     },
+     "by_day": {
+      "0": 0.54832,
+      "1": 0.55572,
+      "2": 0.55494,
+      "3": 0.56149,
+      "4": 0.55147,
+      "5": 0.54584,
+      "6": 0.54286
+     }
+    },
+    "100": {
+     "recall": {
+      "clicks": 0.55508,
+      "carts": 0.45477,
+      "orders": 0.62886,
+      "total": 0.56926
+     },
+     "hits": {
+      "clicks": 964711,
+      "carts": 257449,
+      "orders": 195516
+     },
+     "by_day": {
+      "0": 0.56653,
+      "1": 0.5724,
+      "2": 0.57319,
+      "3": 0.5803,
+      "4": 0.57075,
+      "5": 0.56471,
+      "6": 0.56207
+     }
+    },
+    "200": {
+     "recall": {
+      "clicks": 0.56155,
+      "carts": 0.46451,
+      "orders": 0.637,
+      "total": 0.5777
+     },
+     "hits": {
+      "clicks": 975963,
+      "carts": 262959,
+      "orders": 198045
+     },
+     "by_day": {
+      "0": 0.57492,
+      "1": 0.58085,
+      "2": 0.58078,
+      "3": 0.58866,
+      "4": 0.57965,
+      "5": 0.57288,
+      "6": 0.57111
+     }
+    }
+   },
+   "gain_over_k20": {
+    "50": {
+     "clicks": 0.04091,
+     "carts": 0.04245,
+     "orders": 0.02877,
+     "total": 0.03408
+    },
+    "100": {
+     "clicks": 0.05474,
+     "carts": 0.06473,
+     "orders": 0.04616,
+     "total": 0.05259
+    },
+    "200": {
+     "clicks": 0.06121,
+     "carts": 0.07447,
+     "orders": 0.0543,
+     "total": 0.06103
+    }
+   },
+   "pool_before_popularity_fill": {
+    "all": {
+     "mean_candidates": 43.55,
+     "share_sessions_with_at_least_20": 0.9931,
+     "share_sessions_with_at_least_50": 0.2499,
+     "share_sessions_with_at_least_100": 0.0922,
+     "share_sessions_with_at_least_200": 0.0024
+    }
+   },
+   "k20_check": {
+    "reference_file": "full_static_100pct.json",
+    "reference_hits": {
+     "clicks": 869572,
+     "carts": 220805,
+     "orders": 181165
+    },
+    "reference_recall20": {
+     "clicks": 0.50034,
+     "carts": 0.39004,
+     "orders": 0.5827,
+     "total": 0.51667
+    },
+    "hits_equal": true,
+    "recall_equal": true
+   }
+  },
+  "typed_static": {
+   "matrix": "typed (I11 fixed rule)",
+   "refresh": "none",
+   "matrices": 2,
+   "leakage_check": {
+    "sessions_checked": 3567474,
+    "violations": 0,
+    "min_margin_s": 1
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "by_k": {
+    "20": {
+     "recall": {
+      "clicks": 0.50058,
+      "carts": 0.3937,
+      "orders": 0.58583,
+      "total": 0.51967
+     },
+     "hits": {
+      "clicks": 869986,
+      "carts": 222874,
+      "orders": 182138
+     },
+     "by_day": {
+      "0": 0.51766,
+      "1": 0.52463,
+      "2": 0.52369,
+      "3": 0.53053,
+      "4": 0.52069,
+      "5": 0.51442,
+      "6": 0.51145
+     }
+    },
+    "50": {
+     "recall": {
+      "clicks": 0.5416,
+      "carts": 0.43554,
+      "orders": 0.61537,
+      "total": 0.55405
+     },
+     "hits": {
+      "clicks": 941278,
+      "carts": 246560,
+      "orders": 191323
+     },
+     "by_day": {
+      "0": 0.5521,
+      "1": 0.55826,
+      "2": 0.5586,
+      "3": 0.56521,
+      "4": 0.55488,
+      "5": 0.54817,
+      "6": 0.54644
+     }
+    },
+    "100": {
+     "recall": {
+      "clicks": 0.55539,
+      "carts": 0.4569,
+      "orders": 0.63262,
+      "total": 0.57218
+     },
+     "hits": {
+      "clicks": 965254,
+      "carts": 258651,
+      "orders": 196684
+     },
+     "by_day": {
+      "0": 0.5698,
+      "1": 0.57532,
+      "2": 0.57663,
+      "3": 0.58301,
+      "4": 0.57306,
+      "5": 0.567,
+      "6": 0.56537
+     }
+    },
+    "200": {
+     "recall": {
+      "clicks": 0.56191,
+      "carts": 0.46697,
+      "orders": 0.64258,
+      "total": 0.58183
+     },
+     "hits": {
+      "clicks": 976582,
+      "carts": 264352,
+      "orders": 199781
+     },
+     "by_day": {
+      "0": 0.57976,
+      "1": 0.58463,
+      "2": 0.58577,
+      "3": 0.59294,
+      "4": 0.583,
+      "5": 0.57577,
+      "6": 0.57565
+     }
+    }
+   },
+   "gain_over_k20": {
+    "50": {
+     "clicks": 0.04102,
+     "carts": 0.04184,
+     "orders": 0.02954,
+     "total": 0.03438
+    },
+    "100": {
+     "clicks": 0.05481,
+     "carts": 0.0632,
+     "orders": 0.04679,
+     "total": 0.05251
+    },
+    "200": {
+     "clicks": 0.06133,
+     "carts": 0.07327,
+     "orders": 0.05675,
+     "total": 0.06216
+    }
+   },
+   "pool_before_popularity_fill": {
+    "clicks": {
+     "mean_candidates": 43.63,
+     "share_sessions_with_at_least_20": 0.9931,
+     "share_sessions_with_at_least_50": 0.2506,
+     "share_sessions_with_at_least_100": 0.0926,
+     "share_sessions_with_at_least_200": 0.0025
+    },
+    "carts": {
+     "mean_candidates": 44.67,
+     "share_sessions_with_at_least_20": 0.9931,
+     "share_sessions_with_at_least_50": 0.2587,
+     "share_sessions_with_at_least_100": 0.0989,
+     "share_sessions_with_at_least_200": 0.0034
+    },
+    "orders": {
+     "mean_candidates": 46.8,
+     "share_sessions_with_at_least_20": 0.9931,
+     "share_sessions_with_at_least_50": 0.2731,
+     "share_sessions_with_at_least_100": 0.1079,
+     "share_sessions_with_at_least_200": 0.0124
+    }
+   },
+   "k20_check": {
+    "reference_file": "final_typed_hourly_100pct.json",
+    "reference_hits": {
+     "clicks": 869986,
+     "carts": 222874,
+     "orders": 182138
+    },
+    "reference_recall20": {
+     "clicks": 0.50058,
+     "carts": 0.3937,
+     "orders": 0.58583,
+     "total": 0.51967
+    },
+    "hits_equal": true,
+    "recall_equal": true
+   }
+  },
+  "final_typed_hourly": {
+   "matrix": "typed (I11 fixed rule)",
+   "refresh": "every 3600 s",
+   "n_snapshots": 168,
+   "matrices": 2,
+   "leakage_check": {
+    "sessions_checked": 3567474,
+    "violations": 0,
+    "min_margin_s": 1
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "by_k": {
+    "20": {
+     "recall": {
+      "clicks": 0.50578,
+      "carts": 0.39547,
+      "orders": 0.58739,
+      "total": 0.52165
+     },
+     "hits": {
+      "clicks": 879034,
+      "carts": 223877,
+      "orders": 182623
+     },
+     "by_day": {
+      "0": 0.51812,
+      "1": 0.5256,
+      "2": 0.52512,
+      "3": 0.53254,
+      "4": 0.52281,
+      "5": 0.51671,
+      "6": 0.51538
+     }
+    },
+    "50": {
+     "recall": {
+      "clicks": 0.54773,
+      "carts": 0.43831,
+      "orders": 0.61822,
+      "total": 0.5572
+     },
+     "hits": {
+      "clicks": 951941,
+      "carts": 248129,
+      "orders": 192208
+     },
+     "by_day": {
+      "0": 0.55299,
+      "1": 0.56015,
+      "2": 0.56102,
+      "3": 0.56809,
+      "4": 0.55812,
+      "5": 0.55241,
+      "6": 0.55199
+     }
+    },
+    "100": {
+     "recall": {
+      "clicks": 0.56188,
+      "carts": 0.4605,
+      "orders": 0.63738,
+      "total": 0.57677
+     },
+     "hits": {
+      "clicks": 976534,
+      "carts": 260691,
+      "orders": 198165
+     },
+     "by_day": {
+      "0": 0.57145,
+      "1": 0.57815,
+      "2": 0.58024,
+      "3": 0.58766,
+      "4": 0.57816,
+      "5": 0.57255,
+      "6": 0.57296
+     }
+    },
+    "200": {
+     "recall": {
+      "clicks": 0.56848,
+      "carts": 0.47109,
+      "orders": 0.65199,
+      "total": 0.58937
+     },
+     "hits": {
+      "clicks": 988003,
+      "carts": 266689,
+      "orders": 202708
+     },
+     "by_day": {
+      "0": 0.58371,
+      "1": 0.58967,
+      "2": 0.59224,
+      "3": 0.59993,
+      "4": 0.59025,
+      "5": 0.5853,
+      "6": 0.58737
+     }
+    }
+   },
+   "gain_over_k20": {
+    "50": {
+     "clicks": 0.04195,
+     "carts": 0.04284,
+     "orders": 0.03083,
+     "total": 0.03555
+    },
+    "100": {
+     "clicks": 0.0561,
+     "carts": 0.06503,
+     "orders": 0.04999,
+     "total": 0.05512
+    },
+    "200": {
+     "clicks": 0.0627,
+     "carts": 0.07562,
+     "orders": 0.0646,
+     "total": 0.06772
+    }
+   },
+   "pool_before_popularity_fill": {
+    "clicks": {
+     "mean_candidates": 43.43,
+     "share_sessions_with_at_least_20": 0.9943,
+     "share_sessions_with_at_least_50": 0.2497,
+     "share_sessions_with_at_least_100": 0.0915,
+     "share_sessions_with_at_least_200": 0.002
+    },
+    "carts": {
+     "mean_candidates": 44.53,
+     "share_sessions_with_at_least_20": 0.9943,
+     "share_sessions_with_at_least_50": 0.258,
+     "share_sessions_with_at_least_100": 0.0981,
+     "share_sessions_with_at_least_200": 0.0029
+    },
+    "orders": {
+     "mean_candidates": 46.69,
+     "share_sessions_with_at_least_20": 0.9943,
+     "share_sessions_with_at_least_50": 0.2726,
+     "share_sessions_with_at_least_100": 0.1073,
+     "share_sessions_with_at_least_200": 0.0118
+    }
+   },
+   "k20_check": {
+    "reference_file": "final_typed_hourly_100pct.json",
+    "reference_hits": {
+     "clicks": 879034,
+     "carts": 223877,
+     "orders": 182623
+    },
+    "reference_recall20": {
+     "clicks": 0.50578,
+     "carts": 0.39547,
+     "orders": 0.58739,
+     "total": 0.52165
+    },
+    "hits_equal": true,
+    "recall_equal": true
+   }
+  },
+  "count_hourly": {
+   "matrix": "pair counts",
+   "refresh": "every 3600 s",
+   "n_snapshots": 168,
+   "matrices": 1,
+   "leakage_check": {
+    "sessions_checked": 1783737,
+    "violations": 0,
+    "min_margin_s": 1
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "by_k": {
+    "20": {
+     "recall": {
+      "clicks": 0.50446,
+      "carts": 0.39164,
+      "orders": 0.5838,
+      "total": 0.51822
+     },
+     "hits": {
+      "clicks": 876743,
+      "carts": 221711,
+      "orders": 181507
+     },
+     "by_day": {
+      "0": 0.51466,
+      "1": 0.52231,
+      "2": 0.52168,
+      "3": 0.5287,
+      "4": 0.51971,
+      "5": 0.51407,
+      "6": 0.51131
+     }
+    },
+    "50": {
+     "recall": {
+      "clicks": 0.54615,
+      "carts": 0.43501,
+      "orders": 0.6136,
+      "total": 0.55328
+     },
+     "hits": {
+      "clicks": 949197,
+      "carts": 246264,
+      "orders": 190770
+     },
+     "by_day": {
+      "0": 0.5489,
+      "1": 0.55695,
+      "2": 0.5568,
+      "3": 0.56392,
+      "4": 0.55465,
+      "5": 0.54894,
+      "6": 0.54742
+     }
+    },
+    "100": {
+     "recall": {
+      "clicks": 0.56023,
+      "carts": 0.45787,
+      "orders": 0.63223,
+      "total": 0.57272
+     },
+     "hits": {
+      "clicks": 973660,
+      "carts": 259202,
+      "orders": 196564
+     },
+     "by_day": {
+      "0": 0.56751,
+      "1": 0.57417,
+      "2": 0.57555,
+      "3": 0.58389,
+      "4": 0.57484,
+      "5": 0.56889,
+      "6": 0.56832
+     }
+    },
+    "200": {
+     "recall": {
+      "clicks": 0.56678,
+      "carts": 0.46814,
+      "orders": 0.6437,
+      "total": 0.58334
+     },
+     "hits": {
+      "clicks": 985047,
+      "carts": 265017,
+      "orders": 200130
+     },
+     "by_day": {
+      "0": 0.5777,
+      "1": 0.58408,
+      "2": 0.58543,
+      "3": 0.59419,
+      "4": 0.58595,
+      "5": 0.57958,
+      "6": 0.58004
+     }
+    }
+   },
+   "gain_over_k20": {
+    "50": {
+     "clicks": 0.04169,
+     "carts": 0.04337,
+     "orders": 0.0298,
+     "total": 0.03506
+    },
+    "100": {
+     "clicks": 0.05577,
+     "carts": 0.06623,
+     "orders": 0.04843,
+     "total": 0.0545
+    },
+    "200": {
+     "clicks": 0.06232,
+     "carts": 0.0765,
+     "orders": 0.0599,
+     "total": 0.06512
+    }
+   },
+   "pool_before_popularity_fill": {
+    "all": {
+     "mean_candidates": 43.42,
+     "share_sessions_with_at_least_20": 0.9943,
+     "share_sessions_with_at_least_50": 0.2493,
+     "share_sessions_with_at_least_100": 0.0913,
+     "share_sessions_with_at_least_200": 0.0021
+    }
+   },
+   "k20_check": {
+    "reference_file": "full_hourly_100pct.json",
+    "reference_hits": {
+     "clicks": 876743,
+     "carts": 221711,
+     "orders": 181507
+    },
+    "reference_recall20": {
+     "clicks": 0.50446,
+     "carts": 0.39164,
+     "orders": 0.5838,
+     "total": 0.51822
+    },
+    "hits_equal": true,
+    "recall_equal": true
+   }
+  },
+  "count_static_depth50": {
+   "matrix": "pair counts",
+   "refresh": "none",
+   "neighbours_per_item": 50,
+   "matrices": 1,
+   "leakage_check": {
+    "sessions_checked": 1783737,
+    "violations": 0,
+    "min_margin_s": 1
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "by_k": {
+    "20": {
+     "recall": {
+      "clicks": 0.50179,
+      "carts": 0.39071,
+      "orders": 0.58313,
+      "total": 0.51727
+     },
+     "hits": {
+      "clicks": 872102,
+      "carts": 221183,
+      "orders": 181297
+     },
+     "by_day": {
+      "0": 0.51509,
+      "1": 0.52222,
+      "2": 0.52096,
+      "3": 0.52806,
+      "4": 0.51851,
+      "5": 0.51245,
+      "6": 0.50902
+     }
+    },
+    "50": {
+     "recall": {
+      "clicks": 0.57395,
+      "carts": 0.44098,
+      "orders": 0.61484,
+      "total": 0.55859
+     },
+     "hits": {
+      "clicks": 997502,
+      "carts": 249640,
+      "orders": 191157
+     },
+     "by_day": {
+      "0": 0.55743,
+      "1": 0.56461,
+      "2": 0.56302,
+      "3": 0.57029,
+      "4": 0.55812,
+      "5": 0.55287,
+      "6": 0.54967
+     }
+    },
+    "100": {
+     "recall": {
+      "clicks": 0.60827,
+      "carts": 0.47917,
+      "orders": 0.64092,
+      "total": 0.58913
+     },
+     "hits": {
+      "clicks": 1057153,
+      "carts": 271263,
+      "orders": 199266
+     },
+     "by_day": {
+      "0": 0.58935,
+      "1": 0.59381,
+      "2": 0.59368,
+      "3": 0.60009,
+      "4": 0.58887,
+      "5": 0.5831,
+      "6": 0.58069
+     }
+    },
+    "200": {
+     "recall": {
+      "clicks": 0.62581,
+      "carts": 0.5069,
+      "orders": 0.66113,
+      "total": 0.61133
+     },
+     "hits": {
+      "clicks": 1087631,
+      "carts": 286961,
+      "orders": 205548
+     },
+     "by_day": {
+      "0": 0.61121,
+      "1": 0.6147,
+      "2": 0.61538,
+      "3": 0.62215,
+      "4": 0.61146,
+      "5": 0.60566,
+      "6": 0.60395
+     }
+    }
+   },
+   "gain_over_k20": {
+    "50": {
+     "clicks": 0.07216,
+     "carts": 0.05027,
+     "orders": 0.03171,
+     "total": 0.04132
+    },
+    "100": {
+     "clicks": 0.10648,
+     "carts": 0.08846,
+     "orders": 0.05779,
+     "total": 0.07186
+    },
+    "200": {
+     "clicks": 0.12402,
+     "carts": 0.11619,
+     "orders": 0.078,
+     "total": 0.09406
+    }
+   },
+   "pool_before_popularity_fill": {
+    "all": {
+     "mean_candidates": 102.92,
+     "share_sessions_with_at_least_20": 0.9931,
+     "share_sessions_with_at_least_50": 0.9824,
+     "share_sessions_with_at_least_100": 0.3246,
+     "share_sessions_with_at_least_200": 0.1172
+    }
+   }
+  },
+  "typed_static_depth50": {
+   "matrix": "typed (I11 fixed rule)",
+   "refresh": "none",
+   "neighbours_per_item": 50,
+   "buy2buy_neighbours_per_item": "unchanged",
+   "matrices": 2,
+   "leakage_check": {
+    "sessions_checked": 3567474,
+    "violations": 0,
+    "min_margin_s": 1
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "by_k": {
+    "20": {
+     "recall": {
+      "clicks": 0.5022,
+      "carts": 0.39479,
+      "orders": 0.58663,
+      "total": 0.52063
+     },
+     "hits": {
+      "clicks": 872803,
+      "carts": 223494,
+      "orders": 182385
+     },
+     "by_day": {
+      "0": 0.51882,
+      "1": 0.52576,
+      "2": 0.52459,
+      "3": 0.53123,
+      "4": 0.52183,
+      "5": 0.51524,
+      "6": 0.51238
+     }
+    },
+    "50": {
+     "recall": {
+      "clicks": 0.57474,
+      "carts": 0.44402,
+      "orders": 0.61828,
+      "total": 0.56165
+     },
+     "hits": {
+      "clicks": 998876,
+      "carts": 251363,
+      "orders": 192227
+     },
+     "by_day": {
+      "0": 0.56049,
+      "1": 0.5673,
+      "2": 0.56623,
+      "3": 0.57313,
+      "4": 0.56139,
+      "5": 0.55591,
+      "6": 0.55289
+     }
+    },
+    "100": {
+     "recall": {
+      "clicks": 0.60893,
+      "carts": 0.47997,
+      "orders": 0.64303,
+      "total": 0.5907
+     },
+     "hits": {
+      "clicks": 1058298,
+      "carts": 271713,
+      "orders": 199922
+     },
+     "by_day": {
+      "0": 0.59056,
+      "1": 0.59508,
+      "2": 0.59565,
+      "3": 0.60189,
+      "4": 0.59068,
+      "5": 0.5845,
+      "6": 0.58227
+     }
+    },
+    "200": {
+     "recall": {
+      "clicks": 0.62643,
+      "carts": 0.50672,
+      "orders": 0.66277,
+      "total": 0.61232
+     },
+     "hits": {
+      "clicks": 1088717,
+      "carts": 286859,
+      "orders": 206058
+     },
+     "by_day": {
+      "0": 0.6125,
+      "1": 0.61615,
+      "2": 0.61673,
+      "3": 0.62307,
+      "4": 0.61273,
+      "5": 0.60613,
+      "6": 0.6044
+     }
+    }
+   },
+   "gain_over_k20": {
+    "50": {
+     "clicks": 0.07254,
+     "carts": 0.04923,
+     "orders": 0.03165,
+     "total": 0.04102
+    },
+    "100": {
+     "clicks": 0.10673,
+     "carts": 0.08518,
+     "orders": 0.0564,
+     "total": 0.07007
+    },
+    "200": {
+     "clicks": 0.12423,
+     "carts": 0.11193,
+     "orders": 0.07614,
+     "total": 0.09169
+    }
+   },
+   "pool_before_popularity_fill": {
+    "clicks": {
+     "mean_candidates": 103.17,
+     "share_sessions_with_at_least_20": 0.9931,
+     "share_sessions_with_at_least_50": 0.9824,
+     "share_sessions_with_at_least_100": 0.3253,
+     "share_sessions_with_at_least_200": 0.1178
+    },
+    "carts": {
+     "mean_candidates": 105.95,
+     "share_sessions_with_at_least_20": 0.9931,
+     "share_sessions_with_at_least_50": 0.9824,
+     "share_sessions_with_at_least_100": 0.3353,
+     "share_sessions_with_at_least_200": 0.1253
+    },
+    "orders": {
+     "mean_candidates": 107.23,
+     "share_sessions_with_at_least_20": 0.9931,
+     "share_sessions_with_at_least_50": 0.9824,
+     "share_sessions_with_at_least_100": 0.3396,
+     "share_sessions_with_at_least_200": 0.1282
+    }
+   }
+  }
+ },
+ "peak_rss_gib": 5.97,
+ "decisions": [
+  "Predictions for k=200 are produced once and cut to 20, 50, 100 and 200; the order is the one of recs.recommend, so k=20 is the existing list.",
+  "Evaluation is a Polars join instead of the official evaluator script; k=20 hit counts of count_static, count_hourly, typed_static and final_typed_hourly equal the official-evaluator runs exactly (k20_check).",
+  "The denominator stays the official Recall@20 one (min(20, labels)) and a session's hits are capped at it, so every value is a recall a re-ranker that keeps 20 of the k candidates could reach.",
+  "The matrices keep 20 neighbours per item, so a session has on average about 44 candidates before the popularity fill (pool_before_popularity_fill); most of a 200-long list is popular items.",
+  "Extra static-only variant with 50 neighbours per item (count_static_depth50, typed_static_depth50): its k=20 differs from the 20-neighbour system because more neighbours change the summed scores; not run for hourly because snapgen's incremental refresh is written for the top 20.",
+  "Count hourly and typed static were added for the figure; the task asked for count static and the final system.",
+  "First attempt was killed by the swap guard at 00:14 because a validation run for part C was started at the same time by mistake; count_static had already been saved, the remaining stages were rerun alone (swap growth 0 in the rerun)."
+ ],
+ "disk_free_gb": {
+  "start": 21.45,
+  "end": 20.23
+ }
+}
