@@ -1,0 +1,18 @@
+{
+  "competition": "otto-recommender-system",
+  "submissions": [
+    {
+      "name": "v1",
+      "file": "submission.csv.zip",
+      "source_file": "~/data/otto/kaggle/submission.csv",
+      "rows": 5015409,
+      "date_utc": "2026-12-24 10:30:05",
+      "description": "v1: co-visitation, typed matrices + hourly refresh, no ranker",
+      "status": "COMPLETE",
+      "public_score": 0.53531,
+      "private_score": 0.53417,
+      "late_submission": true,
+      "source": "kaggle competitions submissions -c otto-recommender-system --csv"
+    }
+  ]
+}
