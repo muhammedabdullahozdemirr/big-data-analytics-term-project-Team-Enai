@@ -1,0 +1,158 @@
+{
+ "builder_check_on_local_split": {
+  "what": "builder of kaggle_prep.py run on the local train, aid_a range 0 only, against the existing base files",
+  "train": "train_sessions.parquet",
+  "aid_a_below": 200000,
+  "general": {
+   "top20_rows": 3798882,
+   "top20_equal": true,
+   "test_week_key_rows": 3186734,
+   "test_week_key_rows_equal": true
+  },
+  "cartorder": {
+   "top20_rows": 3798882,
+   "top20_equal": true,
+   "test_week_key_rows": 3186734,
+   "test_week_key_rows_equal": true
+  },
+  "buy2buy": {
+   "rows_batch_job": 7132445,
+   "rows_local": 7132445,
+   "equal": true
+  }
+ },
+ "build": {
+  "train": {
+   "file": "train.parquet",
+   "events": 216716096,
+   "sessions": 12899779,
+   "ts_range": [
+    1659304800,
+    1661723999
+   ]
+  },
+  "pair_rule": "sliding",
+  "matrices": {
+   "general": {
+    "file": "base_general_100pct.parquet",
+    "sample": "session % 100 < 100",
+    "pair_rule": "sliding",
+    "weight": "general",
+    "max_t_avail": 1661723999,
+    "content": "per item the top 20 pairs plus every pair that also occurs in the test week; enough for the snapshots, not the full matrix",
+    "rows": 48571472,
+    "sum_weight_full_matrix": 25474204483421353,
+    "size_bytes": 352182755
+   },
+   "cartorder": {
+    "file": "base_cartorder_100pct.parquet",
+    "sample": "session % 100 < 100",
+    "pair_rule": "sliding",
+    "weight": "cartorder",
+    "max_t_avail": 1661723999,
+    "content": "per item the top 20 pairs plus every pair that also occurs in the test week; enough for the snapshots, not the full matrix",
+    "rows": 48805137,
+    "sum_weight_full_matrix": 6267481295,
+    "size_bytes": 213842330
+   }
+  },
+  "test_week_pair_keys": 33169656,
+  "raw_pairs": 4163759978,
+  "distinct_pairs": 1096484176,
+  "min_free_disk_gb_during_build": 18.02,
+  "free_disk_gb_before": 21.94,
+  "buy2buy": {
+   "rows": 8184471,
+   "items": 905798,
+   "rule": "progress/scripts/recall_job.py buy2buy, rebuilt locally on the full train"
+  },
+  "free_disk_gb_after": 21.34,
+  "build_wall_s": 2059
+ },
+ "predict": {
+  "system": "typed matrices (I11 fixed rule), sliding rule, refreshed every hour with the pairs of the truncated test sessions that are older than the prediction time",
+  "difference_from_local_evaluation": "locally the refresh reads the untruncated test-week sessions (test_sessions_full.parquet); the official test set only has the truncated sessions, so the refresh sees fewer pairs",
+  "interval_s": 3600,
+  "snapshots": {
+   "general": 168,
+   "cartorder": 168
+  },
+  "snapshots_used": {
+   "general": 168,
+   "cartorder": 168
+  },
+  "test_sessions": 1671803,
+  "test_events": 6928123,
+  "test_ts_range": [
+   1661724000,
+   1662328791
+  ],
+  "leakage_check": {
+   "sessions_checked": 3343606,
+   "violations": 0,
+   "min_margin_s": 1
+  },
+  "submission": {
+   "file": "/Users/muhammedabdullahozdemir/data/otto/kaggle/submission.csv",
+   "rows": 5015409,
+   "expected_rows": 5015409,
+   "header": "session_type,labels",
+   "first_rows": [
+    "12899779_clicks,59625 1130911 1854910 737445 894169 225209 5",
+    "12899779_carts,59625 1130911 397451 737445 689970 1493965 16",
+    "12899779_orders,59625 1130911 397451 737445 689970 1493965 1"
+   ],
+   "labels_per_row": 20,
+   "duplicate_labels_in_a_row": 0,
+   "size_bytes": 820078912
+  },
+  "free_disk_gb_after": 20.57
+ },
+ "peak_rss_gib": 5.3,
+ "kaggle_check": {
+  "time": "2026-12-24T02:44",
+  "cli": "Kaggle API 1.7.4.5",
+  "command": "kaggle competitions submissions -c otto-recommender-system",
+  "output": "No submissions found",
+  "exit_code": 0,
+  "competition_list_group_entered": {
+   "ref": "https://www.kaggle.com/competitions/otto-recommender-system",
+   "deadline": "2023-01-31T23:59",
+   "category": "Featured",
+   "user_has_entered": true,
+   "submissions_disabled": false,
+   "max_daily_submissions": 5,
+   "evaluation_metric": "WeightedRecall@{K}"
+  },
+  "late_submission": "the API reports the account as entered and submissions_disabled = false after the deadline, so a late submission looks possible; not verified, because nothing was submitted",
+  "submitted": false
+ },
+ "independent_file_check": {
+  "rows": 5015409,
+  "unique_session_type": 5015409,
+  "labels_per_row_min": 20,
+  "labels_per_row_max": 20,
+  "rows_with_duplicate_labels": 0,
+  "rows_per_type": {
+   "clicks": 1671803,
+   "carts": 1671803,
+   "orders": 1671803
+  },
+  "session_set_equals_test_parquet": true
+ },
+ "disk_free_gb": {
+  "C_start": 21.94,
+  "min_during_build": 18.02,
+  "after_build": 21.34,
+  "C_end": 20.57
+ },
+ "decisions": [
+  "base matrices are stored reduced (per item the top 20 pairs plus every pair that also occurs in the test week) so the full 4-week matrix never has to be on disk; the builder was checked on the local split first (builder_check_on_local_split)",
+  "buy2buy was rebuilt locally with the batch job's rule after the local rebuild matched the batch table on the 3-week train",
+  "weights.TRAIN_T0/TRAIN_T1/SPAN and snapgen.T0 are set at run time from the full train; no existing file was changed",
+  "the hourly refresh uses the truncated official test sessions (locally it used the untruncated test week)",
+  "build parameters --step 50000 --parts-per-pass 8 --merge-splits 1 --buckets 200 were chosen after three validation attempts were stopped by the swap guard",
+  "first start of the build failed at once (guard.sh not executable); restarted with zsh guard.sh, nothing had run",
+  "nothing was submitted to Kaggle; no score exists for this file"
+ ]
+}
