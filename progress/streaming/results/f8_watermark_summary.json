@@ -1,0 +1,1103 @@
+{
+ "experiment": "F8: watermark loss on the 8-partition topic",
+ "written": "2026-12-24T02:40:55",
+ "started": "2026-12-24T01:02:29",
+ "elapsed_h": 1.64,
+ "cause": {
+  "check": {
+   "rows_dropped_by_watermark_reported_by_spark": 9093,
+   "hypotheses_tried": {
+    "late_filter_uses_watermark_of_batch_N_minus_0": {
+     "records_with_ts_le_watermark": 146363,
+     "records_with_ts_lt_watermark": 145838
+    },
+    "late_filter_uses_watermark_of_batch_N_minus_1": {
+     "records_with_ts_le_watermark": 9093,
+     "records_with_ts_lt_watermark": 9015
+    }
+   },
+   "late_filter_watermark_lags_batches": 1,
+   "recomputed_equals_reported": true,
+   "matching_comparison": "event time <= late-filter watermark",
+   "late_filter_rule_found": "a record of batch N is dropped when its event time <= the watermark reported for batch N-1 (the watermark reported for batch N itself drives timers/eviction)",
+   "watermark_model": "watermark of batch N = max(previous watermark, largest event time read in batches < N over ALL partitions - delay)",
+   "watermark_model_reproduces_every_reported_watermark": true,
+   "rate_limiter_emulation_reproduces_every_batch_offset": true,
+   "rate_limiter_model": "per batch each partition gets floor(maxOffsetsPerTrigger * remaining_in_partition / remaining_total) records (proportional to the remaining backlog, not to event time)"
+  },
+  "dropped": {
+   "total": 9093,
+   "by_partition": {
+    "0": 8969,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 124,
+    "7": 0
+   },
+   "partitions_with_drops": [
+    0,
+    6
+   ],
+   "batches_with_drops": 26,
+   "batches_total": 185,
+   "first_batch_with_drops": 28,
+   "last_batch_with_drops": 53,
+   "event_time_range_of_batches_with_drops": [
+    "2022-08-22T08:08:21Z",
+    "2022-08-22T11:22:14Z"
+   ]
+  },
+  "event_time_spread": {
+   "definition_spread_s": "within one micro-batch: largest per-partition max event time minus smallest per-partition max event time",
+   "definition_lag_s": "largest event time (any partition) read before the batch whose watermark filters this batch, minus the smallest event time in this batch; a record is dropped when its lag >= watermark delay",
+   "spread_s_median": 519,
+   "spread_s_p95": 1177,
+   "spread_s_max": 2650,
+   "spread_of_partition_min_s_max": 2656,
+   "lag_s_median": 154,
+   "lag_s_max": 796,
+   "watermark_delay_s": 600,
+   "batches_with_lag_ge_delay": 26,
+   "per_partition_max_lag_s": [
+    796,
+    214,
+    293,
+    221,
+    -201,
+    476,
+    619,
+    588
+   ],
+   "min_delay_for_zero_loss_with_these_batches_s": 797
+  },
+  "f7_run_recheck": {
+   "run": "f7_cores_c4_p8_cap_r1 (local[4], 30 Nov)",
+   "partition_sizes_identical_to_tonights_topic": true,
+   "batch_offsets_identical_to_tonights_run": true,
+   "watermarks_identical_to_tonights_run": true,
+   "rows_dropped_reported": 9093,
+   "rows_below_watermark_recomputed_from_tonights_topic_dump": 9093,
+   "by_partition": [
+    8969,
+    0,
+    0,
+    0,
+    0,
+    0,
+    124,
+    0
+   ],
+   "watermark_model_matches": true
+  }
+ },
+ "candidates": [
+  {
+   "run": "cause_c8_p8_mo10000_wm10min",
+   "family": "baseline",
+   "max_offsets_per_trigger": 10000,
+   "watermark_delay": "10 minutes",
+   "status": "ok",
+   "rows_dropped_by_watermark": 9093,
+   "pairs_total": 28131802,
+   "distinct_keys": 11284222,
+   "equal_to_reference": false,
+   "capacity_events_per_s": 7091.5,
+   "batches": 185,
+   "started_while_busy": false
+  },
+  {
+   "run": "cand_c8_p8_mo5000_wm10minutes",
+   "family": "1: smaller maxOffsetsPerTrigger",
+   "max_offsets_per_trigger": 5000,
+   "watermark_delay": "10 minutes",
+   "status": "ok",
+   "rows_dropped_by_watermark": 79068,
+   "pairs_total": 26811846,
+   "distinct_keys": 10818100,
+   "equal_to_reference": false,
+   "capacity_events_per_s": 4723.0,
+   "batches": 369,
+   "started_while_busy": false
+  },
+  {
+   "run": "cand_c8_p8_mo10000_wm15minutes",
+   "family": "2: larger watermark delay",
+   "max_offsets_per_trigger": 10000,
+   "watermark_delay": "15 minutes",
+   "status": "ok",
+   "rows_dropped_by_watermark": 0,
+   "pairs_total": 28338032,
+   "distinct_keys": 11347316,
+   "equal_to_reference": true,
+   "capacity_events_per_s": 6924.7,
+   "batches": 185,
+   "started_while_busy": false
+  },
+  {
+   "run": "cand_c8_p8_mo10000_wm13minutes",
+   "family": "2: larger watermark delay",
+   "max_offsets_per_trigger": 10000,
+   "watermark_delay": "13 minutes",
+   "status": "ok",
+   "rows_dropped_by_watermark": 127,
+   "pairs_total": 28334594,
+   "distinct_keys": 11346256,
+   "equal_to_reference": false,
+   "capacity_events_per_s": 6873.6,
+   "batches": 185,
+   "started_while_busy": true
+  },
+  {
+   "run": "cand_c8_p8_mo10000_wm14minutes",
+   "family": "2: larger watermark delay",
+   "max_offsets_per_trigger": 10000,
+   "watermark_delay": "14 minutes",
+   "status": "ok",
+   "rows_dropped_by_watermark": 0,
+   "pairs_total": 28338032,
+   "distinct_keys": 11347316,
+   "equal_to_reference": true,
+   "capacity_events_per_s": 6761.4,
+   "batches": 185,
+   "started_while_busy": false
+  }
+ ],
+ "candidate_notes": {
+  "family_1_smaller_maxOffsetsPerTrigger": "measured at 5000: loss grows from 9,093 to 79,068 rows, so the family was stopped after one value; 2000 and 1000 were not run (offline model predicts 203,212 and 228,732, see f8_watermark_cause.json simulation_not_stream_runs)",
+  "family_2_larger_watermark": "measured: 13 minutes still drops 127 rows, 14 and 15 minutes drop 0 and are equal to the reference; all four measured drop counts equal the offline model's predictions (79,068 / 127 / 0 / 0)",
+  "family_3_other_kafka_source_setting": "not run: not needed because family 2 reaches zero loss. Documentation check (Spark 4.3.0 online docs, structured-streaming-kafka-integration; installed pyspark is 4.2.0): the only options that shape a micro-batch are maxOffsetsPerTrigger, minOffsetsPerTrigger, maxTriggerDelay, minPartitions, maxRecordsPerPartition; maxOffsetsPerTrigger is 'proportionally split across topicPartitions of different volume'; no option aligns partitions by event time and there is no per-partition watermark. That minPartitions/maxRecordsPerPartition only split a batch's offset ranges into tasks is a reading of the docs, not measured.",
+  "not_measured_idea": "the offline model predicts 0 loss at maxOffsetsPerTrigger 20000 and 50000 with the 10 minute watermark (larger batches give the one-batch-late filter more slack); not run because the task asked for smaller values and it changes the F7 batch size"
+ },
+ "chosen": {
+  "setting": {
+   "watermark_delay": "15 minutes",
+   "max_offsets_per_trigger": 10000,
+   "how": "stream_job.py --watermark '15 minutes' (command line only, no code change)"
+  },
+  "why": "smallest round watermark delay with measured zero loss and counts equal to the reference on the 8-partition topic; measured threshold lies between 13 minutes (127 dropped) and 14 minutes (0 dropped); offline model: smallest zero-loss delay 797 s, so 15 minutes leaves 103 s of margin, 14 minutes only 43 s",
+  "limits": "the margin holds for this data slice, this partition count and maxOffsetsPerTrigger 10000 in a backlog read; the offline model predicts that maxOffsetsPerTrigger 5000 would need 1003 s and 2000 would need 1867 s (predictions, not measured)"
+ },
+ "throughput": [
+  {
+   "set": "best",
+   "spark_master": "local[8]",
+   "kafka_partitions": 8,
+   "watermark_delay": "15 minutes",
+   "max_offsets_per_trigger": 10000,
+   "shuffle_partitions": 8,
+   "capacity_events_per_s": {
+    "mean": 6998.2,
+    "std": 38.3,
+    "runs": [
+     7006.4,
+     6956.5,
+     7031.8
+    ],
+    "n": 3
+   },
+   "batch_ms_median": {
+    "mean": 1410,
+    "std": 10.6,
+    "runs": [
+     1414,
+     1418,
+     1398
+    ],
+    "n": 3
+   },
+   "batch_ms_p95": {
+    "mean": 1601,
+    "std": 11.1,
+    "runs": [
+     1603,
+     1611,
+     1589
+    ],
+    "n": 3
+   },
+   "state_rows_max": [
+    283389,
+    283389,
+    283389
+   ],
+   "state_memory_bytes_max": [
+    70942641,
+    70932445,
+    70939710
+   ],
+   "state_dir_mb": [
+    1095.6,
+    1095.6,
+    1095.5
+   ],
+   "peak_rss_mb": [
+    3590,
+    3781,
+    3897
+   ],
+   "rows_dropped_by_watermark": [
+    0,
+    0,
+    0
+   ],
+   "equal_to_reference": [
+    true,
+    true,
+    true
+   ],
+   "pairs_total": [
+    28338032,
+    28338032,
+    28338032
+   ],
+   "distinct_keys": [
+    11347316,
+    11347316,
+    11347316
+   ],
+   "runs_started_while_busy": [],
+   "runs_postponed": [],
+   "power_ok_before_and_after": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "set": "best",
+   "spark_master": "local[8]",
+   "kafka_partitions": 4,
+   "watermark_delay": "15 minutes",
+   "max_offsets_per_trigger": 10000,
+   "shuffle_partitions": 8,
+   "capacity_events_per_s": {
+    "mean": 6991.7,
+    "std": 48.0,
+    "runs": [
+     7046.9,
+     6967.7,
+     6960.4
+    ],
+    "n": 3
+   },
+   "batch_ms_median": {
+    "mean": 1408,
+    "std": 9.6,
+    "runs": [
+     1397,
+     1412,
+     1415
+    ],
+    "n": 3
+   },
+   "batch_ms_p95": {
+    "mean": 1606.3,
+    "std": 36.2,
+    "runs": [
+     1575,
+     1646,
+     1598
+    ],
+    "n": 3
+   },
+   "state_rows_max": [
+    283389,
+    283389,
+    283389
+   ],
+   "state_memory_bytes_max": [
+    70929107,
+    70912576,
+    70909915
+   ],
+   "state_dir_mb": [
+    1094.7,
+    1094.7,
+    1094.8
+   ],
+   "peak_rss_mb": [
+    3189,
+    3895,
+    3437
+   ],
+   "rows_dropped_by_watermark": [
+    0,
+    0,
+    0
+   ],
+   "equal_to_reference": [
+    true,
+    true,
+    true
+   ],
+   "pairs_total": [
+    28338032,
+    28338032,
+    28338032
+   ],
+   "distinct_keys": [
+    11347316,
+    11347316,
+    11347316
+   ],
+   "runs_started_while_busy": [],
+   "runs_postponed": [],
+   "power_ok_before_and_after": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "set": "baseline10min",
+   "spark_master": "local[8]",
+   "kafka_partitions": 8,
+   "watermark_delay": "10 minutes",
+   "max_offsets_per_trigger": 10000,
+   "shuffle_partitions": 8,
+   "capacity_events_per_s": {
+    "mean": 7018.8,
+    "std": 16.3,
+    "runs": [
+     7034.1,
+     7001.7,
+     7020.5
+    ],
+    "n": 3
+   },
+   "batch_ms_median": {
+    "mean": 1403.7,
+    "std": 3.2,
+    "runs": [
+     1405,
+     1400,
+     1406
+    ],
+    "n": 3
+   },
+   "batch_ms_p95": {
+    "mean": 1593.7,
+    "std": 8.1,
+    "runs": [
+     1585,
+     1595,
+     1601
+    ],
+    "n": 3
+   },
+   "state_rows_max": [
+    282996,
+    282996,
+    282996
+   ],
+   "state_memory_bytes_max": [
+    70913008,
+    70916339,
+    70954305
+   ],
+   "state_dir_mb": [
+    1090.3,
+    1090.3,
+    1090.3
+   ],
+   "peak_rss_mb": [
+    3679,
+    3728,
+    4080
+   ],
+   "rows_dropped_by_watermark": [
+    9093,
+    9093,
+    9093
+   ],
+   "equal_to_reference": [
+    false,
+    false,
+    false
+   ],
+   "pairs_total": [
+    28131802,
+    28131802,
+    28131802
+   ],
+   "distinct_keys": [
+    11284222,
+    11284222,
+    11284222
+   ],
+   "runs_started_while_busy": [
+    "thr_baseline10min_c8_p8_mo10000_wm10minutes_r1"
+   ],
+   "runs_postponed": [
+    "thr_baseline10min_c8_p8_mo10000_wm10minutes_r1"
+   ],
+   "power_ok_before_and_after": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "set": "baseline10min",
+   "spark_master": "local[8]",
+   "kafka_partitions": 4,
+   "watermark_delay": "10 minutes",
+   "max_offsets_per_trigger": 10000,
+   "shuffle_partitions": 8,
+   "capacity_events_per_s": {
+    "mean": 7029.5,
+    "std": 30.2,
+    "runs": [
+     7064.3,
+     7014.7,
+     7009.6
+    ],
+    "n": 3
+   },
+   "batch_ms_median": {
+    "mean": 1395.3,
+    "std": 8.1,
+    "runs": [
+     1388,
+     1394,
+     1404
+    ],
+    "n": 3
+   },
+   "batch_ms_p95": {
+    "mean": 1604.7,
+    "std": 35.0,
+    "runs": [
+     1569,
+     1639,
+     1606
+    ],
+    "n": 3
+   },
+   "state_rows_max": [
+    283389,
+    283389,
+    283389
+   ],
+   "state_memory_bytes_max": [
+    70933544,
+    70940336,
+    70912775
+   ],
+   "state_dir_mb": [
+    1073.6,
+    1094.6,
+    1094.7
+   ],
+   "peak_rss_mb": [
+    3684,
+    3278,
+    3960
+   ],
+   "rows_dropped_by_watermark": [
+    0,
+    0,
+    0
+   ],
+   "equal_to_reference": [
+    true,
+    true,
+    true
+   ],
+   "pairs_total": [
+    28338032,
+    28338032,
+    28338032
+   ],
+   "distinct_keys": [
+    11347316,
+    11347316,
+    11347316
+   ],
+   "runs_started_while_busy": [],
+   "runs_postponed": [],
+   "power_ok_before_and_after": [
+    true,
+    true,
+    true
+   ]
+  }
+ ],
+ "throughput_missing_or_failed": [],
+ "cost": {
+  "compared": "same night, local[8], maxOffsetsPerTrigger 10000, 3 repetitions each: watermark 15 minutes (set 'best') vs 10 minutes (set 'baseline10min')",
+  "measured": {
+   "8_partitions": {
+    "capacity_events_per_s": {
+     "wm_15min_runs": [
+      7006.4,
+      6956.5,
+      7031.8
+     ],
+     "wm_10min_runs": [
+      7034.1,
+      7001.7,
+      7020.5
+     ],
+     "wm_15min_mean": 6998.2,
+     "wm_10min_mean": 7018.8,
+     "difference_15_minus_10": -20.6
+    },
+    "batch_ms_median": {
+     "wm_15min_runs": [
+      1414,
+      1418,
+      1398
+     ],
+     "wm_10min_runs": [
+      1405,
+      1400,
+      1406
+     ],
+     "wm_15min_mean": 1410,
+     "wm_10min_mean": 1403.7,
+     "difference_15_minus_10": 6.3
+    },
+    "batch_ms_p95": {
+     "wm_15min_runs": [
+      1603,
+      1611,
+      1589
+     ],
+     "wm_10min_runs": [
+      1585,
+      1595,
+      1601
+     ],
+     "wm_15min_mean": 1601,
+     "wm_10min_mean": 1593.7,
+     "difference_15_minus_10": 7.3
+    },
+    "state_rows_max": {
+     "wm_15min_runs": [
+      283389,
+      283389,
+      283389
+     ],
+     "wm_10min_runs": [
+      282996,
+      282996,
+      282996
+     ],
+     "wm_15min_mean": 283389,
+     "wm_10min_mean": 282996,
+     "difference_15_minus_10": 393
+    },
+    "state_memory_bytes_max": {
+     "wm_15min_runs": [
+      70942641,
+      70932445,
+      70939710
+     ],
+     "wm_10min_runs": [
+      70913008,
+      70916339,
+      70954305
+     ],
+     "wm_15min_mean": 70938265.3,
+     "wm_10min_mean": 70927884,
+     "difference_15_minus_10": 10381.3
+    },
+    "state_dir_mb": {
+     "wm_15min_runs": [
+      1095.6,
+      1095.6,
+      1095.5
+     ],
+     "wm_10min_runs": [
+      1090.3,
+      1090.3,
+      1090.3
+     ],
+     "wm_15min_mean": 1095.6,
+     "wm_10min_mean": 1090.3,
+     "difference_15_minus_10": 5.3
+    },
+    "checkpoint_dir_mb": {
+     "wm_15min_runs": [
+      1095.7,
+      1095.7,
+      1095.6
+     ],
+     "wm_10min_runs": [
+      1090.4,
+      1090.5,
+      1090.4
+     ],
+     "wm_15min_mean": 1095.7,
+     "wm_10min_mean": 1090.4,
+     "difference_15_minus_10": 5.3
+    },
+    "state_rows_removed": {
+     "wm_15min_runs": [
+      0,
+      0,
+      0
+     ],
+     "wm_10min_runs": [
+      0,
+      0,
+      0
+     ],
+     "wm_15min_mean": 0,
+     "wm_10min_mean": 0,
+     "difference_15_minus_10": 0
+    },
+    "peak_rss_mb": {
+     "wm_15min_runs": [
+      3590,
+      3781,
+      3897
+     ],
+     "wm_10min_runs": [
+      3679,
+      3728,
+      4080
+     ]
+    }
+   },
+   "4_partitions": {
+    "capacity_events_per_s": {
+     "wm_15min_runs": [
+      7046.9,
+      6967.7,
+      6960.4
+     ],
+     "wm_10min_runs": [
+      7064.3,
+      7014.7,
+      7009.6
+     ],
+     "wm_15min_mean": 6991.7,
+     "wm_10min_mean": 7029.5,
+     "difference_15_minus_10": -37.8
+    },
+    "batch_ms_median": {
+     "wm_15min_runs": [
+      1397,
+      1412,
+      1415
+     ],
+     "wm_10min_runs": [
+      1388,
+      1394,
+      1404
+     ],
+     "wm_15min_mean": 1408,
+     "wm_10min_mean": 1395.3,
+     "difference_15_minus_10": 12.7
+    },
+    "batch_ms_p95": {
+     "wm_15min_runs": [
+      1575,
+      1646,
+      1598
+     ],
+     "wm_10min_runs": [
+      1569,
+      1639,
+      1606
+     ],
+     "wm_15min_mean": 1606.3,
+     "wm_10min_mean": 1604.7,
+     "difference_15_minus_10": 1.6
+    },
+    "state_rows_max": {
+     "wm_15min_runs": [
+      283389,
+      283389,
+      283389
+     ],
+     "wm_10min_runs": [
+      283389,
+      283389,
+      283389
+     ],
+     "wm_15min_mean": 283389,
+     "wm_10min_mean": 283389,
+     "difference_15_minus_10": 0
+    },
+    "state_memory_bytes_max": {
+     "wm_15min_runs": [
+      70929107,
+      70912576,
+      70909915
+     ],
+     "wm_10min_runs": [
+      70933544,
+      70940336,
+      70912775
+     ],
+     "wm_15min_mean": 70917199.3,
+     "wm_10min_mean": 70928885,
+     "difference_15_minus_10": -11685.7
+    },
+    "state_dir_mb": {
+     "wm_15min_runs": [
+      1094.7,
+      1094.7,
+      1094.8
+     ],
+     "wm_10min_runs": [
+      1073.6,
+      1094.6,
+      1094.7
+     ],
+     "wm_15min_mean": 1094.7,
+     "wm_10min_mean": 1087.6,
+     "difference_15_minus_10": 7.1
+    },
+    "checkpoint_dir_mb": {
+     "wm_15min_runs": [
+      1094.8,
+      1094.9,
+      1094.9
+     ],
+     "wm_10min_runs": [
+      1073.8,
+      1094.7,
+      1094.9
+     ],
+     "wm_15min_mean": 1094.9,
+     "wm_10min_mean": 1087.8,
+     "difference_15_minus_10": 7.1
+    },
+    "state_rows_removed": {
+     "wm_15min_runs": [
+      0,
+      0,
+      0
+     ],
+     "wm_10min_runs": [
+      0,
+      0,
+      0
+     ],
+     "wm_15min_mean": 0,
+     "wm_10min_mean": 0,
+     "difference_15_minus_10": 0
+    },
+    "peak_rss_mb": {
+     "wm_15min_runs": [
+      3189,
+      3895,
+      3437
+     ],
+     "wm_10min_runs": [
+      3684,
+      3278,
+      3960
+     ]
+    }
+   }
+  },
+  "reading": {
+   "state": "8 partitions: state rows 283,389 (15 min) vs 282,996 (10 min); the 393 extra rows are sessions whose events were all dropped at 10 minutes, i.e. the difference is the recovered data, not extra retention. 4 partitions: state rows identical (283,389) for both delays. State memory and state directory size differ by well under 1% in both layouts.",
+   "why_no_state_growth_here": "state_rows_removed is 0 in every run: the processor's cleanup timer is last event + 24 h + 1 s, and the slice is one day, so no timer fires under either delay and the watermark delay cannot change how much state is held in this test",
+   "throughput": "capacity differs by -20.6 ev/s on 8 partitions and -37.8 ev/s on 4 partitions (15 min minus 10 min), inside the run-to-run spread (std 16-48 ev/s); no measurable throughput cost",
+   "note_10min_p8_baseline": "the 10 minute 8-partition runs process 9,093 fewer rows through the stateful operator, and r1 of that set started while busy (Spotlight mds and Docker Desktop above 50% CPU)"
+  },
+  "not_measured": {
+   "timer_cleanup_latency": "not measured (no timer fires in a one-day slice). By construction: timers fire when the watermark passes (last event + 24 h + 1 s) and the watermark is max event time minus the delay, so a session's state would be cleared 5 minutes of event time later with 15 minutes than with 10 (24 h 15 min after its last event instead of 24 h 10 min)",
+   "state_size_on_multi_day_stream": "not measured; expected extra state = sessions whose last event falls in a 5 minute event-time window, held 5 minutes longer",
+   "live_replay_latency": "not measured tonight; the sink is append-mode output of the stateful processor written per micro-batch, it does not wait for the watermark, so Kafka-to-delta latency is not expected to change",
+   "late_data_tolerance": "by construction a larger delay accepts events up to 15 minutes (plus one batch of event time, see cause JSON) behind the newest event seen on any partition instead of 10; whether real late events exist in live traffic was not measured"
+  }
+ },
+ "hygiene": {
+  "runs": 17,
+  "runs_started_while_busy": [
+   "cand_c8_p8_mo10000_wm13minutes",
+   "thr_baseline10min_c8_p8_mo10000_wm10minutes_r1"
+  ],
+  "runs_postponed_then_idle": [
+   "cand_c8_p8_mo10000_wm14minutes"
+  ],
+  "runs_power_not_ok": [],
+  "runs_failed_or_skipped": [],
+  "swap_growth_mb_max_over_runs": 0.0,
+  "power_first": {
+   "time": "2026-12-24T01:07:06",
+   "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+   "lowpowermode": "lowpowermode         0",
+   "on_ac": true,
+   "low_power_mode": false,
+   "ok": true
+  },
+  "power_last": {
+   "time": "2026-12-24T02:40:55",
+   "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+   "lowpowermode": "lowpowermode         0",
+   "on_ac": true,
+   "low_power_mode": false,
+   "ok": true
+  }
+ },
+ "resources": {
+  "free_disk_gb_start": 19.23,
+  "free_disk_gb_min_seen_before_or_after_runs": 16.18,
+  "free_disk_gb_end": 21.94,
+  "min_free_rule_gb": 8.0,
+  "swap_used_mb_start": 3011.0,
+  "swap_used_mb_now": 1923.06
+ },
+ "kafka": {
+  "topics_before": {
+   "time": "2026-12-24T01:06:53",
+   "topics": [
+    "__consumer_offsets",
+    "otto_d1",
+    "otto_d1_s20_crash",
+    "otto_d1_s20b",
+    "otto_h1_10s",
+    "otto_h1_crash",
+    "otto_h1_crash2",
+    "otto_h1_crash3",
+    "otto_h1_live2s",
+    "otto_h1_live2s_b",
+    "otto_synth_gap"
+   ]
+  },
+  "topics_created": [
+   {
+    "time": "2026-12-24T01:07:01",
+    "topic": "otto_f8_p8_1798063620",
+    "partitions": 8
+   },
+   {
+    "time": "2026-12-24T01:14:25",
+    "topic": "otto_f8_p4_1798064064",
+    "partitions": 4
+   },
+   {
+    "time": "2026-12-24T01:40:34",
+    "topic": "otto_f8_p8_1798065633",
+    "partitions": 8
+   },
+   {
+    "time": "2026-12-24T01:45:20",
+    "topic": "otto_f8_p4_1798065919",
+    "partitions": 4
+   },
+   {
+    "time": "2026-12-24T01:50:03",
+    "topic": "otto_f8_p8_1798066202",
+    "partitions": 8
+   },
+   {
+    "time": "2026-12-24T01:54:48",
+    "topic": "otto_f8_p4_1798066487",
+    "partitions": 4
+   },
+   {
+    "time": "2026-12-24T01:59:33",
+    "topic": "otto_f8_p8_1798066772",
+    "partitions": 8
+   },
+   {
+    "time": "2026-12-24T02:04:16",
+    "topic": "otto_f8_p4_1798067055",
+    "partitions": 4
+   },
+   {
+    "time": "2026-12-24T02:09:02",
+    "topic": "otto_f8_p8_1798067341",
+    "partitions": 8
+   },
+   {
+    "time": "2026-12-24T02:16:44",
+    "topic": "otto_f8_p4_1798067803",
+    "partitions": 4
+   },
+   {
+    "time": "2026-12-24T02:21:27",
+    "topic": "otto_f8_p8_1798068086",
+    "partitions": 8
+   },
+   {
+    "time": "2026-12-24T02:26:13",
+    "topic": "otto_f8_p4_1798068372",
+    "partitions": 4
+   },
+   {
+    "time": "2026-12-24T02:30:56",
+    "topic": "otto_f8_p8_1798068655",
+    "partitions": 8
+   },
+   {
+    "time": "2026-12-24T02:35:39",
+    "topic": "otto_f8_p4_1798068938",
+    "partitions": 4
+   }
+  ],
+  "topics_deleted": [
+   {
+    "time": "2026-12-24T01:15:07",
+    "topic": "otto_f8_p4_1798064064",
+    "returncode": 0
+   },
+   {
+    "time": "2026-12-24T01:45:19",
+    "topic": "otto_f8_p8_1798065633",
+    "returncode": 0
+   },
+   {
+    "time": "2026-12-24T01:50:02",
+    "topic": "otto_f8_p4_1798065919",
+    "returncode": 0
+   },
+   {
+    "time": "2026-12-24T01:54:47",
+    "topic": "otto_f8_p8_1798066202",
+    "returncode": 0
+   },
+   {
+    "time": "2026-12-24T01:59:32",
+    "topic": "otto_f8_p4_1798066487",
+    "returncode": 0
+   },
+   {
+    "time": "2026-12-24T02:04:15",
+    "topic": "otto_f8_p8_1798066772",
+    "returncode": 0
+   },
+   {
+    "time": "2026-12-24T02:09:00",
+    "topic": "otto_f8_p4_1798067055",
+    "returncode": 0
+   },
+   {
+    "time": "2026-12-24T02:16:43",
+    "topic": "otto_f8_p8_1798067341",
+    "returncode": 0
+   },
+   {
+    "time": "2026-12-24T02:21:26",
+    "topic": "otto_f8_p4_1798067803",
+    "returncode": 0
+   },
+   {
+    "time": "2026-12-24T02:26:12",
+    "topic": "otto_f8_p8_1798068086",
+    "returncode": 0
+   },
+   {
+    "time": "2026-12-24T02:30:55",
+    "topic": "otto_f8_p4_1798068372",
+    "returncode": 0
+   },
+   {
+    "time": "2026-12-24T02:35:38",
+    "topic": "otto_f8_p8_1798068655",
+    "returncode": 0
+   },
+   {
+    "time": "2026-12-24T02:40:22",
+    "topic": "otto_f8_p4_1798068938",
+    "returncode": 0
+   },
+   {
+    "time": "2026-12-24T02:40:48",
+    "topic": "otto_f8_p8_1798063620",
+    "returncode": 0
+   }
+  ],
+  "topics_after": [
+   "__consumer_offsets",
+   "otto_d1",
+   "otto_d1_s20_crash",
+   "otto_d1_s20b",
+   "otto_h1_10s",
+   "otto_h1_crash",
+   "otto_h1_crash2",
+   "otto_h1_crash3",
+   "otto_h1_live2s",
+   "otto_h1_live2s_b",
+   "otto_synth_gap"
+  ],
+  "pre_existing_topics_unchanged": true,
+  "test_topics_left": [],
+  "otto_kafka_stopped": true
+ },
+ "flag_file": {
+  "path": "/Users/muhammedabdullahozdemir/data/otto/night_flags/local_timing_active",
+  "created": "2026-12-24T01:02:29",
+  "removed": true,
+  "exists_now": false
+ },
+ "files": {
+  "code": [
+   "progress/streaming/f8_watermark.py"
+  ],
+  "results": [
+   "progress/streaming/results/f8_watermark_candidates.json",
+   "progress/streaming/results/f8_watermark_cause.json",
+   "progress/streaming/results/f8_watermark_summary.json",
+   "progress/streaming/results/f8_watermark_throughput.json"
+  ],
+  "work_dir_small_logs": "/Users/muhammedabdullahozdemir/data/otto/streaming/f8_work"
+ },
+ "rules_kept": "stream_job.py, producer.py and every other existing file unmodified; settings passed on the command line only; no commit, no push",
+ "decisions": [
+  {
+   "time": "2026-12-24T01:07:06",
+   "decision": "one 8-partition test topic (otto_f8_p8_1798063620) is preloaded once and reused (read from earliest with a new checkpoint each time) by the cause run and all candidate runs, so every candidate reads identical partitions and offsets; throughput repetitions use a new topic per run as in F7"
+  },
+  {
+   "time": "2026-12-24T01:15:19",
+   "decision": "cause run uses local[8] (not local[4]/local[2] as on 30 Nov) so that it doubles as the same-night 10-minute baseline for the 8-partition throughput; its batch offsets, watermarks and dropped count (9,093) are identical to f7_cores_c4_p8_cap_r1"
+  },
+  {
+   "time": "2026-12-24T01:15:19",
+   "decision": "offline model added (new file only): the topic dump plus an emulation of the Kafka source rate limiter and of the watermark reproduce every batch offset, every reported watermark and the dropped count exactly; it is used to pick candidate values, every candidate is still measured with a real stream run"
+  },
+  {
+   "time": "2026-12-24T01:15:19",
+   "decision": "family 1 (smaller maxOffsetsPerTrigger): one value, 5000, is run; the model predicts more loss, not less (79,068), because the late-row filter uses the previous batch's watermark and smaller batches shrink that slack; 2000 and 1000 are not run if 5000 confirms the direction (they would also take 5x-10x more batches)"
+  },
+  {
+   "time": "2026-12-24T01:15:19",
+   "decision": "family 2 (larger watermark delay): the model gives 797 s as the smallest zero-loss delay at maxOffsetsPerTrigger 10000, so 13 minutes (predicted 127 dropped, control below the threshold), 14 minutes (predicted 0) and 15 minutes (predicted 0) are run"
+  },
+  {
+   "time": "2026-12-24T01:29:43",
+   "decision": "cand_c8_p8_mo10000_wm13minutes: postponed 180 s because of busy processes [('Versions/A/Frameworks/Metadata.framework', 94.2)]; still busy after 3 postponements, run started and flagged 'started while busy'"
+  },
+  {
+   "time": "2026-12-24T01:35:25",
+   "decision": "cand_c8_p8_mo10000_wm14minutes: postponed 60 s because of busy processes [('Versions/A/Frameworks/Metadata.framework', 60.1)]; machine idle again"
+  },
+  {
+   "time": "2026-12-24T01:40:32",
+   "decision": "family 1 stopped after maxOffsetsPerTrigger 5000 (loss 79,068 > 9,093)"
+  },
+  {
+   "time": "2026-12-24T01:40:32",
+   "decision": "family 3 (other Kafka source setting) not run: family 2 already gives zero loss; the Spark docs list no option that aligns partitions by event time"
+  },
+  {
+   "time": "2026-12-24T01:40:32",
+   "decision": "chosen setting: watermark 15 minutes with maxOffsetsPerTrigger 10000 (14 minutes is also lossless but has only 43 s of margin over the 797 s threshold)"
+  },
+  {
+   "time": "2026-12-24T01:40:32",
+   "decision": "throughput: 3 repetitions each of local[8]+8 partitions and local[8]+4 partitions with the 15 minute watermark, order p8,p4 alternating; afterwards, time permitting, the same 3+3 with the original 10 minute watermark as a same-night baseline for the cost comparison (extra, not requested)"
+  },
+  {
+   "time": "2026-12-24T02:12:07",
+   "decision": "thr_baseline10min_c8_p8_mo10000_wm10minutes_r1: postponed 180 s because of busy processes [('Versions/A/Frameworks/Metadata.framework', 56.6), ('ktop.app/Contents/Frameworks/Docker Desk', 63.9), ('Versions/A/Frameworks/Metadata.framework', 109.8)]; still busy after 3 postponements, run started and flagged 'started while busy'"
+  },
+  {
+   "time": "2026-12-24T02:40:46",
+   "decision": "busy check in f8_watermark.py excludes only the Docker VM / com.docker processes (copied from f7_cores.py); 'Docker Desktop' helper was counted as busy once together with Spotlight (mds) before thr_baseline10min_c8_p8_..._r1, which is therefore flagged 'started while busy'; none of the six requested 15 minute runs was postponed or flagged"
+  }
+ ]
+}

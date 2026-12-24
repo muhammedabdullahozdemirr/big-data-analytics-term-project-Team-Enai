@@ -1,0 +1,1637 @@
+{
+ "experiment": "F8: throughput with the zero-loss setting, F7 layout (shuffle partitions 8, first test day, 100% sessions, capacity/backlog mode)",
+ "written": "2026-12-24T02:40:46",
+ "throughput_definition": "capacity_events_per_s = input rows / sum of micro-batch triggerExecution times (same as F5/F7)",
+ "reference": {
+  "pairs_total": 28338032,
+  "distinct_keys": 11347316
+ },
+ "table": [
+  {
+   "set": "best",
+   "spark_master": "local[8]",
+   "kafka_partitions": 8,
+   "watermark_delay": "15 minutes",
+   "max_offsets_per_trigger": 10000,
+   "shuffle_partitions": 8,
+   "capacity_events_per_s": {
+    "mean": 6998.2,
+    "std": 38.3,
+    "runs": [
+     7006.4,
+     6956.5,
+     7031.8
+    ],
+    "n": 3
+   },
+   "batch_ms_median": {
+    "mean": 1410,
+    "std": 10.6,
+    "runs": [
+     1414,
+     1418,
+     1398
+    ],
+    "n": 3
+   },
+   "batch_ms_p95": {
+    "mean": 1601,
+    "std": 11.1,
+    "runs": [
+     1603,
+     1611,
+     1589
+    ],
+    "n": 3
+   },
+   "state_rows_max": [
+    283389,
+    283389,
+    283389
+   ],
+   "state_memory_bytes_max": [
+    70942641,
+    70932445,
+    70939710
+   ],
+   "state_dir_mb": [
+    1095.6,
+    1095.6,
+    1095.5
+   ],
+   "peak_rss_mb": [
+    3590,
+    3781,
+    3897
+   ],
+   "rows_dropped_by_watermark": [
+    0,
+    0,
+    0
+   ],
+   "equal_to_reference": [
+    true,
+    true,
+    true
+   ],
+   "pairs_total": [
+    28338032,
+    28338032,
+    28338032
+   ],
+   "distinct_keys": [
+    11347316,
+    11347316,
+    11347316
+   ],
+   "runs_started_while_busy": [],
+   "runs_postponed": [],
+   "power_ok_before_and_after": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "set": "best",
+   "spark_master": "local[8]",
+   "kafka_partitions": 4,
+   "watermark_delay": "15 minutes",
+   "max_offsets_per_trigger": 10000,
+   "shuffle_partitions": 8,
+   "capacity_events_per_s": {
+    "mean": 6991.7,
+    "std": 48.0,
+    "runs": [
+     7046.9,
+     6967.7,
+     6960.4
+    ],
+    "n": 3
+   },
+   "batch_ms_median": {
+    "mean": 1408,
+    "std": 9.6,
+    "runs": [
+     1397,
+     1412,
+     1415
+    ],
+    "n": 3
+   },
+   "batch_ms_p95": {
+    "mean": 1606.3,
+    "std": 36.2,
+    "runs": [
+     1575,
+     1646,
+     1598
+    ],
+    "n": 3
+   },
+   "state_rows_max": [
+    283389,
+    283389,
+    283389
+   ],
+   "state_memory_bytes_max": [
+    70929107,
+    70912576,
+    70909915
+   ],
+   "state_dir_mb": [
+    1094.7,
+    1094.7,
+    1094.8
+   ],
+   "peak_rss_mb": [
+    3189,
+    3895,
+    3437
+   ],
+   "rows_dropped_by_watermark": [
+    0,
+    0,
+    0
+   ],
+   "equal_to_reference": [
+    true,
+    true,
+    true
+   ],
+   "pairs_total": [
+    28338032,
+    28338032,
+    28338032
+   ],
+   "distinct_keys": [
+    11347316,
+    11347316,
+    11347316
+   ],
+   "runs_started_while_busy": [],
+   "runs_postponed": [],
+   "power_ok_before_and_after": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "set": "baseline10min",
+   "spark_master": "local[8]",
+   "kafka_partitions": 8,
+   "watermark_delay": "10 minutes",
+   "max_offsets_per_trigger": 10000,
+   "shuffle_partitions": 8,
+   "capacity_events_per_s": {
+    "mean": 7018.8,
+    "std": 16.3,
+    "runs": [
+     7034.1,
+     7001.7,
+     7020.5
+    ],
+    "n": 3
+   },
+   "batch_ms_median": {
+    "mean": 1403.7,
+    "std": 3.2,
+    "runs": [
+     1405,
+     1400,
+     1406
+    ],
+    "n": 3
+   },
+   "batch_ms_p95": {
+    "mean": 1593.7,
+    "std": 8.1,
+    "runs": [
+     1585,
+     1595,
+     1601
+    ],
+    "n": 3
+   },
+   "state_rows_max": [
+    282996,
+    282996,
+    282996
+   ],
+   "state_memory_bytes_max": [
+    70913008,
+    70916339,
+    70954305
+   ],
+   "state_dir_mb": [
+    1090.3,
+    1090.3,
+    1090.3
+   ],
+   "peak_rss_mb": [
+    3679,
+    3728,
+    4080
+   ],
+   "rows_dropped_by_watermark": [
+    9093,
+    9093,
+    9093
+   ],
+   "equal_to_reference": [
+    false,
+    false,
+    false
+   ],
+   "pairs_total": [
+    28131802,
+    28131802,
+    28131802
+   ],
+   "distinct_keys": [
+    11284222,
+    11284222,
+    11284222
+   ],
+   "runs_started_while_busy": [
+    "thr_baseline10min_c8_p8_mo10000_wm10minutes_r1"
+   ],
+   "runs_postponed": [
+    "thr_baseline10min_c8_p8_mo10000_wm10minutes_r1"
+   ],
+   "power_ok_before_and_after": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "set": "baseline10min",
+   "spark_master": "local[8]",
+   "kafka_partitions": 4,
+   "watermark_delay": "10 minutes",
+   "max_offsets_per_trigger": 10000,
+   "shuffle_partitions": 8,
+   "capacity_events_per_s": {
+    "mean": 7029.5,
+    "std": 30.2,
+    "runs": [
+     7064.3,
+     7014.7,
+     7009.6
+    ],
+    "n": 3
+   },
+   "batch_ms_median": {
+    "mean": 1395.3,
+    "std": 8.1,
+    "runs": [
+     1388,
+     1394,
+     1404
+    ],
+    "n": 3
+   },
+   "batch_ms_p95": {
+    "mean": 1604.7,
+    "std": 35.0,
+    "runs": [
+     1569,
+     1639,
+     1606
+    ],
+    "n": 3
+   },
+   "state_rows_max": [
+    283389,
+    283389,
+    283389
+   ],
+   "state_memory_bytes_max": [
+    70933544,
+    70940336,
+    70912775
+   ],
+   "state_dir_mb": [
+    1073.6,
+    1094.6,
+    1094.7
+   ],
+   "peak_rss_mb": [
+    3684,
+    3278,
+    3960
+   ],
+   "rows_dropped_by_watermark": [
+    0,
+    0,
+    0
+   ],
+   "equal_to_reference": [
+    true,
+    true,
+    true
+   ],
+   "pairs_total": [
+    28338032,
+    28338032,
+    28338032
+   ],
+   "distinct_keys": [
+    11347316,
+    11347316,
+    11347316
+   ],
+   "runs_started_while_busy": [],
+   "runs_postponed": [],
+   "power_ok_before_and_after": [
+    true,
+    true,
+    true
+   ]
+  }
+ ],
+ "missing_or_failed": [],
+ "cost": {
+  "compared": "same night, local[8], maxOffsetsPerTrigger 10000, 3 repetitions each: watermark 15 minutes (set 'best') vs 10 minutes (set 'baseline10min')",
+  "measured": {
+   "8_partitions": {
+    "capacity_events_per_s": {
+     "wm_15min_runs": [
+      7006.4,
+      6956.5,
+      7031.8
+     ],
+     "wm_10min_runs": [
+      7034.1,
+      7001.7,
+      7020.5
+     ],
+     "wm_15min_mean": 6998.2,
+     "wm_10min_mean": 7018.8,
+     "difference_15_minus_10": -20.6
+    },
+    "batch_ms_median": {
+     "wm_15min_runs": [
+      1414,
+      1418,
+      1398
+     ],
+     "wm_10min_runs": [
+      1405,
+      1400,
+      1406
+     ],
+     "wm_15min_mean": 1410,
+     "wm_10min_mean": 1403.7,
+     "difference_15_minus_10": 6.3
+    },
+    "batch_ms_p95": {
+     "wm_15min_runs": [
+      1603,
+      1611,
+      1589
+     ],
+     "wm_10min_runs": [
+      1585,
+      1595,
+      1601
+     ],
+     "wm_15min_mean": 1601,
+     "wm_10min_mean": 1593.7,
+     "difference_15_minus_10": 7.3
+    },
+    "state_rows_max": {
+     "wm_15min_runs": [
+      283389,
+      283389,
+      283389
+     ],
+     "wm_10min_runs": [
+      282996,
+      282996,
+      282996
+     ],
+     "wm_15min_mean": 283389,
+     "wm_10min_mean": 282996,
+     "difference_15_minus_10": 393
+    },
+    "state_memory_bytes_max": {
+     "wm_15min_runs": [
+      70942641,
+      70932445,
+      70939710
+     ],
+     "wm_10min_runs": [
+      70913008,
+      70916339,
+      70954305
+     ],
+     "wm_15min_mean": 70938265.3,
+     "wm_10min_mean": 70927884,
+     "difference_15_minus_10": 10381.3
+    },
+    "state_dir_mb": {
+     "wm_15min_runs": [
+      1095.6,
+      1095.6,
+      1095.5
+     ],
+     "wm_10min_runs": [
+      1090.3,
+      1090.3,
+      1090.3
+     ],
+     "wm_15min_mean": 1095.6,
+     "wm_10min_mean": 1090.3,
+     "difference_15_minus_10": 5.3
+    },
+    "checkpoint_dir_mb": {
+     "wm_15min_runs": [
+      1095.7,
+      1095.7,
+      1095.6
+     ],
+     "wm_10min_runs": [
+      1090.4,
+      1090.5,
+      1090.4
+     ],
+     "wm_15min_mean": 1095.7,
+     "wm_10min_mean": 1090.4,
+     "difference_15_minus_10": 5.3
+    },
+    "state_rows_removed": {
+     "wm_15min_runs": [
+      0,
+      0,
+      0
+     ],
+     "wm_10min_runs": [
+      0,
+      0,
+      0
+     ],
+     "wm_15min_mean": 0,
+     "wm_10min_mean": 0,
+     "difference_15_minus_10": 0
+    },
+    "peak_rss_mb": {
+     "wm_15min_runs": [
+      3590,
+      3781,
+      3897
+     ],
+     "wm_10min_runs": [
+      3679,
+      3728,
+      4080
+     ]
+    }
+   },
+   "4_partitions": {
+    "capacity_events_per_s": {
+     "wm_15min_runs": [
+      7046.9,
+      6967.7,
+      6960.4
+     ],
+     "wm_10min_runs": [
+      7064.3,
+      7014.7,
+      7009.6
+     ],
+     "wm_15min_mean": 6991.7,
+     "wm_10min_mean": 7029.5,
+     "difference_15_minus_10": -37.8
+    },
+    "batch_ms_median": {
+     "wm_15min_runs": [
+      1397,
+      1412,
+      1415
+     ],
+     "wm_10min_runs": [
+      1388,
+      1394,
+      1404
+     ],
+     "wm_15min_mean": 1408,
+     "wm_10min_mean": 1395.3,
+     "difference_15_minus_10": 12.7
+    },
+    "batch_ms_p95": {
+     "wm_15min_runs": [
+      1575,
+      1646,
+      1598
+     ],
+     "wm_10min_runs": [
+      1569,
+      1639,
+      1606
+     ],
+     "wm_15min_mean": 1606.3,
+     "wm_10min_mean": 1604.7,
+     "difference_15_minus_10": 1.6
+    },
+    "state_rows_max": {
+     "wm_15min_runs": [
+      283389,
+      283389,
+      283389
+     ],
+     "wm_10min_runs": [
+      283389,
+      283389,
+      283389
+     ],
+     "wm_15min_mean": 283389,
+     "wm_10min_mean": 283389,
+     "difference_15_minus_10": 0
+    },
+    "state_memory_bytes_max": {
+     "wm_15min_runs": [
+      70929107,
+      70912576,
+      70909915
+     ],
+     "wm_10min_runs": [
+      70933544,
+      70940336,
+      70912775
+     ],
+     "wm_15min_mean": 70917199.3,
+     "wm_10min_mean": 70928885,
+     "difference_15_minus_10": -11685.7
+    },
+    "state_dir_mb": {
+     "wm_15min_runs": [
+      1094.7,
+      1094.7,
+      1094.8
+     ],
+     "wm_10min_runs": [
+      1073.6,
+      1094.6,
+      1094.7
+     ],
+     "wm_15min_mean": 1094.7,
+     "wm_10min_mean": 1087.6,
+     "difference_15_minus_10": 7.1
+    },
+    "checkpoint_dir_mb": {
+     "wm_15min_runs": [
+      1094.8,
+      1094.9,
+      1094.9
+     ],
+     "wm_10min_runs": [
+      1073.8,
+      1094.7,
+      1094.9
+     ],
+     "wm_15min_mean": 1094.9,
+     "wm_10min_mean": 1087.8,
+     "difference_15_minus_10": 7.1
+    },
+    "state_rows_removed": {
+     "wm_15min_runs": [
+      0,
+      0,
+      0
+     ],
+     "wm_10min_runs": [
+      0,
+      0,
+      0
+     ],
+     "wm_15min_mean": 0,
+     "wm_10min_mean": 0,
+     "difference_15_minus_10": 0
+    },
+    "peak_rss_mb": {
+     "wm_15min_runs": [
+      3189,
+      3895,
+      3437
+     ],
+     "wm_10min_runs": [
+      3684,
+      3278,
+      3960
+     ]
+    }
+   }
+  },
+  "reading": {
+   "state": "8 partitions: state rows 283,389 (15 min) vs 282,996 (10 min); the 393 extra rows are sessions whose events were all dropped at 10 minutes, i.e. the difference is the recovered data, not extra retention. 4 partitions: state rows identical (283,389) for both delays. State memory and state directory size differ by well under 1% in both layouts.",
+   "why_no_state_growth_here": "state_rows_removed is 0 in every run: the processor's cleanup timer is last event + 24 h + 1 s, and the slice is one day, so no timer fires under either delay and the watermark delay cannot change how much state is held in this test",
+   "throughput": "capacity differs by -20.6 ev/s on 8 partitions and -37.8 ev/s on 4 partitions (15 min minus 10 min), inside the run-to-run spread (std 16-48 ev/s); no measurable throughput cost",
+   "note_10min_p8_baseline": "the 10 minute 8-partition runs process 9,093 fewer rows through the stateful operator, and r1 of that set started while busy (Spotlight mds and Docker Desktop above 50% CPU)"
+  },
+  "not_measured": {
+   "timer_cleanup_latency": "not measured (no timer fires in a one-day slice). By construction: timers fire when the watermark passes (last event + 24 h + 1 s) and the watermark is max event time minus the delay, so a session's state would be cleared 5 minutes of event time later with 15 minutes than with 10 (24 h 15 min after its last event instead of 24 h 10 min)",
+   "state_size_on_multi_day_stream": "not measured; expected extra state = sessions whose last event falls in a 5 minute event-time window, held 5 minutes longer",
+   "live_replay_latency": "not measured tonight; the sink is append-mode output of the stateful processor written per micro-batch, it does not wait for the watermark, so Kafka-to-delta latency is not expected to change",
+   "late_data_tolerance": "by construction a larger delay accepts events up to 15 minutes (plus one batch of event time, see cause JSON) behind the newest event seen on any partition instead of 10; whether real late events exist in live traffic was not measured"
+  }
+ },
+ "runs": [
+  {
+   "run": "thr_best_c8_p8_mo10000_wm15minutes_r1",
+   "topic": "otto_f8_p8_1798065633",
+   "spark_master": "local[8]",
+   "cores": 8,
+   "kafka_partitions": 8,
+   "shuffle_partitions": 8,
+   "max_offsets_per_trigger": 10000,
+   "watermark_delay": "15 minutes",
+   "mode": "capacity (backlog, availableNow, back-to-back batches)",
+   "slice": "first test day, 100% of sessions (F7 layout)",
+   "driver_mem": "4g",
+   "wall_s": 275.0,
+   "power_before": {
+    "time": "2026-12-24T01:40:40",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_after": {
+    "time": "2026-12-24T01:45:15",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_wait_s": 0,
+   "busy_postponed_s": 0,
+   "busy_processes_seen": [],
+   "busy_at_start": [],
+   "started_while_busy": false,
+   "swap_used_mb_before": 2019.06,
+   "swap_growth_mb_max": 0.0,
+   "free_disk_gb_before": 22.08,
+   "input_rows": 1840512,
+   "batches": 185,
+   "rows_dropped_by_watermark": 0,
+   "pairs_total": 28338032,
+   "distinct_keys": 11347316,
+   "reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316
+   },
+   "fingerprint_vs_reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316,
+    "keys_count_differs": 0,
+    "keys_only_in_reference": 0,
+    "keys_only_in_run": 0,
+    "equal": true
+   },
+   "equal_to_reference": true,
+   "capacity_events_per_s": 7006.4,
+   "sum_batch_s": 262.7,
+   "batch_ms_median": 1414,
+   "batch_ms_p95": 1603,
+   "batch_ms_max": 6217,
+   "state_rows_max": 283389,
+   "state_rows_last": 283389,
+   "state_rows_removed": 0,
+   "state_memory_bytes_max": 70942641,
+   "state_dir_mb": 1095.6,
+   "checkpoint_dir_mb": 1095.7,
+   "deltas_dir_mb": 95.7,
+   "peak_rss": {
+    "total_mb": 3590,
+    "jvm_mb": 2043,
+    "python_mb": 1547,
+    "processes": 15,
+    "s_after_start": 205,
+    "samples": 133,
+    "note": "sum of RSS over the stream_job.py process tree, sampled every 2 s with ps; Kafka (Docker) not included"
+   },
+   "free_disk_gb_after": 20.89,
+   "tag": "best",
+   "rep": 1,
+   "producer_preload_s": 6.3
+  },
+  {
+   "run": "thr_best_c8_p4_mo10000_wm15minutes_r1",
+   "topic": "otto_f8_p4_1798065919",
+   "spark_master": "local[8]",
+   "cores": 8,
+   "kafka_partitions": 4,
+   "shuffle_partitions": 8,
+   "max_offsets_per_trigger": 10000,
+   "watermark_delay": "15 minutes",
+   "mode": "capacity (backlog, availableNow, back-to-back batches)",
+   "slice": "first test day, 100% of sessions (F7 layout)",
+   "driver_mem": "4g",
+   "wall_s": 273.2,
+   "power_before": {
+    "time": "2026-12-24T01:45:25",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_after": {
+    "time": "2026-12-24T01:49:58",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_wait_s": 0,
+   "busy_postponed_s": 0,
+   "busy_processes_seen": [],
+   "busy_at_start": [],
+   "started_while_busy": false,
+   "swap_used_mb_before": 1963.06,
+   "swap_growth_mb_max": 0.0,
+   "free_disk_gb_before": 21.88,
+   "input_rows": 1840512,
+   "batches": 185,
+   "rows_dropped_by_watermark": 0,
+   "pairs_total": 28338032,
+   "distinct_keys": 11347316,
+   "reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316
+   },
+   "fingerprint_vs_reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316,
+    "keys_count_differs": 0,
+    "keys_only_in_reference": 0,
+    "keys_only_in_run": 0,
+    "equal": true
+   },
+   "equal_to_reference": true,
+   "capacity_events_per_s": 7046.9,
+   "sum_batch_s": 261.2,
+   "batch_ms_median": 1397,
+   "batch_ms_p95": 1575,
+   "batch_ms_max": 5887,
+   "state_rows_max": 283389,
+   "state_rows_last": 283389,
+   "state_rows_removed": 0,
+   "state_memory_bytes_max": 70929107,
+   "state_dir_mb": 1094.7,
+   "checkpoint_dir_mb": 1094.8,
+   "deltas_dir_mb": 95.5,
+   "peak_rss": {
+    "total_mb": 3189,
+    "jvm_mb": 1632,
+    "python_mb": 1557,
+    "processes": 11,
+    "s_after_start": 267,
+    "samples": 132,
+    "note": "sum of RSS over the stream_job.py process tree, sampled every 2 s with ps; Kafka (Docker) not included"
+   },
+   "free_disk_gb_after": 20.89,
+   "tag": "best",
+   "rep": 1,
+   "producer_preload_s": 4.7
+  },
+  {
+   "run": "thr_best_c8_p8_mo10000_wm15minutes_r2",
+   "topic": "otto_f8_p8_1798066202",
+   "spark_master": "local[8]",
+   "cores": 8,
+   "kafka_partitions": 8,
+   "shuffle_partitions": 8,
+   "max_offsets_per_trigger": 10000,
+   "watermark_delay": "15 minutes",
+   "mode": "capacity (backlog, availableNow, back-to-back batches)",
+   "slice": "first test day, 100% of sessions (F7 layout)",
+   "driver_mem": "4g",
+   "wall_s": 275.3,
+   "power_before": {
+    "time": "2026-12-24T01:50:08",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_after": {
+    "time": "2026-12-24T01:54:43",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_wait_s": 0,
+   "busy_postponed_s": 0,
+   "busy_processes_seen": [],
+   "busy_at_start": [],
+   "started_while_busy": false,
+   "swap_used_mb_before": 1963.06,
+   "swap_growth_mb_max": 0.0,
+   "free_disk_gb_before": 21.92,
+   "input_rows": 1840512,
+   "batches": 185,
+   "rows_dropped_by_watermark": 0,
+   "pairs_total": 28338032,
+   "distinct_keys": 11347316,
+   "reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316
+   },
+   "fingerprint_vs_reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316,
+    "keys_count_differs": 0,
+    "keys_only_in_reference": 0,
+    "keys_only_in_run": 0,
+    "equal": true
+   },
+   "equal_to_reference": true,
+   "capacity_events_per_s": 6956.5,
+   "sum_batch_s": 264.6,
+   "batch_ms_median": 1418,
+   "batch_ms_p95": 1611,
+   "batch_ms_max": 6391,
+   "state_rows_max": 283389,
+   "state_rows_last": 283389,
+   "state_rows_removed": 0,
+   "state_memory_bytes_max": 70932445,
+   "state_dir_mb": 1095.6,
+   "checkpoint_dir_mb": 1095.7,
+   "deltas_dir_mb": 95.7,
+   "peak_rss": {
+    "total_mb": 3781,
+    "jvm_mb": 2224,
+    "python_mb": 1557,
+    "processes": 11,
+    "s_after_start": 271,
+    "samples": 133,
+    "note": "sum of RSS over the stream_job.py process tree, sampled every 2 s with ps; Kafka (Docker) not included"
+   },
+   "free_disk_gb_after": 20.86,
+   "tag": "best",
+   "rep": 2,
+   "producer_preload_s": 4.9
+  },
+  {
+   "run": "thr_best_c8_p4_mo10000_wm15minutes_r2",
+   "topic": "otto_f8_p4_1798066487",
+   "spark_master": "local[8]",
+   "cores": 8,
+   "kafka_partitions": 4,
+   "shuffle_partitions": 8,
+   "max_offsets_per_trigger": 10000,
+   "watermark_delay": "15 minutes",
+   "mode": "capacity (backlog, availableNow, back-to-back batches)",
+   "slice": "first test day, 100% of sessions (F7 layout)",
+   "driver_mem": "4g",
+   "wall_s": 275.3,
+   "power_before": {
+    "time": "2026-12-24T01:54:54",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_after": {
+    "time": "2026-12-24T01:59:29",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_wait_s": 0,
+   "busy_postponed_s": 0,
+   "busy_processes_seen": [],
+   "busy_at_start": [],
+   "started_while_busy": false,
+   "swap_used_mb_before": 1963.06,
+   "swap_growth_mb_max": 0.0,
+   "free_disk_gb_before": 21.92,
+   "input_rows": 1840512,
+   "batches": 185,
+   "rows_dropped_by_watermark": 0,
+   "pairs_total": 28338032,
+   "distinct_keys": 11347316,
+   "reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316
+   },
+   "fingerprint_vs_reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316,
+    "keys_count_differs": 0,
+    "keys_only_in_reference": 0,
+    "keys_only_in_run": 0,
+    "equal": true
+   },
+   "equal_to_reference": true,
+   "capacity_events_per_s": 6967.7,
+   "sum_batch_s": 264.1,
+   "batch_ms_median": 1412,
+   "batch_ms_p95": 1646,
+   "batch_ms_max": 5946,
+   "state_rows_max": 283389,
+   "state_rows_last": 283389,
+   "state_rows_removed": 0,
+   "state_memory_bytes_max": 70912576,
+   "state_dir_mb": 1094.7,
+   "checkpoint_dir_mb": 1094.9,
+   "deltas_dir_mb": 95.5,
+   "peak_rss": {
+    "total_mb": 3895,
+    "jvm_mb": 2448,
+    "python_mb": 1447,
+    "processes": 11,
+    "s_after_start": 211,
+    "samples": 133,
+    "note": "sum of RSS over the stream_job.py process tree, sampled every 2 s with ps; Kafka (Docker) not included"
+   },
+   "free_disk_gb_after": 20.88,
+   "tag": "best",
+   "rep": 2,
+   "producer_preload_s": 5.5
+  },
+  {
+   "run": "thr_best_c8_p8_mo10000_wm15minutes_r3",
+   "topic": "otto_f8_p8_1798066772",
+   "spark_master": "local[8]",
+   "cores": 8,
+   "kafka_partitions": 8,
+   "shuffle_partitions": 8,
+   "max_offsets_per_trigger": 10000,
+   "watermark_delay": "15 minutes",
+   "mode": "capacity (backlog, availableNow, back-to-back batches)",
+   "slice": "first test day, 100% of sessions (F7 layout)",
+   "driver_mem": "4g",
+   "wall_s": 273.3,
+   "power_before": {
+    "time": "2026-12-24T01:59:39",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_after": {
+    "time": "2026-12-24T02:04:12",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_wait_s": 0,
+   "busy_postponed_s": 0,
+   "busy_processes_seen": [],
+   "busy_at_start": [],
+   "started_while_busy": false,
+   "swap_used_mb_before": 1963.06,
+   "swap_growth_mb_max": 0.0,
+   "free_disk_gb_before": 21.86,
+   "input_rows": 1840512,
+   "batches": 185,
+   "rows_dropped_by_watermark": 0,
+   "pairs_total": 28338032,
+   "distinct_keys": 11347316,
+   "reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316
+   },
+   "fingerprint_vs_reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316,
+    "keys_count_differs": 0,
+    "keys_only_in_reference": 0,
+    "keys_only_in_run": 0,
+    "equal": true
+   },
+   "equal_to_reference": true,
+   "capacity_events_per_s": 7031.8,
+   "sum_batch_s": 261.7,
+   "batch_ms_median": 1398,
+   "batch_ms_p95": 1589,
+   "batch_ms_max": 6076,
+   "state_rows_max": 283389,
+   "state_rows_last": 283389,
+   "state_rows_removed": 0,
+   "state_memory_bytes_max": 70939710,
+   "state_dir_mb": 1095.5,
+   "checkpoint_dir_mb": 1095.6,
+   "deltas_dir_mb": 95.7,
+   "peak_rss": {
+    "total_mb": 3897,
+    "jvm_mb": 2380,
+    "python_mb": 1516,
+    "processes": 11,
+    "s_after_start": 269,
+    "samples": 132,
+    "note": "sum of RSS over the stream_job.py process tree, sampled every 2 s with ps; Kafka (Docker) not included"
+   },
+   "free_disk_gb_after": 20.86,
+   "tag": "best",
+   "rep": 3,
+   "producer_preload_s": 4.9
+  },
+  {
+   "run": "thr_best_c8_p4_mo10000_wm15minutes_r3",
+   "topic": "otto_f8_p4_1798067055",
+   "spark_master": "local[8]",
+   "cores": 8,
+   "kafka_partitions": 4,
+   "shuffle_partitions": 8,
+   "max_offsets_per_trigger": 10000,
+   "watermark_delay": "15 minutes",
+   "mode": "capacity (backlog, availableNow, back-to-back batches)",
+   "slice": "first test day, 100% of sessions (F7 layout)",
+   "driver_mem": "4g",
+   "wall_s": 275.2,
+   "power_before": {
+    "time": "2026-12-24T02:04:22",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_after": {
+    "time": "2026-12-24T02:08:57",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_wait_s": 0,
+   "busy_postponed_s": 0,
+   "busy_processes_seen": [],
+   "busy_at_start": [],
+   "started_while_busy": false,
+   "swap_used_mb_before": 1963.06,
+   "swap_growth_mb_max": 0.0,
+   "free_disk_gb_before": 21.86,
+   "input_rows": 1840512,
+   "batches": 185,
+   "rows_dropped_by_watermark": 0,
+   "pairs_total": 28338032,
+   "distinct_keys": 11347316,
+   "reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316
+   },
+   "fingerprint_vs_reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316,
+    "keys_count_differs": 0,
+    "keys_only_in_reference": 0,
+    "keys_only_in_run": 0,
+    "equal": true
+   },
+   "equal_to_reference": true,
+   "capacity_events_per_s": 6960.4,
+   "sum_batch_s": 264.4,
+   "batch_ms_median": 1415,
+   "batch_ms_p95": 1598,
+   "batch_ms_max": 6194,
+   "state_rows_max": 283389,
+   "state_rows_last": 283389,
+   "state_rows_removed": 0,
+   "state_memory_bytes_max": 70909915,
+   "state_dir_mb": 1094.8,
+   "checkpoint_dir_mb": 1094.9,
+   "deltas_dir_mb": 95.5,
+   "peak_rss": {
+    "total_mb": 3437,
+    "jvm_mb": 2661,
+    "python_mb": 777,
+    "processes": 11,
+    "s_after_start": 273,
+    "samples": 133,
+    "note": "sum of RSS over the stream_job.py process tree, sampled every 2 s with ps; Kafka (Docker) not included"
+   },
+   "free_disk_gb_after": 20.87,
+   "tag": "best",
+   "rep": 3,
+   "producer_preload_s": 4.8
+  },
+  {
+   "run": "thr_baseline10min_c8_p8_mo10000_wm10minutes_r1",
+   "topic": "otto_f8_p8_1798067341",
+   "spark_master": "local[8]",
+   "cores": 8,
+   "kafka_partitions": 8,
+   "shuffle_partitions": 8,
+   "max_offsets_per_trigger": 10000,
+   "watermark_delay": "10 minutes",
+   "mode": "capacity (backlog, availableNow, back-to-back batches)",
+   "slice": "first test day, 100% of sessions (F7 layout)",
+   "driver_mem": "4g",
+   "wall_s": 272.9,
+   "power_before": {
+    "time": "2026-12-24T02:09:07",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_after": {
+    "time": "2026-12-24T02:16:40",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_wait_s": 0,
+   "busy_postponed_s": 180,
+   "busy_processes_seen": [
+    {
+     "pid": 388,
+     "cpu_pct": 56.6,
+     "cmd": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework"
+    },
+    {
+     "pid": 12181,
+     "cpu_pct": 63.9,
+     "cmd": "/Applications/Docker.app/Contents/MacOS/Docker Desktop.app/Contents/Frameworks/Docker Desk"
+    },
+    {
+     "pid": 558,
+     "cpu_pct": 109.8,
+     "cmd": "/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework"
+    }
+   ],
+   "busy_at_start": [
+    {
+     "pid": 12181,
+     "cpu_pct": 67.3,
+     "cmd": "/Applications/Docker.app/Contents/MacOS/Docker Desktop.app/Contents/Frameworks/Docker Desk"
+    }
+   ],
+   "started_while_busy": true,
+   "swap_used_mb_before": 1947.06,
+   "swap_growth_mb_max": 0.0,
+   "free_disk_gb_before": 21.92,
+   "input_rows": 1840512,
+   "batches": 185,
+   "rows_dropped_by_watermark": 9093,
+   "pairs_total": 28131802,
+   "distinct_keys": 11284222,
+   "reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316
+   },
+   "fingerprint_vs_reference": {
+    "pairs_total": 28131802,
+    "distinct_keys": 11284222,
+    "keys_count_differs": 50994,
+    "keys_only_in_reference": 70706,
+    "keys_only_in_run": 7612,
+    "equal": false
+   },
+   "equal_to_reference": false,
+   "capacity_events_per_s": 7034.1,
+   "sum_batch_s": 261.7,
+   "batch_ms_median": 1405,
+   "batch_ms_p95": 1585,
+   "batch_ms_max": 6021,
+   "state_rows_max": 282996,
+   "state_rows_last": 282996,
+   "state_rows_removed": 0,
+   "state_memory_bytes_max": 70913008,
+   "state_dir_mb": 1090.3,
+   "checkpoint_dir_mb": 1090.4,
+   "deltas_dir_mb": 95.1,
+   "peak_rss": {
+    "total_mb": 3679,
+    "jvm_mb": 2202,
+    "python_mb": 1477,
+    "processes": 11,
+    "s_after_start": 269,
+    "samples": 132,
+    "note": "sum of RSS over the stream_job.py process tree, sampled every 2 s with ps; Kafka (Docker) not included"
+   },
+   "free_disk_gb_after": 20.86,
+   "tag": "baseline10min",
+   "rep": 1,
+   "producer_preload_s": 4.8
+  },
+  {
+   "run": "thr_baseline10min_c8_p4_mo10000_wm10minutes_r1",
+   "topic": "otto_f8_p4_1798067803",
+   "spark_master": "local[8]",
+   "cores": 8,
+   "kafka_partitions": 4,
+   "shuffle_partitions": 8,
+   "max_offsets_per_trigger": 10000,
+   "watermark_delay": "10 minutes",
+   "mode": "capacity (backlog, availableNow, back-to-back batches)",
+   "slice": "first test day, 100% of sessions (F7 layout)",
+   "driver_mem": "4g",
+   "wall_s": 273.1,
+   "power_before": {
+    "time": "2026-12-24T02:16:49",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_after": {
+    "time": "2026-12-24T02:21:22",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_wait_s": 0,
+   "busy_postponed_s": 0,
+   "busy_processes_seen": [],
+   "busy_at_start": [],
+   "started_while_busy": false,
+   "swap_used_mb_before": 1947.06,
+   "swap_growth_mb_max": 0.0,
+   "free_disk_gb_before": 21.91,
+   "input_rows": 1840512,
+   "batches": 185,
+   "rows_dropped_by_watermark": 0,
+   "pairs_total": 28338032,
+   "distinct_keys": 11347316,
+   "reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316
+   },
+   "fingerprint_vs_reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316,
+    "keys_count_differs": 0,
+    "keys_only_in_reference": 0,
+    "keys_only_in_run": 0,
+    "equal": true
+   },
+   "equal_to_reference": true,
+   "capacity_events_per_s": 7064.3,
+   "sum_batch_s": 260.5,
+   "batch_ms_median": 1388,
+   "batch_ms_p95": 1569,
+   "batch_ms_max": 5944,
+   "state_rows_max": 283389,
+   "state_rows_last": 283389,
+   "state_rows_removed": 0,
+   "state_memory_bytes_max": 70933544,
+   "state_dir_mb": 1073.6,
+   "checkpoint_dir_mb": 1073.8,
+   "deltas_dir_mb": 95.5,
+   "peak_rss": {
+    "total_mb": 3684,
+    "jvm_mb": 2121,
+    "python_mb": 1563,
+    "processes": 16,
+    "s_after_start": 192,
+    "samples": 132,
+    "note": "sum of RSS over the stream_job.py process tree, sampled every 2 s with ps; Kafka (Docker) not included"
+   },
+   "free_disk_gb_after": 20.87,
+   "tag": "baseline10min",
+   "rep": 1,
+   "producer_preload_s": 4.7
+  },
+  {
+   "run": "thr_baseline10min_c8_p8_mo10000_wm10minutes_r2",
+   "topic": "otto_f8_p8_1798068086",
+   "spark_master": "local[8]",
+   "cores": 8,
+   "kafka_partitions": 8,
+   "shuffle_partitions": 8,
+   "max_offsets_per_trigger": 10000,
+   "watermark_delay": "10 minutes",
+   "mode": "capacity (backlog, availableNow, back-to-back batches)",
+   "slice": "first test day, 100% of sessions (F7 layout)",
+   "driver_mem": "4g",
+   "wall_s": 275.5,
+   "power_before": {
+    "time": "2026-12-24T02:21:33",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_after": {
+    "time": "2026-12-24T02:26:08",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_wait_s": 0,
+   "busy_postponed_s": 0,
+   "busy_processes_seen": [],
+   "busy_at_start": [],
+   "started_while_busy": false,
+   "swap_used_mb_before": 1947.06,
+   "swap_growth_mb_max": 0.0,
+   "free_disk_gb_before": 21.9,
+   "input_rows": 1840512,
+   "batches": 185,
+   "rows_dropped_by_watermark": 9093,
+   "pairs_total": 28131802,
+   "distinct_keys": 11284222,
+   "reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316
+   },
+   "fingerprint_vs_reference": {
+    "pairs_total": 28131802,
+    "distinct_keys": 11284222,
+    "keys_count_differs": 50994,
+    "keys_only_in_reference": 70706,
+    "keys_only_in_run": 7612,
+    "equal": false
+   },
+   "equal_to_reference": false,
+   "capacity_events_per_s": 7001.7,
+   "sum_batch_s": 262.9,
+   "batch_ms_median": 1400,
+   "batch_ms_p95": 1595,
+   "batch_ms_max": 6196,
+   "state_rows_max": 282996,
+   "state_rows_last": 282996,
+   "state_rows_removed": 0,
+   "state_memory_bytes_max": 70916339,
+   "state_dir_mb": 1090.3,
+   "checkpoint_dir_mb": 1090.5,
+   "deltas_dir_mb": 95.1,
+   "peak_rss": {
+    "total_mb": 3728,
+    "jvm_mb": 2237,
+    "python_mb": 1491,
+    "processes": 12,
+    "s_after_start": 191,
+    "samples": 133,
+    "note": "sum of RSS over the stream_job.py process tree, sampled every 2 s with ps; Kafka (Docker) not included"
+   },
+   "free_disk_gb_after": 20.83,
+   "tag": "baseline10min",
+   "rep": 2,
+   "producer_preload_s": 5.3
+  },
+  {
+   "run": "thr_baseline10min_c8_p4_mo10000_wm10minutes_r2",
+   "topic": "otto_f8_p4_1798068372",
+   "spark_master": "local[8]",
+   "cores": 8,
+   "kafka_partitions": 4,
+   "shuffle_partitions": 8,
+   "max_offsets_per_trigger": 10000,
+   "watermark_delay": "10 minutes",
+   "mode": "capacity (backlog, availableNow, back-to-back batches)",
+   "slice": "first test day, 100% of sessions (F7 layout)",
+   "driver_mem": "4g",
+   "wall_s": 273.4,
+   "power_before": {
+    "time": "2026-12-24T02:26:18",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_after": {
+    "time": "2026-12-24T02:30:51",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_wait_s": 0,
+   "busy_postponed_s": 0,
+   "busy_processes_seen": [],
+   "busy_at_start": [],
+   "started_while_busy": false,
+   "swap_used_mb_before": 1923.06,
+   "swap_growth_mb_max": 0.0,
+   "free_disk_gb_before": 21.82,
+   "input_rows": 1840512,
+   "batches": 185,
+   "rows_dropped_by_watermark": 0,
+   "pairs_total": 28338032,
+   "distinct_keys": 11347316,
+   "reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316
+   },
+   "fingerprint_vs_reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316,
+    "keys_count_differs": 0,
+    "keys_only_in_reference": 0,
+    "keys_only_in_run": 0,
+    "equal": true
+   },
+   "equal_to_reference": true,
+   "capacity_events_per_s": 7014.7,
+   "sum_batch_s": 262.4,
+   "batch_ms_median": 1394,
+   "batch_ms_p95": 1639,
+   "batch_ms_max": 5902,
+   "state_rows_max": 283389,
+   "state_rows_last": 283389,
+   "state_rows_removed": 0,
+   "state_memory_bytes_max": 70940336,
+   "state_dir_mb": 1094.6,
+   "checkpoint_dir_mb": 1094.7,
+   "deltas_dir_mb": 95.5,
+   "peak_rss": {
+    "total_mb": 3278,
+    "jvm_mb": 1717,
+    "python_mb": 1561,
+    "processes": 11,
+    "s_after_start": 269,
+    "samples": 132,
+    "note": "sum of RSS over the stream_job.py process tree, sampled every 2 s with ps; Kafka (Docker) not included"
+   },
+   "free_disk_gb_after": 20.81,
+   "tag": "baseline10min",
+   "rep": 2,
+   "producer_preload_s": 4.8
+  },
+  {
+   "run": "thr_baseline10min_c8_p8_mo10000_wm10minutes_r3",
+   "topic": "otto_f8_p8_1798068655",
+   "spark_master": "local[8]",
+   "cores": 8,
+   "kafka_partitions": 8,
+   "shuffle_partitions": 8,
+   "max_offsets_per_trigger": 10000,
+   "watermark_delay": "10 minutes",
+   "mode": "capacity (backlog, availableNow, back-to-back batches)",
+   "slice": "first test day, 100% of sessions (F7 layout)",
+   "driver_mem": "4g",
+   "wall_s": 273.5,
+   "power_before": {
+    "time": "2026-12-24T02:31:01",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_after": {
+    "time": "2026-12-24T02:35:35",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_wait_s": 0,
+   "busy_postponed_s": 0,
+   "busy_processes_seen": [],
+   "busy_at_start": [],
+   "started_while_busy": false,
+   "swap_used_mb_before": 1923.06,
+   "swap_growth_mb_max": 0.0,
+   "free_disk_gb_before": 21.79,
+   "input_rows": 1840512,
+   "batches": 185,
+   "rows_dropped_by_watermark": 9093,
+   "pairs_total": 28131802,
+   "distinct_keys": 11284222,
+   "reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316
+   },
+   "fingerprint_vs_reference": {
+    "pairs_total": 28131802,
+    "distinct_keys": 11284222,
+    "keys_count_differs": 50994,
+    "keys_only_in_reference": 70706,
+    "keys_only_in_run": 7612,
+    "equal": false
+   },
+   "equal_to_reference": false,
+   "capacity_events_per_s": 7020.5,
+   "sum_batch_s": 262.2,
+   "batch_ms_median": 1406,
+   "batch_ms_p95": 1601,
+   "batch_ms_max": 6247,
+   "state_rows_max": 282996,
+   "state_rows_last": 282996,
+   "state_rows_removed": 0,
+   "state_memory_bytes_max": 70954305,
+   "state_dir_mb": 1090.3,
+   "checkpoint_dir_mb": 1090.4,
+   "deltas_dir_mb": 95.1,
+   "peak_rss": {
+    "total_mb": 4080,
+    "jvm_mb": 2592,
+    "python_mb": 1488,
+    "processes": 11,
+    "s_after_start": 41,
+    "samples": 132,
+    "note": "sum of RSS over the stream_job.py process tree, sampled every 2 s with ps; Kafka (Docker) not included"
+   },
+   "free_disk_gb_after": 20.83,
+   "tag": "baseline10min",
+   "rep": 3,
+   "producer_preload_s": 4.9
+  },
+  {
+   "run": "thr_baseline10min_c8_p4_mo10000_wm10minutes_r3",
+   "topic": "otto_f8_p4_1798068938",
+   "spark_master": "local[8]",
+   "cores": 8,
+   "kafka_partitions": 4,
+   "shuffle_partitions": 8,
+   "max_offsets_per_trigger": 10000,
+   "watermark_delay": "10 minutes",
+   "mode": "capacity (backlog, availableNow, back-to-back batches)",
+   "slice": "first test day, 100% of sessions (F7 layout)",
+   "driver_mem": "4g",
+   "wall_s": 273.4,
+   "power_before": {
+    "time": "2026-12-24T02:35:45",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_after": {
+    "time": "2026-12-24T02:40:18",
+    "pmset_batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=24510563)\t80%; AC attached; not charging present: true",
+    "lowpowermode": "lowpowermode         0",
+    "on_ac": true,
+    "low_power_mode": false,
+    "ok": true
+   },
+   "power_wait_s": 0,
+   "busy_postponed_s": 0,
+   "busy_processes_seen": [],
+   "busy_at_start": [],
+   "started_while_busy": false,
+   "swap_used_mb_before": 1923.06,
+   "swap_growth_mb_max": 0.0,
+   "free_disk_gb_before": 21.81,
+   "input_rows": 1840512,
+   "batches": 185,
+   "rows_dropped_by_watermark": 0,
+   "pairs_total": 28338032,
+   "distinct_keys": 11347316,
+   "reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316
+   },
+   "fingerprint_vs_reference": {
+    "pairs_total": 28338032,
+    "distinct_keys": 11347316,
+    "keys_count_differs": 0,
+    "keys_only_in_reference": 0,
+    "keys_only_in_run": 0,
+    "equal": true
+   },
+   "equal_to_reference": true,
+   "capacity_events_per_s": 7009.6,
+   "sum_batch_s": 262.6,
+   "batch_ms_median": 1404,
+   "batch_ms_p95": 1606,
+   "batch_ms_max": 5946,
+   "state_rows_max": 283389,
+   "state_rows_last": 283389,
+   "state_rows_removed": 0,
+   "state_memory_bytes_max": 70912775,
+   "state_dir_mb": 1094.7,
+   "checkpoint_dir_mb": 1094.9,
+   "deltas_dir_mb": 95.5,
+   "peak_rss": {
+    "total_mb": 3960,
+    "jvm_mb": 2513,
+    "python_mb": 1448,
+    "processes": 11,
+    "s_after_start": 271,
+    "samples": 132,
+    "note": "sum of RSS over the stream_job.py process tree, sampled every 2 s with ps; Kafka (Docker) not included"
+   },
+   "free_disk_gb_after": 20.78,
+   "tag": "baseline10min",
+   "rep": 3,
+   "producer_preload_s": 4.8
+  }
+ ]
+}
