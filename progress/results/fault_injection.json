@@ -1,0 +1,518 @@
+{
+ "notes": {
+  "setup": "1x data, 4 x n2-standard-2 (cluster otto-n4f), 64 partitions, AQE off; all runs on the same cluster in one night",
+  "time_lost": "difference in compute time (total - session start); negative means the disturbed run was not slower than the base",
+  "e6_1x_base": "E6 4-worker 1x compute 464.4 s (single run, earlier night)",
+  "stage_wall_s": "per stage attempt: [base run, this run] wall seconds",
+  "stop_auto_recreate": "Dataproc deleted the stopped worker VM and created a new one with the same name (see vm_audit); the job continued on the replacement",
+  "slow_tasks": "in the VM-stop run a few tasks of the two write stages took 70-80 s (median 4-7 s); the cause was not established from the logs"
+ },
+ "base": {
+  "label": "n4_fault_base_r1",
+  "total_s": 481.68,
+  "compute_s": 454.1,
+  "fingerprint_rows": 403500606,
+  "task_ends": {
+   "Success": 346
+  },
+  "stage_attempts_submitted": 13,
+  "executors_removed": []
+ },
+ "hdfs_before_injection": {
+  "hdfs_before": {
+   "t": 1798062295.708211,
+   "output": "ssh_ok\n Missing blocks:\t\t0\n Corrupt blocks:\t\t0\n Missing replicas:\t\t0\n Blocks queued for replication:\t0\n\nErasure Coded Block Groups:\n Total size:\t0 B\n Total files:\t0\n Total block groups (validated):\t0\n Minimally erasure-coded block groups:\t0\n Over-erasure-coded block groups:\t0\n Under-erasure-coded block groups:\t0\n Unsatisfactory placement block groups:\t0\n Average block group size:\t0.0\n Missing block groups:\t\t0\n Corrupt block groups:\t\t0\n Missing internal blocks:\t0\n Blocks queued for replication:\t0\nFSCK ended at Wed Dec 23 21:44:40 UTC 2026 in 13 milliseconds\n\n\nThe filesystem under path '/' is HEALTHY\n---\n\tUnder replicated blocks: 0\n\tBlocks with corrupt replicas: 0\n\tMissing blocks: 0\n\tMissing blocks (with replication factor 1): 0\n\tBlock groups with corrupt internal blocks: 0\nLive datanodes (4):\n---\ndfs.replication=2\nTotal Nodes:4\n         Node-Id\t     Node-State\tNode-Http-Address\tNumber-of-Running-Containers\notto-n4f-w-0.us-central1-a.c.big-data-term-project.internal:8026\t        RUNNING\totto-n4f-w-0.us-central1-a.c.big-data-term-project.internal:8042\t                           0\notto-n4f-w-1.us-central1-a.c.big-data-term-project.internal:8026\t        RUNNING\totto-n4f-w-1.us-central1-a.c.big-data-term-project.internal:8042\t                           0\notto-n4f-w-3.us-central1-a.c.big-data-term-project.internal:8026\t        RUNNING\totto-n4f-w-3.us-central1-a.c.big-data-term-project.internal:8042\t                           0\notto-n4f-w-2.us-central1-a.c.big-data-term-project.internal:8026\t        RUNNING\totto-n4f-w-2.us-central1-a.c.big-data-term-project.internal:8042\t                           0\nWARNING: \n\nTo increase the performance of the tunnel, consider installing NumPy. For instructions,\nplease see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth\n\n"
+  }
+ },
+ "executor_kill": {
+  "label": "n4_fault_kill_r1",
+  "kind": "pkill -9 of executor processes on one worker",
+  "target": "otto-n4f-w-1",
+  "job_finished": true,
+  "job_rc": 0,
+  "fingerprint_equal_to_base": true,
+  "fingerprint_rows": 403500606,
+  "total_s": 470.73,
+  "compute_s": 449.0,
+  "timings": {
+   "session_s": 21.73,
+   "matrix_write_s": 279.01,
+   "fingerprint_s": 7.57,
+   "topk_count_s": 150.54,
+   "total_s": 470.73
+  },
+  "compute_lost_vs_same_cluster_base_s": -5.1,
+  "compute_lost_vs_e6_1x_s": -15.4,
+  "injection_s_after_submit": 145.1,
+  "injection_s_after_job_start": 131.9,
+  "pair_stage_window_s_after_job_start": [
+   74.3,
+   222.3
+  ],
+  "injection_inside_pair_stage": true,
+  "timing_method": "fixed time: 140 s after job submit; in the base run of this cluster the pair stage ran from about 87 s to 233 s after submit (driver start 11 s + session 28 s + first job 2 s + session stage 45 s, pair stage 146 s). The Spark REST poll used in the first attempt found no UI on port 4040 and is not used",
+  "inject_output": "before=2\nlocal_dir_bytes=1566540898\nt=1798062440.767605424\npkill_rc=0\nafter=2",
+  "hdfs_during_job": {
+   "status": "HEALTHY",
+   "missing_blocks": "0",
+   "corrupt_blocks": "0",
+   "under_replicated_blocks": "0",
+   "live_datanodes": "4",
+   "dead_datanodes": null,
+   "dfs_replication": "2",
+   "yarn_nodes_total": "4"
+  },
+  "hdfs_after_job": {
+   "status": "HEALTHY",
+   "missing_blocks": "0",
+   "corrupt_blocks": "0",
+   "under_replicated_blocks": "0",
+   "live_datanodes": "4",
+   "dead_datanodes": null,
+   "dfs_replication": "2",
+   "yarn_nodes_total": "4"
+  },
+  "stage_wall_s": {
+   "0.0": [
+    2.3999999999999986,
+    2.3
+   ],
+   "1.0": [
+    44.900000000000006,
+    41.4
+   ],
+   "2.0": [
+    146.5,
+    148.0
+   ],
+   "3.0": [
+    84.69999999999999,
+    84.7
+   ],
+   "4.0": [
+    0.30000000000001137,
+    0.4
+   ],
+   "5.0": [
+    6.899999999999977,
+    6.2
+   ],
+   "6.0": [
+    0.10000000000002274,
+    0.0
+   ],
+   "7.0": [
+    113.09999999999997,
+    112.9
+   ],
+   "8.0": [
+    38.900000000000034,
+    37.3
+   ],
+   "9.0": [
+    0.19999999999998863,
+    0.2
+   ],
+   "10.0": [
+    2.3000000000000114,
+    2.3
+   ],
+   "11.0": [
+    0.8000000000000114,
+    0.6
+   ],
+   "12.0": [
+    0.10000000000002274,
+    0.1
+   ]
+  },
+  "slowest_task_s_by_stage": {},
+  "task_ends": {
+   "Success": 346,
+   "ExecutorLostFailure": 2
+  },
+  "tasks_not_successful": 2,
+  "task_ends_by_stage_attempt": {
+   "2.0": {
+    "Success": 64,
+    "ExecutorLostFailure": 2
+   }
+  },
+  "stage_attempts_submitted": 13,
+  "resubmitted_stage_attempts": [],
+  "tasks_in_resubmitted_attempts": 0,
+  "executors_removed": [
+   {
+    "executor": "1",
+    "s_after_job_start": 132.5,
+    "reason": "Container from a bad node: container_1798060424761_0003_01_000001 on host: otto-n4f-w-1.us-central1-a.c.big-data-term-project.internal. Exit status: 137. Possible causes:"
+   }
+  ],
+  "executors_added": [
+   {
+    "executor": "1",
+    "s_after_job_start": 20.3,
+    "host": "otto-n4f-w-1"
+   },
+   {
+    "executor": "2",
+    "s_after_job_start": 20.4,
+    "host": "otto-n4f-w-3"
+   },
+   {
+    "executor": "3",
+    "s_after_job_start": 41.2,
+    "host": "otto-n4f-w-2"
+   },
+   {
+    "executor": "4",
+    "s_after_job_start": 41.8,
+    "host": "otto-n4f-w-0"
+   },
+   {
+    "executor": "5",
+    "s_after_job_start": 138.7,
+    "host": "otto-n4f-w-1"
+   }
+  ]
+ },
+ "vm_stop": {
+  "label": "n4_fault_stop_r1",
+  "kind": "gcloud compute instances stop of one worker VM",
+  "target": "otto-n4f-w-1",
+  "job_finished": true,
+  "job_rc": 0,
+  "fingerprint_equal_to_base": true,
+  "fingerprint_rows": 403500606,
+  "total_s": 853.34,
+  "compute_s": 830.4,
+  "timings": {
+   "session_s": 22.9,
+   "matrix_write_s": 520.65,
+   "fingerprint_s": 9.32,
+   "topk_count_s": 288.01,
+   "total_s": 853.34
+  },
+  "compute_lost_vs_same_cluster_base_s": 376.3,
+  "compute_lost_vs_e6_1x_s": 366.0,
+  "injection_s_after_submit": 140.0,
+  "injection_s_after_job_start": 127.7,
+  "pair_stage_window_s_after_job_start": [
+   73.0,
+   146.2
+  ],
+  "injection_inside_pair_stage": true,
+  "timing_method": "fixed time: 140 s after job submit; in the base run of this cluster the pair stage ran from about 87 s to 233 s after submit (driver start 11 s + session 28 s + first job 2 s + session stage 45 s, pair stage 146 s). The Spark REST poll used in the first attempt found no UI on port 4040 and is not used",
+  "inject_output": "Stopping instance(s) otto-n4f-w-1...\n............................................................................done.\nUpdated [https://compute.googleapis.com/compute/v1/projects/big-data-term-project/zones/us-central1-a/instances/otto-n4f-w-1].",
+  "hdfs_during_job": {
+   "status": "HEALTHY",
+   "missing_blocks": "0",
+   "corrupt_blocks": "0",
+   "under_replicated_blocks": "0",
+   "live_datanodes": "5",
+   "dead_datanodes": null,
+   "dfs_replication": "2",
+   "yarn_nodes_total": "4"
+  },
+  "hdfs_after_job": {
+   "status": "HEALTHY",
+   "missing_blocks": "0",
+   "corrupt_blocks": "0",
+   "under_replicated_blocks": "0",
+   "live_datanodes": "4",
+   "dead_datanodes": "1",
+   "dfs_replication": "2",
+   "yarn_nodes_total": "4"
+  },
+  "stage_wall_s": {
+   "0.0": [
+    2.3999999999999986,
+    2.7
+   ],
+   "1.0": [
+    44.900000000000006,
+    38.7
+   ],
+   "2.0": [
+    146.5,
+    73.2
+   ],
+   "3.0": [
+    84.69999999999999,
+    267.7
+   ],
+   "4.0": [
+    0.30000000000001137,
+    0.3
+   ],
+   "5.0": [
+    6.899999999999977,
+    7.8
+   ],
+   "6.0": [
+    0.10000000000002274,
+    0.2
+   ],
+   "7.0": [
+    113.09999999999997,
+    123.8
+   ],
+   "8.0": [
+    38.900000000000034,
+    163.7
+   ],
+   "9.0": [
+    0.19999999999998863,
+    0.2
+   ],
+   "10.0": [
+    2.3000000000000114,
+    2.8
+   ],
+   "11.0": [
+    0.8000000000000114,
+    0.7
+   ],
+   "12.0": [
+    0.10000000000002274,
+    0.1
+   ]
+  },
+  "slowest_task_s_by_stage": {
+   "3": 79.8,
+   "8": 70.9
+  },
+  "task_ends": {
+   "Success": 354,
+   "FetchFailed": 6
+  },
+  "tasks_not_successful": 6,
+  "task_ends_by_stage_attempt": {
+   "2.0": {
+    "Success": 28,
+    "FetchFailed": 6
+   },
+   "1.1": {
+    "Success": 2
+   },
+   "2.1": {
+    "Success": 42
+   }
+  },
+  "stage_attempts_submitted": 15,
+  "resubmitted_stage_attempts": [
+   {
+    "stage": 1,
+    "attempt": 1,
+    "tasks": 2
+   },
+   {
+    "stage": 2,
+    "attempt": 1,
+    "tasks": 42
+   }
+  ],
+  "tasks_in_resubmitted_attempts": 44,
+  "executors_removed": [
+   {
+    "executor": "4",
+    "s_after_job_start": 130.8,
+    "reason": "Container from a bad node: container_1798060424761_0004_01_000004 on host: otto-n4f-w-1.us-central1-a.c.big-data-term-project.internal. Exit status: 143. Possible causes:"
+   },
+   {
+    "executor": "1",
+    "s_after_job_start": 546.4,
+    "reason": "Executor killed by driver."
+   }
+  ],
+  "executors_added": [
+   {
+    "executor": "2",
+    "s_after_job_start": 21.0,
+    "host": "otto-n4f-w-0"
+   },
+   {
+    "executor": "1",
+    "s_after_job_start": 21.0,
+    "host": "otto-n4f-w-2"
+   },
+   {
+    "executor": "3",
+    "s_after_job_start": 42.1,
+    "host": "otto-n4f-w-3"
+   },
+   {
+    "executor": "4",
+    "s_after_job_start": 43.6,
+    "host": "otto-n4f-w-1"
+   },
+   {
+    "executor": "6",
+    "s_after_job_start": 355.8,
+    "host": "otto-n4f-w-1"
+   },
+   {
+    "executor": "7",
+    "s_after_job_start": 560.0,
+    "host": "otto-n4f-w-2"
+   }
+  ]
+ },
+ "missed_first_kill_attempt": {
+  "label": "n4_fault_kill_r1",
+  "total_s": 465.62,
+  "compute_s": 435.4,
+  "note": "pkill ran after the job had ended (0 executors found); undisturbed run, not counted as a fault run"
+ },
+ "vm_audit": {
+  "query": "gcloud logging read (read-only): resource.type=gce_instance, resourceName otto-n4f-w-1, methods stop/start/insert/delete/reset, freshness 3h",
+  "note": "e-mail addresses replaced by a role description",
+  "entries": [
+   {
+    "timestamp": "2026-12-23T21:10:30.331656Z",
+    "method": "v1.compute.instances.insert",
+    "by": "Google-managed service agent of the project",
+    "operation_first": true,
+    "operation_last": false,
+    "resource": "otto-n4f-w-1"
+   },
+   {
+    "timestamp": "2026-12-23T21:10:37.478747Z",
+    "method": "v1.compute.instances.insert",
+    "by": "Google-managed service agent of the project",
+    "operation_first": false,
+    "operation_last": true,
+    "resource": "otto-n4f-w-1"
+   },
+   {
+    "timestamp": "2026-12-23T21:58:07.031382Z",
+    "method": "v1.compute.instances.stop",
+    "by": "project owner (user account)",
+    "operation_first": true,
+    "operation_last": false,
+    "resource": "otto-n4f-w-1"
+   },
+   {
+    "timestamp": "2026-12-23T21:58:15.144974Z",
+    "method": "v1.compute.instances.delete",
+    "by": "Google-managed service agent of the project",
+    "operation_first": true,
+    "operation_last": false,
+    "resource": "otto-n4f-w-1"
+   },
+   {
+    "timestamp": "2026-12-23T21:58:23.334170Z",
+    "method": "v1.compute.instances.stop",
+    "by": "project owner (user account)",
+    "operation_first": false,
+    "operation_last": true,
+    "resource": "otto-n4f-w-1"
+   },
+   {
+    "timestamp": "2026-12-23T21:58:28.179510Z",
+    "method": "v1.compute.instances.delete",
+    "by": "Google-managed service agent of the project",
+    "operation_first": false,
+    "operation_last": true,
+    "resource": "otto-n4f-w-1"
+   },
+   {
+    "timestamp": "2026-12-23T21:58:30.038659Z",
+    "method": "v1.compute.instances.insert",
+    "by": "Google-managed service agent of the project",
+    "operation_first": true,
+    "operation_last": false,
+    "resource": "otto-n4f-w-1"
+   },
+   {
+    "timestamp": "2026-12-23T21:58:37.018658Z",
+    "method": "v1.compute.instances.insert",
+    "by": "Google-managed service agent of the project",
+    "operation_first": false,
+    "operation_last": true,
+    "resource": "otto-n4f-w-1"
+   },
+   {
+    "timestamp": "2026-12-23T22:11:27.608453Z",
+    "method": "v1.compute.instances.delete",
+    "by": "Google-managed service agent of the project",
+    "operation_first": true,
+    "operation_last": false,
+    "resource": "otto-n4f-w-1"
+   },
+   {
+    "timestamp": "2026-12-23T22:11:44.818420Z",
+    "method": "v1.compute.instances.delete",
+    "by": "Google-managed service agent of the project",
+    "operation_first": false,
+    "operation_last": true,
+    "resource": "otto-n4f-w-1"
+   }
+  ]
+ },
+ "cluster_deletion": [
+  {
+   "name": "otto-n4f",
+   "verified_deleted": true,
+   "left_vms": [],
+   "left_disks": []
+  }
+ ],
+ "ssh_key_cleanup": {
+  "at_start": {
+   "project_metadata_ssh_keys_entries": 0,
+   "project_metadata_ssh_keys_sizes": [],
+   "os_login_keys": 0
+  },
+  "cleanups": [
+   {
+    "time": "2026-12-24 01:12:46",
+    "before": {
+     "project_metadata_ssh_keys_entries": 1,
+     "project_metadata_ssh_keys_sizes": [
+      "1 line(s), 627 chars"
+     ],
+     "os_login_keys": 0
+    },
+    "steps": [
+     [
+      "remove project metadata ssh-keys",
+      0,
+      "Updated [https://www.googleapis.com/compute/v1/projects/big-data-term-project].\n"
+     ]
+    ],
+    "after": {
+     "project_metadata_ssh_keys_entries": 0,
+     "project_metadata_ssh_keys_sizes": [],
+     "os_login_keys": 0
+    }
+   },
+   {
+    "time": "2026-12-24 08:03:57",
+    "before": {
+     "project_metadata_ssh_keys_entries": 0,
+     "project_metadata_ssh_keys_sizes": [],
+     "os_login_keys": 0
+    },
+    "steps": [],
+    "after": {
+     "project_metadata_ssh_keys_entries": 0,
+     "project_metadata_ssh_keys_sizes": [],
+     "os_login_keys": 0
+    }
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "time": "2026-12-24 00:44:20",
+   "decision": "first executor-kill attempt missed: the Spark REST poll on the master found no UI on port 4040 and ran to its time limit, so pkill ran 921 s after submit, after the job had ended (0 executor processes found, nothing killed). That run (n4_fault_kill_attempt1_missed) is an undisturbed run, not a fault result. Runner stopped, injection timing changed to a fixed 140 s after submit, kill and stop runs restarted on the same cluster",
+   "label": "n4_fault_kill_r1"
+  },
+  {
+   "decision": "analysis: 4-worker scaling points are taken from the E6 runs only; efficiency base is 2 workers at both 1x and 4x; the cause of the 70-80 s tasks in the VM-stop run was not established and is reported as such",
+   "time": "2026-12-24 08:05:35",
+   "label": null
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "notes": {
+  "data": "4x data (867 M events), 256 shuffle partitions, AQE off, count matrix",
+  "price": "n2-highmem-8 hourly rate in the ledger is built from the list price (0.524096 $/h assumed) plus the Dataproc fee; not checked against billing. n2-standard-8 rate taken as 4 x n2-standard-2 (not verified)",
+  "usd_per_run": "mean submit wall time x hourly rate of the cluster; cluster start-up and idle time are not included",
+  "mem_peak": "node sampler: MemTotal - MemAvailable, page cache not included; for the cluster this is the highest single worker",
+  "default_single_n2std8_4x": "the default-setting n2-standard-8 run failed at 4x (driver OOM-killed); see e6_single_failures.json"
+ },
+ "rows": [
+  {
+   "config": "1 x n2-highmem-8 (8 vCPU, 64 GB)",
+   "source": "n4 night",
+   "driver": "8192m",
+   "executor_instances": "2",
+   "executor_jvm_heap_peak_gib": 10.332,
+   "n": 2,
+   "labels": [
+    "n4_single_n2hm8_x4_r1",
+    "n4_single_n2hm8_x4_r2"
+   ],
+   "compute_runs_s": [
+    1742.7,
+    1724.8
+   ],
+   "compute_mean_s": 1733.8,
+   "compute_std_s": 12.7,
+   "total_mean_s": 1745.2,
+   "shuffle_gb": 58.83,
+   "disk_spill_gb": 0.0,
+   "node_mem_peak_gib": 33.74,
+   "node_mem_total_gib": 62.8,
+   "node_disk_peak_gib": 69.49,
+   "node_disk_total_gib": 147.4,
+   "executors_lost_per_run": [
+    0,
+    0
+   ],
+   "usd_per_h": 0.6041,
+   "usd_per_run": 0.295,
+   "cluster": "otto-n4h",
+   "worker_disk_gb": null,
+   "cpu_platforms": [
+    "Intel Ice Lake (n2-highmem-8)"
+   ],
+   "partitions": "256",
+   "aqe": "false",
+   "executor_setting": "20000m x 4 cores",
+   "fingerprint_rows": [
+    1614002424
+   ],
+   "compute_vs_highmem": 1.0,
+   "usd_per_run_vs_highmem": 1.0
+  },
+  {
+   "config": "4 x n2-standard-2 (8 vCPU, 32 GB in workers)",
+   "source": "e6_summary.json:w4_n2std2_x4",
+   "n": 3,
+   "compute_mean_s": 1762.4,
+   "compute_std_s": 5.6,
+   "total_mean_s": 1813.22,
+   "shuffle_gb": 58.83,
+   "disk_spill_gb": 11.26,
+   "node_mem_peak_gib": 7.66,
+   "node_mem_total_gib": 7.76,
+   "node_disk_peak_gib": 37.3,
+   "node_disk_total_gib": 53.9,
+   "executors_lost_per_run": [
+    1,
+    2,
+    0
+   ],
+   "usd_per_h": 0.5555,
+   "usd_per_run": 0.288,
+   "executor_setting": "5900m x 2",
+   "driver": "2048m",
+   "compute_vs_highmem": 1.016,
+   "usd_per_run_vs_highmem": 0.976
+  },
+  {
+   "config": "1 x n2-standard-8 tuned (8 vCPU, 32 GB)",
+   "source": "e6_summary.json:single_n2std8_tuned_x4",
+   "n": 3,
+   "compute_mean_s": 2127.0,
+   "compute_std_s": 17.8,
+   "total_mean_s": 2137.19,
+   "shuffle_gb": 56.74,
+   "disk_spill_gb": 46.63,
+   "node_mem_peak_gib": 28.0,
+   "node_mem_total_gib": 31.35,
+   "node_disk_peak_gib": 78.87,
+   "node_disk_total_gib": 147.4,
+   "executors_lost_per_run": [
+    0,
+    0,
+    0
+   ],
+   "usd_per_h": 0.4685,
+   "usd_per_run": 0.28,
+   "executor_setting": "9600m x 4",
+   "driver": "4096m",
+   "compute_vs_highmem": 1.227,
+   "usd_per_run_vs_highmem": 0.949
+  }
+ ],
+ "e6_single_default_4x_failure": [
+  {
+   "label": "e6_single_n2std8_x4_r1",
+   "cluster": "otto-e6ns",
+   "setting": "default",
+   "props": "Dataproc default",
+   "attempt": 1,
+   "t_submit": 1795885674.555988,
+   "t_fail": 1795886117.687596,
+   "rc": 1,
+   "output_tail": "alPlan.transformDownWithPruning(LogicalPlan.scala:37)\n\t\tat org.apache.spark.sql.catalyst.trees.TreeNode.transformDown(TreeNode.scala:479)\n\t\tat org.apache.spark.sql.execution.QueryExecution.eagerlyExecuteCommands(QueryExecution.scala:195)\n\t\tat org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyCommandExecuted$1(QueryExecution.scala:156)\n\t\tat scala.util.Try$.apply(Try.scala:217)\n\t\tat org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1393)\n\t\tat org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)\n\t\tat org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)\n\t\t... 18 more\n\nERROR: (gcloud.dataproc.jobs.submit.pyspark) Job [d2d88c45c0a9449c9c37a21c887033e5] failed with error:\nDriver received SIGTERM/SIGKILL signal and exited with 143 code, which potentially signifies a memory pressure.\nGoogle Cloud Dataproc Agent reports job failure. If logs are available, they can be found at:\nhttps://console.cloud.google.com/dataproc/jobs/d2d88c45c0a9449c9c37a21c887033e5?project=big-data-term-project&region=us-central1\ngcloud dataproc jobs wait 'd2d88c45c0a9449c9c37a21c887033e5' --region 'us-central1' --project 'big-data-term-project'\nhttps://console.cloud.google.com/storage/browser/big-data-term-project-otto/google-cloud-dataproc-metainfo/96cc5f3b-b8c5-4a7f-9672-3886b98415d7/jobs/d2d88c45c0a9449c9c37a21c887033e5/\ngs://big-data-term-project-otto/google-cloud-dataproc-metainfo/96cc5f3b-b8c5-4a7f-9672-3886b98415d7/jobs/d2d88c45c0a9449c9c37a21c887033e5/driveroutput.*\n",
+   "exit_143_in_output": true,
+   "oom_killer_events": [
+    {
+     "timestamp": "2026-11-28T17:13:38Z",
+     "message": "A process is killed due to memory pressure: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java -cp /usr/lib/spark/conf/:/usr/lib/spark/jars/slf4j-api-2.0.17.jar:/usr/lib/spark/jars/*:/etc/hadoop/conf/:/etc/hive/conf/:/usr/local/share/google/dataproc/lib/*:/usr/share/java/mysql.jar -Dscala.usejavacp=true -Xmx8192m -XX:+IgnoreUnrecognizedVMOptions --add-modules=jdk.incubator.vector --add-opens=java.base/jav"
+    }
+   ],
+   "cpu_platforms": {
+    "otto-e6ns-m": {
+     "zone": "us-central1-a",
+     "cpu_platform": "Intel Ice Lake",
+     "machine_type": "n2-standard-8"
+    }
+   }
+  }
+ ],
+ "decisions": [
+  {
+   "time": "2026-12-24 02:33:00",
+   "decision": "n2-highmem-8 setting: spark.executor.cores=4,spark.executor.memory=20000m,spark.executor.instances=2,spark.driver.memory=8192m",
+   "yarn_nodemanager_memory_mb": "60336",
+   "yarn_max_allocation_mb": "60336",
+   "rule": "E6 tuned logic: 2 executors x 4 cores; executor memory = min(20000m, what fits twice in YARN with 10% overhead); driver 8192m, outside YARN"
+  }
+ ]
+}

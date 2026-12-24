@@ -1,0 +1,281 @@
+{
+ "label": "projeksiyon, ölçüm değil",
+ "notes": {
+  "what": "least-squares fits of mean compute time against data scale (1x, 2x, 4x), evaluated at 13x; nothing at 13x was run",
+  "13x": "13x = 52 weeks / 4 weeks of the OTTO train set, taken as about one year of traffic; the 2x and 4x data are copies of the same four weeks with shifted ids, so a real year may behave differently",
+  "models": "linear: T = a + b k; power: T = c k^p (fit in log-log). Both are given; with three points neither can be validated beyond 4x",
+  "partitions": "measured runs use 64 x scale shuffle partitions; the projection assumes the same rule (832 at 13x)",
+  "limits": "the time projection assumes disks and memory are large enough at 13x. The projected disk use below is larger than the disks used in the measured runs, so the measured configurations would not run 13x unchanged",
+  "highmem": "1 x n2-highmem-8 was measured only at 4x, so no fit is made for it",
+  "cost": "projected compute seconds x hourly rate; start-up time not included"
+ },
+ "time": {
+  "cluster 4 x n2-standard-2": {
+   "points": [
+    {
+     "scale": 1,
+     "compute_mean_s": 464.4
+    },
+    {
+     "scale": 2,
+     "compute_mean_s": 837.0
+    },
+    {
+     "scale": 4,
+     "compute_mean_s": 1762.4
+    }
+   ],
+   "n_points": 3,
+   "linear": {
+    "intercept_s": 1.7,
+    "slope_s_per_x": 437.0,
+    "max_abs_residual_s": 38.6
+   },
+   "power": {
+    "coefficient_s": 452.5,
+    "exponent": 0.962,
+    "max_abs_residual_s": 45.1
+   },
+   "projected_13x_s": {
+    "linear": 5682,
+    "power": 5337
+   },
+   "projected_13x_h": {
+    "linear": 1.58,
+    "power": 1.48
+   },
+   "label": "projeksiyon, ölçüm değil",
+   "usd_per_h": 0.5555,
+   "projected_13x_usd_per_run": {
+    "linear": 0.88,
+    "power": 0.82
+   }
+  },
+  "single 1 x n2-standard-8 tuned": {
+   "points": [
+    {
+     "scale": 1,
+     "compute_mean_s": 467.2
+    },
+    {
+     "scale": 2,
+     "compute_mean_s": 993.5
+    },
+    {
+     "scale": 4,
+     "compute_mean_s": 2127.0
+    }
+   ],
+   "n_points": 3,
+   "linear": {
+    "intercept_s": -99.6,
+    "slope_s_per_x": 555.2,
+    "max_abs_residual_s": 17.3
+   },
+   "power": {
+    "coefficient_s": 466.7,
+    "exponent": 1.093,
+    "max_abs_residual_s": 2.4
+   },
+   "projected_13x_s": {
+    "linear": 7118,
+    "power": 7708
+   },
+   "projected_13x_h": {
+    "linear": 1.98,
+    "power": 2.14
+   },
+   "label": "projeksiyon, ölçüm değil",
+   "usd_per_h": 0.4685,
+   "projected_13x_usd_per_run": {
+    "linear": 0.93,
+    "power": 1.0
+   }
+  },
+  "cluster 2 x n2-standard-2 (two points only)": {
+   "points": [
+    {
+     "scale": 1,
+     "compute_mean_s": 810.5
+    },
+    {
+     "scale": 4,
+     "compute_mean_s": 3351.7
+    }
+   ],
+   "n_points": 2,
+   "linear": {
+    "intercept_s": -36.6,
+    "slope_s_per_x": 847.1,
+    "max_abs_residual_s": 0.0
+   },
+   "power": {
+    "coefficient_s": 810.5,
+    "exponent": 1.024,
+    "max_abs_residual_s": 0.0
+   },
+   "projected_13x_s": {
+    "linear": 10975,
+    "power": 11206
+   },
+   "projected_13x_h": {
+    "linear": 3.05,
+    "power": 3.11
+   },
+   "label": "projeksiyon, ölçüm değil",
+   "usd_per_h": 0.3212,
+   "projected_13x_usd_per_run": {
+    "linear": 0.98,
+    "power": 1.0
+   }
+  },
+  "cluster 3 x n2-standard-2 (two points only)": {
+   "points": [
+    {
+     "scale": 1,
+     "compute_mean_s": 547.0
+    },
+    {
+     "scale": 4,
+     "compute_mean_s": 2283.7
+    }
+   ],
+   "n_points": 2,
+   "linear": {
+    "intercept_s": -31.9,
+    "slope_s_per_x": 578.9,
+    "max_abs_residual_s": 0.0
+   },
+   "power": {
+    "coefficient_s": 547.0,
+    "exponent": 1.031,
+    "max_abs_residual_s": 0.0
+   },
+   "projected_13x_s": {
+    "linear": 7494,
+    "power": 7697
+   },
+   "projected_13x_h": {
+    "linear": 2.08,
+    "power": 2.14
+   },
+   "label": "projeksiyon, ölçüm değil",
+   "usd_per_h": 0.4384,
+   "projected_13x_usd_per_run": {
+    "linear": 0.91,
+    "power": 0.94
+   }
+  },
+  "cluster 5 x n2-standard-2 (two points only)": {
+   "points": [
+    {
+     "scale": 1,
+     "compute_mean_s": 380.4
+    },
+    {
+     "scale": 4,
+     "compute_mean_s": 1465.8
+    }
+   ],
+   "n_points": 2,
+   "linear": {
+    "intercept_s": 18.6,
+    "slope_s_per_x": 361.8,
+    "max_abs_residual_s": 0.0
+   },
+   "power": {
+    "coefficient_s": 380.4,
+    "exponent": 0.973,
+    "max_abs_residual_s": 0.0
+   },
+   "projected_13x_s": {
+    "linear": 4722,
+    "power": 4615
+   },
+   "projected_13x_h": {
+    "linear": 1.31,
+    "power": 1.28
+   },
+   "label": "projeksiyon, ölçüm değil",
+   "usd_per_h": 0.6726,
+   "projected_13x_usd_per_run": {
+    "linear": 0.88,
+    "power": 0.86
+   }
+  }
+ },
+ "resources": {
+  "cluster 4 x n2-standard-2, per worker": {
+   "disk_peak_gib_points": [
+    [
+     1,
+     20.91
+    ],
+    [
+     2,
+     26.54
+    ],
+    [
+     4,
+     37.3
+    ]
+   ],
+   "disk_total_gib": 53.9,
+   "projected_13x_disk_peak_gib": 87.0,
+   "shuffle_gb_points": [
+    [
+     1,
+     13.4
+    ],
+    [
+     2,
+     28.19
+    ],
+    [
+     4,
+     58.83
+    ]
+   ],
+   "projected_13x_shuffle_gb": 195.7,
+   "label": "projeksiyon, ölçüm değil"
+  },
+  "single 1 x n2-standard-8 tuned": {
+   "disk_peak_gib_points": [
+    [
+     1,
+     30.41
+    ],
+    [
+     2,
+     47.98
+    ],
+    [
+     4,
+     78.87
+    ]
+   ],
+   "disk_total_gib": 147.4,
+   "projected_13x_disk_peak_gib": 224.3,
+   "shuffle_gb_points": [
+    [
+     1,
+     12.6
+    ],
+    [
+     2,
+     26.77
+    ],
+    [
+     4,
+     56.74
+    ]
+   ],
+   "projected_13x_shuffle_gb": 190.0,
+   "label": "projeksiyon, ölçüm değil"
+  }
+ },
+ "highmem_4x_measured": {
+  "compute_mean_s": 1733.8,
+  "n": 2
+ }
+}

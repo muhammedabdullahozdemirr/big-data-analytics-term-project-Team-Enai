@@ -1,0 +1,856 @@
+{
+ "notes": {
+  "efficiency": "speedup = compute time of the base worker count / compute time; efficiency = speedup / (workers / base workers)",
+  "base_4x": "2 workers",
+  "base_1x": "2 workers",
+  "four_worker_points": "4-worker points are the E6 runs (earlier night, same layout); the 1x point is a single run. Other undisturbed 4-worker runs on the same layout are listed under other_4_worker_runs and are not used for the efficiency columns",
+  "w5_disk": "5-worker cluster has 54 GB worker disks instead of 55 GB (SSD_TOTAL_GB quota 300 GB)",
+  "w2_4x_disk": "2-worker 4x cluster has 110 GB worker disks instead of 55 GB (shuffle files of 4x data do not fit 55 GB on two workers); pd-balanced throughput grows with disk size, so this point may be slightly favoured",
+  "hardware_difference": "n4/E6 rows: n2-standard-2 workers pinned to Intel Ice Lake, 55 GB pd-balanced, partitions 64 x scale. E1 rows: e2-standard-2 workers (CPU platform as recorded), 40 GB disks, 64 partitions, 25% and 100% of 1x data. The two families are different hardware and must not be compared in absolute time",
+  "e6_4x_executor_loss": "the E6 4-worker 4x runs lost 1, 2 and 0 executors; no executor was lost in the n4 scaling runs (see executors_lost_per_run)"
+ },
+ "n2_standard_2": {
+  "x1": [
+   {
+    "scale": 1,
+    "workers": 2,
+    "source": "n4 night",
+    "n": 2,
+    "labels": [
+     "n4_w2_n2std2_x1_r1",
+     "n4_w2_n2std2_x1_r2"
+    ],
+    "compute_runs_s": [
+     819.7,
+     801.3
+    ],
+    "compute_mean_s": 810.5,
+    "compute_std_s": 13.0,
+    "total_mean_s": 840.1,
+    "shuffle_gb": 13.4,
+    "disk_spill_gb": 0.21,
+    "node_mem_peak_gib": 6.7,
+    "node_mem_total_gib": 7.76,
+    "node_disk_peak_gib": 24.4,
+    "node_disk_total_gib": 53.9,
+    "executors_lost_per_run": [
+     0,
+     0
+    ],
+    "usd_per_h": 0.3212,
+    "usd_per_run": 0.078,
+    "cluster": "otto-n4w2",
+    "worker_disk_gb": 55,
+    "cpu_platforms": [
+     "Intel Ice Lake (n2-standard-2)"
+    ],
+    "partitions": "64",
+    "aqe": "false",
+    "executor_setting": "5900m x 2 cores",
+    "fingerprint_rows": [
+     403500606
+    ],
+    "base_workers": 2,
+    "speedup_vs_base": 1.0,
+    "efficiency": 1.0
+   },
+   {
+    "scale": 1,
+    "workers": 3,
+    "source": "n4 night",
+    "n": 2,
+    "labels": [
+     "n4_w3_n2std2_x1_r1",
+     "n4_w3_n2std2_x1_r2"
+    ],
+    "compute_runs_s": [
+     547.1,
+     546.8
+    ],
+    "compute_mean_s": 547.0,
+    "compute_std_s": 0.2,
+    "total_mean_s": 573.3,
+    "shuffle_gb": 13.4,
+    "disk_spill_gb": 0.21,
+    "node_mem_peak_gib": 6.93,
+    "node_mem_total_gib": 7.76,
+    "node_disk_peak_gib": 22.38,
+    "node_disk_total_gib": 53.9,
+    "executors_lost_per_run": [
+     0,
+     0
+    ],
+    "usd_per_h": 0.4384,
+    "usd_per_run": 0.073,
+    "cluster": "otto-n4w3",
+    "worker_disk_gb": 55,
+    "cpu_platforms": [
+     "Intel Ice Lake (n2-standard-2)"
+    ],
+    "partitions": "64",
+    "aqe": "false",
+    "executor_setting": "5900m x 2 cores",
+    "fingerprint_rows": [
+     403500606
+    ],
+    "base_workers": 2,
+    "speedup_vs_base": 1.482,
+    "efficiency": 0.988
+   },
+   {
+    "scale": 1,
+    "workers": 4,
+    "source": "E6 night",
+    "n": 1,
+    "labels": [
+     "e6_w4_n2std2_x1_r1"
+    ],
+    "compute_runs_s": [
+     464.4
+    ],
+    "compute_mean_s": 464.4,
+    "compute_std_s": null,
+    "total_mean_s": 570.7,
+    "shuffle_gb": 13.4,
+    "disk_spill_gb": 0.21,
+    "node_mem_peak_gib": 6.56,
+    "node_mem_total_gib": 7.76,
+    "node_disk_peak_gib": 20.91,
+    "node_disk_total_gib": 53.9,
+    "executors_lost_per_run": [
+     0
+    ],
+    "usd_per_h": 0.5555,
+    "usd_per_run": 0.1,
+    "cluster": "otto-e6nw",
+    "worker_disk_gb": 55,
+    "cpu_platforms": [
+     "Intel Ice Lake (n2-standard-2)"
+    ],
+    "partitions": "64",
+    "aqe": "false",
+    "executor_setting": "5900m x 2 cores",
+    "fingerprint_rows": [
+     403500606
+    ],
+    "base_workers": 2,
+    "speedup_vs_base": 1.745,
+    "efficiency": 0.873
+   },
+   {
+    "scale": 1,
+    "workers": 5,
+    "source": "n4 night",
+    "n": 2,
+    "labels": [
+     "n4_w5_n2std2_x1_r1",
+     "n4_w5_n2std2_x1_r2"
+    ],
+    "compute_runs_s": [
+     385.2,
+     375.5
+    ],
+    "compute_mean_s": 380.4,
+    "compute_std_s": 6.9,
+    "total_mean_s": 410.7,
+    "shuffle_gb": 13.4,
+    "disk_spill_gb": 0.21,
+    "node_mem_peak_gib": 6.98,
+    "node_mem_total_gib": 7.76,
+    "node_disk_peak_gib": 20.1,
+    "node_disk_total_gib": 52.92,
+    "executors_lost_per_run": [
+     0,
+     0
+    ],
+    "usd_per_h": 0.6726,
+    "usd_per_run": 0.082,
+    "cluster": "otto-n4w5",
+    "worker_disk_gb": 54,
+    "cpu_platforms": [
+     "Intel Ice Lake (n2-standard-2)"
+    ],
+    "partitions": "64",
+    "aqe": "false",
+    "executor_setting": "5900m x 2 cores",
+    "fingerprint_rows": [
+     403500606
+    ],
+    "base_workers": 2,
+    "speedup_vs_base": 2.131,
+    "efficiency": 0.852
+   }
+  ],
+  "x4": [
+   {
+    "scale": 4,
+    "workers": 2,
+    "source": "n4 night",
+    "n": 2,
+    "labels": [
+     "n4_w2_n2std2_x4_r1",
+     "n4_w2_n2std2_x4_r2"
+    ],
+    "compute_runs_s": [
+     3384.9,
+     3318.4
+    ],
+    "compute_mean_s": 3351.7,
+    "compute_std_s": 47.0,
+    "total_mean_s": 3384.3,
+    "shuffle_gb": 58.83,
+    "disk_spill_gb": 11.23,
+    "node_mem_peak_gib": 7.54,
+    "node_mem_total_gib": 7.76,
+    "node_disk_peak_gib": 56.96,
+    "node_disk_total_gib": 108.03,
+    "executors_lost_per_run": [
+     0,
+     0
+    ],
+    "usd_per_h": 0.3212,
+    "usd_per_run": 0.304,
+    "cluster": "otto-n4w2d",
+    "worker_disk_gb": 110,
+    "cpu_platforms": [
+     "Intel Ice Lake (n2-standard-2)"
+    ],
+    "partitions": "256",
+    "aqe": "false",
+    "executor_setting": "5900m x 2 cores",
+    "fingerprint_rows": [
+     1614002424
+    ],
+    "base_workers": 2,
+    "speedup_vs_base": 1.0,
+    "efficiency": 1.0
+   },
+   {
+    "scale": 4,
+    "workers": 3,
+    "source": "n4 night",
+    "n": 2,
+    "labels": [
+     "n4_w3_n2std2_x4_r1",
+     "n4_w3_n2std2_x4_r2"
+    ],
+    "compute_runs_s": [
+     2292.3,
+     2275.1
+    ],
+    "compute_mean_s": 2283.7,
+    "compute_std_s": 12.2,
+    "total_mean_s": 2303.1,
+    "shuffle_gb": 58.83,
+    "disk_spill_gb": 11.28,
+    "node_mem_peak_gib": 7.6,
+    "node_mem_total_gib": 7.76,
+    "node_disk_peak_gib": 41.79,
+    "node_disk_total_gib": 53.9,
+    "executors_lost_per_run": [
+     0,
+     0
+    ],
+    "usd_per_h": 0.4384,
+    "usd_per_run": 0.283,
+    "cluster": "otto-n4w3",
+    "worker_disk_gb": 55,
+    "cpu_platforms": [
+     "Intel Ice Lake (n2-standard-2)"
+    ],
+    "partitions": "256",
+    "aqe": "false",
+    "executor_setting": "5900m x 2 cores",
+    "fingerprint_rows": [
+     1614002424
+    ],
+    "base_workers": 2,
+    "speedup_vs_base": 1.468,
+    "efficiency": 0.979
+   },
+   {
+    "scale": 4,
+    "workers": 4,
+    "source": "E6 night",
+    "n": 3,
+    "labels": [
+     "e6_w4_n2std2_x4_r1",
+     "e6_w4_n2std2_x4_r2",
+     "e6_w4_n2std2_x4_r3"
+    ],
+    "compute_runs_s": [
+     1757.1,
+     1768.3,
+     1761.7
+    ],
+    "compute_mean_s": 1762.4,
+    "compute_std_s": 5.6,
+    "total_mean_s": 1813.2,
+    "shuffle_gb": 58.83,
+    "disk_spill_gb": 11.26,
+    "node_mem_peak_gib": 7.66,
+    "node_mem_total_gib": 7.76,
+    "node_disk_peak_gib": 37.3,
+    "node_disk_total_gib": 53.9,
+    "executors_lost_per_run": [
+     1,
+     2,
+     0
+    ],
+    "usd_per_h": 0.5555,
+    "usd_per_run": 0.288,
+    "cluster": "otto-e6nw",
+    "worker_disk_gb": 55,
+    "cpu_platforms": [
+     "Intel Ice Lake (n2-standard-2)"
+    ],
+    "partitions": "256",
+    "aqe": "false",
+    "executor_setting": "5900m x 2 cores",
+    "fingerprint_rows": [
+     1614002424
+    ],
+    "base_workers": 2,
+    "speedup_vs_base": 1.902,
+    "efficiency": 0.951
+   },
+   {
+    "scale": 4,
+    "workers": 5,
+    "source": "n4 night",
+    "n": 2,
+    "labels": [
+     "n4_w5_n2std2_x4_r1",
+     "n4_w5_n2std2_x4_r2"
+    ],
+    "compute_runs_s": [
+     1469.9,
+     1461.7
+    ],
+    "compute_mean_s": 1465.8,
+    "compute_std_s": 5.8,
+    "total_mean_s": 1490.2,
+    "shuffle_gb": 58.83,
+    "disk_spill_gb": 11.28,
+    "node_mem_peak_gib": 7.64,
+    "node_mem_total_gib": 7.76,
+    "node_disk_peak_gib": 33.5,
+    "node_disk_total_gib": 52.92,
+    "executors_lost_per_run": [
+     1,
+     0
+    ],
+    "usd_per_h": 0.6726,
+    "usd_per_run": 0.31,
+    "cluster": "otto-n4w5",
+    "worker_disk_gb": 54,
+    "cpu_platforms": [
+     "Intel Ice Lake (n2-standard-2)"
+    ],
+    "partitions": "256",
+    "aqe": "false",
+    "executor_setting": "5900m x 2 cores",
+    "fingerprint_rows": [
+     1614002424
+    ],
+    "base_workers": 2,
+    "speedup_vs_base": 2.287,
+    "efficiency": 0.915
+   }
+  ]
+ },
+ "other_4_worker_runs": {
+  "n4_fault_base_r1 (same night as fault runs)": {
+   "n": 1,
+   "labels": [
+    "n4_fault_base_r1"
+   ],
+   "compute_runs_s": [
+    454.1
+   ],
+   "compute_mean_s": 454.1,
+   "compute_std_s": null,
+   "total_mean_s": 481.7,
+   "shuffle_gb": 13.4,
+   "disk_spill_gb": 0.21,
+   "node_mem_peak_gib": 6.63,
+   "node_mem_total_gib": 7.76,
+   "node_disk_peak_gib": 20.96,
+   "node_disk_total_gib": 53.9,
+   "executors_lost_per_run": [
+    0
+   ],
+   "usd_per_h": 0.5555,
+   "usd_per_run": 0.078,
+   "cluster": "otto-n4f",
+   "worker_disk_gb": 55,
+   "cpu_platforms": [
+    "Intel Ice Lake (n2-standard-2)"
+   ],
+   "partitions": "64",
+   "aqe": "false",
+   "executor_setting": "5900m x 2 cores",
+   "fingerprint_rows": [
+    403500606
+   ]
+  },
+  "i2 pack-key off, 1x": {
+   "n": 3,
+   "labels": [
+    "i2_w4_n2std2_x1_packoff_r1",
+    "i2_w4_n2std2_x1_packoff_r2",
+    "i2_w4_n2std2_x1_packoff_r3"
+   ],
+   "compute_runs_s": [
+    459.9,
+    444.2,
+    443.0
+   ],
+   "compute_mean_s": 449.0,
+   "compute_std_s": 9.4,
+   "total_mean_s": 518.9,
+   "shuffle_gb": 13.4,
+   "disk_spill_gb": 0.21,
+   "node_mem_peak_gib": 6.72,
+   "node_mem_total_gib": 7.76,
+   "node_disk_peak_gib": 21.23,
+   "node_disk_total_gib": 53.9,
+   "executors_lost_per_run": [
+    1,
+    0,
+    0
+   ],
+   "usd_per_h": 0.5555,
+   "usd_per_run": 0.09,
+   "cluster": "otto-i2w",
+   "worker_disk_gb": 55,
+   "cpu_platforms": [
+    "Intel Ice Lake (n2-standard-2)"
+   ],
+   "partitions": "64",
+   "aqe": "false",
+   "executor_setting": "5900m x 2 cores",
+   "fingerprint_rows": [
+    403500606
+   ]
+  },
+  "i2 pack-key off, 4x": {
+   "n": 3,
+   "labels": [
+    "i2_w4_n2std2_x4_packoff_r1",
+    "i2_w4_n2std2_x4_packoff_r2",
+    "i2_w4_n2std2_x4_packoff_r3"
+   ],
+   "compute_runs_s": [
+    1747.8,
+    1736.1,
+    1739.0
+   ],
+   "compute_mean_s": 1741.0,
+   "compute_std_s": 6.1,
+   "total_mean_s": 1807.8,
+   "shuffle_gb": 58.83,
+   "disk_spill_gb": 11.31,
+   "node_mem_peak_gib": 7.68,
+   "node_mem_total_gib": 7.76,
+   "node_disk_peak_gib": 37.47,
+   "node_disk_total_gib": 53.9,
+   "executors_lost_per_run": [
+    1,
+    1,
+    1
+   ],
+   "usd_per_h": 0.5555,
+   "usd_per_run": 0.288,
+   "cluster": "otto-i2w",
+   "worker_disk_gb": 55,
+   "cpu_platforms": [
+    "Intel Ice Lake (n2-standard-2)"
+   ],
+   "partitions": "256",
+   "aqe": "false",
+   "executor_setting": "5900m x 2 cores",
+   "fingerprint_rows": [
+    1614002424
+   ]
+  }
+ },
+ "e1_e2_standard_2": {
+  "p25": [
+   {
+    "pct": 25,
+    "workers": 2,
+    "n": 3,
+    "labels": [
+     "e1_w2_e2std2_p25_r1",
+     "e1_w2_e2std2_p25_r2",
+     "e1_w2_e2std2_p25_r3"
+    ],
+    "compute_runs_s": [
+     496.0,
+     500.9,
+     470.2
+    ],
+    "compute_mean_s": 489.0,
+    "compute_std_s": 16.5,
+    "total_mean_s": 562.9,
+    "shuffle_gb": 3.59,
+    "disk_spill_gb": 0.0,
+    "node_mem_peak_gib": 6.12,
+    "node_mem_total_gib": 7.76,
+    "node_disk_peak_gib": 18.74,
+    "node_disk_total_gib": 39.14,
+    "executors_lost_per_run": [
+     0,
+     0,
+     0
+    ],
+    "usd_per_h": 0.261,
+    "usd_per_run": 0.045,
+    "cluster": "otto-w2",
+    "worker_disk_gb": 40,
+    "cpu_platforms": [
+     "Intel Broadwell"
+    ],
+    "partitions": "64",
+    "aqe": "false",
+    "executor_setting": "2893m x 1 cores",
+    "fingerprint_rows": [
+     120723432
+    ],
+    "base_workers": 2,
+    "speedup_vs_base": 1.0,
+    "efficiency": 1.0
+   },
+   {
+    "pct": 25,
+    "workers": 3,
+    "n": 3,
+    "labels": [
+     "e1_w3_e2std2_p25_r1",
+     "e1_w3_e2std2_p25_r2",
+     "e1_w3_e2std2_p25_r3"
+    ],
+    "compute_runs_s": [
+     405.6,
+     400.9,
+     398.8
+    ],
+    "compute_mean_s": 401.8,
+    "compute_std_s": 3.5,
+    "total_mean_s": 483.6,
+    "shuffle_gb": 3.59,
+    "disk_spill_gb": 0.0,
+    "node_mem_peak_gib": 7.17,
+    "node_mem_total_gib": 7.76,
+    "node_disk_peak_gib": 17.84,
+    "node_disk_total_gib": 39.14,
+    "executors_lost_per_run": [
+     1,
+     0,
+     0
+    ],
+    "usd_per_h": 0.348,
+    "usd_per_run": 0.054,
+    "cluster": "otto-w3",
+    "worker_disk_gb": 40,
+    "cpu_platforms": [
+     "Intel Broadwell"
+    ],
+    "partitions": "64",
+    "aqe": "false",
+    "executor_setting": "2893m x 1 cores",
+    "fingerprint_rows": [
+     120723432
+    ],
+    "base_workers": 2,
+    "speedup_vs_base": 1.217,
+    "efficiency": 0.811
+   },
+   {
+    "pct": 25,
+    "workers": 4,
+    "n": 3,
+    "labels": [
+     "e1_w4_e2std2_p25_r1",
+     "e1_w4_e2std2_p25_r2",
+     "e1_w4_e2std2_p25_r3"
+    ],
+    "compute_runs_s": [
+     328.9,
+     315.8,
+     328.1
+    ],
+    "compute_mean_s": 324.3,
+    "compute_std_s": 7.3,
+    "total_mean_s": 417.2,
+    "shuffle_gb": 3.59,
+    "disk_spill_gb": 0.0,
+    "node_mem_peak_gib": 6.71,
+    "node_mem_total_gib": 7.76,
+    "node_disk_peak_gib": 17.5,
+    "node_disk_total_gib": 39.14,
+    "executors_lost_per_run": [
+     1,
+     0,
+     0
+    ],
+    "usd_per_h": 0.4351,
+    "usd_per_run": 0.059,
+    "cluster": "otto-w4",
+    "worker_disk_gb": 40,
+    "cpu_platforms": [
+     "Intel Broadwell"
+    ],
+    "partitions": "64",
+    "aqe": "false",
+    "executor_setting": "2893m x 1 cores",
+    "fingerprint_rows": [
+     120723432
+    ],
+    "base_workers": 2,
+    "speedup_vs_base": 1.508,
+    "efficiency": 0.754
+   },
+   {
+    "pct": 25,
+    "workers": 5,
+    "n": 3,
+    "labels": [
+     "e1_w5_e2std2_p25_r1",
+     "e1_w5_e2std2_p25_r2",
+     "e1_w5_e2std2_p25_r3"
+    ],
+    "compute_runs_s": [
+     340.3,
+     282.0,
+     301.9
+    ],
+    "compute_mean_s": 308.1,
+    "compute_std_s": 29.6,
+    "total_mean_s": 451.2,
+    "shuffle_gb": 3.59,
+    "disk_spill_gb": 0.0,
+    "node_mem_peak_gib": 6.8,
+    "node_mem_total_gib": 7.76,
+    "node_disk_peak_gib": 17.16,
+    "node_disk_total_gib": 39.14,
+    "executors_lost_per_run": [
+     1,
+     0,
+     1
+    ],
+    "usd_per_h": 0.5221,
+    "usd_per_run": 0.081,
+    "cluster": "otto-w5",
+    "worker_disk_gb": 40,
+    "cpu_platforms": [
+     "Intel Broadwell"
+    ],
+    "partitions": "64",
+    "aqe": "false",
+    "executor_setting": "2893m x 1 cores",
+    "fingerprint_rows": [
+     120723432
+    ],
+    "base_workers": 2,
+    "speedup_vs_base": 1.587,
+    "efficiency": 0.635
+   }
+  ],
+  "p100": [
+   {
+    "pct": 100,
+    "workers": 2,
+    "n": 3,
+    "labels": [
+     "e1_w2_e2std2_p100_r1",
+     "e1_w2_e2std2_p100_r2",
+     "e1_w2_e2std2_p100_r3"
+    ],
+    "compute_runs_s": [
+     1452.2,
+     1426.0,
+     1412.1
+    ],
+    "compute_mean_s": 1430.1,
+    "compute_std_s": 20.4,
+    "total_mean_s": 1479.4,
+    "shuffle_gb": 13.4,
+    "disk_spill_gb": 0.43,
+    "node_mem_peak_gib": 7.22,
+    "node_mem_total_gib": 7.76,
+    "node_disk_peak_gib": 26.12,
+    "node_disk_total_gib": 39.14,
+    "executors_lost_per_run": [
+     0,
+     0,
+     0
+    ],
+    "usd_per_h": 0.261,
+    "usd_per_run": 0.111,
+    "cluster": "otto-smoke",
+    "worker_disk_gb": 40,
+    "cpu_platforms": [
+     "Intel Broadwell"
+    ],
+    "partitions": "64",
+    "aqe": "false",
+    "executor_setting": "2893m x 1 cores",
+    "fingerprint_rows": [
+     403500606
+    ],
+    "base_workers": 2,
+    "speedup_vs_base": 1.0,
+    "efficiency": 1.0
+   },
+   {
+    "pct": 100,
+    "workers": 3,
+    "n": 3,
+    "labels": [
+     "e1_w3_e2std2_p100_r1",
+     "e1_w3_e2std2_p100_r2",
+     "e1_w3_e2std2_p100_r3"
+    ],
+    "compute_runs_s": [
+     1049.0,
+     1075.8,
+     1078.2
+    ],
+    "compute_mean_s": 1067.7,
+    "compute_std_s": 16.2,
+    "total_mean_s": 1122.8,
+    "shuffle_gb": 13.4,
+    "disk_spill_gb": 0.43,
+    "node_mem_peak_gib": 7.21,
+    "node_mem_total_gib": 7.76,
+    "node_disk_peak_gib": 22.6,
+    "node_disk_total_gib": 39.14,
+    "executors_lost_per_run": [
+     0,
+     0,
+     0
+    ],
+    "usd_per_h": 0.348,
+    "usd_per_run": 0.134,
+    "cluster": "otto-w3",
+    "worker_disk_gb": 40,
+    "cpu_platforms": [
+     "Intel Broadwell"
+    ],
+    "partitions": "64",
+    "aqe": "false",
+    "executor_setting": "2893m x 1 cores",
+    "fingerprint_rows": [
+     403500606
+    ],
+    "base_workers": 2,
+    "speedup_vs_base": 1.339,
+    "efficiency": 0.893
+   },
+   {
+    "pct": 100,
+    "workers": 4,
+    "n": 3,
+    "labels": [
+     "e1_w4_e2std2_p100_r1",
+     "e1_w4_e2std2_p100_r2",
+     "e1_w4_e2std2_p100_r3"
+    ],
+    "compute_runs_s": [
+     766.2,
+     771.4,
+     777.0
+    ],
+    "compute_mean_s": 771.5,
+    "compute_std_s": 5.4,
+    "total_mean_s": 839.3,
+    "shuffle_gb": 13.4,
+    "disk_spill_gb": 0.43,
+    "node_mem_peak_gib": 7.33,
+    "node_mem_total_gib": 7.76,
+    "node_disk_peak_gib": 21.2,
+    "node_disk_total_gib": 39.14,
+    "executors_lost_per_run": [
+     1,
+     0,
+     0
+    ],
+    "usd_per_h": 0.4351,
+    "usd_per_run": 0.11,
+    "cluster": "otto-w4",
+    "worker_disk_gb": 40,
+    "cpu_platforms": [
+     "Intel Broadwell"
+    ],
+    "partitions": "64",
+    "aqe": "false",
+    "executor_setting": "2893m x 1 cores",
+    "fingerprint_rows": [
+     403500606
+    ],
+    "base_workers": 2,
+    "speedup_vs_base": 1.854,
+    "efficiency": 0.927
+   },
+   {
+    "pct": 100,
+    "workers": 5,
+    "n": 3,
+    "labels": [
+     "e1_w5_e2std2_p100_r1",
+     "e1_w5_e2std2_p100_r2",
+     "e1_w5_e2std2_p100_r3"
+    ],
+    "compute_runs_s": [
+     724.2,
+     643.2,
+     656.3
+    ],
+    "compute_mean_s": 674.6,
+    "compute_std_s": 43.5,
+    "total_mean_s": 746.0,
+    "shuffle_gb": 13.4,
+    "disk_spill_gb": 0.43,
+    "node_mem_peak_gib": 7.24,
+    "node_mem_total_gib": 7.76,
+    "node_disk_peak_gib": 20.12,
+    "node_disk_total_gib": 39.14,
+    "executors_lost_per_run": [
+     1,
+     0,
+     0
+    ],
+    "usd_per_h": 0.5221,
+    "usd_per_run": 0.118,
+    "cluster": "otto-w5",
+    "worker_disk_gb": 40,
+    "cpu_platforms": [
+     "Intel Broadwell"
+    ],
+    "partitions": "64",
+    "aqe": "false",
+    "executor_setting": "2893m x 1 cores",
+    "fingerprint_rows": [
+     403500606
+    ],
+    "base_workers": 2,
+    "speedup_vs_base": 2.12,
+    "efficiency": 0.848
+   }
+  ]
+ },
+ "decisions": [
+  {
+   "time": "2026-12-24 01:14:43",
+   "decision": "5-worker cluster: creation refused, SSD_TOTAL_GB quota is 300 GB and 5 x 55 GB workers + 30 GB master need 305 GB. A 25 GB master disk was refused too (the image needs at least 30 GB). Worker boot disks set to 54 GB for this cluster only (5 x 54 + 30 = 300 GB); E6 used 55 GB, so the disks are 1 GB smaller. No cluster was created by the failed calls; their open ledger entries (0 $) were removed",
+   "block": "otto-n4w5"
+  },
+  {
+   "decision": "2-worker 4x cluster created with 110 GB worker disks instead of 55 GB, as announced in the plan; measured peak worker disk use in these runs was 56.96 GiB, above the 53.9 GiB of a 55 GB disk. Both repeats were run",
+   "time": "2026-12-24 08:05:35",
+   "label": null
+  }
+ ]
+}
