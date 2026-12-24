@@ -1,0 +1,844 @@
+{
+ "what": "Candidate ReRank rules (recs_v2.py) on the unchanged matrices: Recall@20 and the recall ceiling at 50, 100 and 200 candidates",
+ "eval_sessions": 1783737,
+ "k": [
+  20,
+  50,
+  100,
+  200
+ ],
+ "pair_rule": "sliding",
+ "matrices": "general (time weighted) for the click list, cartorder (type weighted) and buy2buy for the cart/order list",
+ "metric": "hits in the first k candidates / official Recall@20 denominator; hits of one session are capped at that denominator, so k=20 is the official Recall@20",
+ "baseline_final_system_recall20": {
+  "clicks": 0.50578,
+  "carts": 0.39547,
+  "orders": 0.58739,
+  "total": 0.52165
+ },
+ "popularity": "list fill = most frequent items (clicks for the click list, carts+orders for the cart/order list) in the 7 days before the snapshot time t_k, events with ts < t_k only. The notebook fills with the test week's own top items, so these scores are not directly comparable with the notebook's",
+ "rules": {
+  "history": "all events of the session; weight 2^linspace(lo, 1, n) - 1 (lo 0.1 click list, 0.5 cart/order list, as in the notebook) x type weight (click 1, cart 6, order 3)",
+  "long_session": ">= 20 distinct items: list = scored history (+0.1 per buy2buy occurrence in the cart/order list)",
+  "short_session": "history newest first, then neighbours ordered by the number of history items that list them, ties by first appearance",
+  "k_above_20": "the same order continued: scored history, neighbours, popular items"
+ },
+ "differences_from_notebook": [
+  "popularity window (see popularity)",
+  "the notebook keeps only the 20 most common neighbours before removing history items; here history items are removed first",
+  "popular items already in the list are skipped",
+  "neighbour depth 20 and 50 for all three matrices (notebook: 20 / 15 / 15)"
+ ],
+ "systems": {
+  "v2_static_d20": {
+   "refresh": "none",
+   "neighbours_per_item": 20,
+   "single_list": false,
+   "options": {},
+   "buy2buy": true,
+   "popularity_window": [
+    1660514400,
+    1661119199
+   ],
+   "leakage_check": {
+    "sessions_checked": 3567474,
+    "violations": 0,
+    "min_margin_s": 1
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "by_k": {
+    "20": {
+     "recall": {
+      "clicks": 0.50845,
+      "carts": 0.40472,
+      "orders": 0.64943,
+      "total": 0.56192
+     },
+     "hits": {
+      "clicks": 883676,
+      "carts": 229112,
+      "orders": 201912
+     }
+    },
+    "50": {
+     "recall": {
+      "clicks": 0.54652,
+      "carts": 0.44741,
+      "orders": 0.67757,
+      "total": 0.59542
+     },
+     "hits": {
+      "clicks": 949839,
+      "carts": 253283,
+      "orders": 210661
+     }
+    },
+    "100": {
+     "recall": {
+      "clicks": 0.55759,
+      "carts": 0.46739,
+      "orders": 0.69051,
+      "total": 0.61028
+     },
+     "hits": {
+      "clicks": 969077,
+      "carts": 264592,
+      "orders": 214682
+     }
+    },
+    "200": {
+     "recall": {
+      "clicks": 0.56434,
+      "carts": 0.48061,
+      "orders": 0.69916,
+      "total": 0.62011
+     },
+     "hits": {
+      "clicks": 980809,
+      "carts": 272076,
+      "orders": 217372
+     }
+    }
+   },
+   "hits20_in_long_sessions": {
+    "clicks": 8784,
+    "carts": 10197,
+    "orders": 27003
+   },
+   "pool_before_popularity_fill": {
+    "clicks": {
+     "mean_candidates": 49.68,
+     "share_sessions_with_at_least_20": 0.9931,
+     "share_sessions_with_at_least_50": 0.2507,
+     "share_sessions_with_at_least_100": 0.0956,
+     "share_sessions_with_at_least_200": 0.03
+    },
+    "buys": {
+     "mean_candidates": 53.6,
+     "share_sessions_with_at_least_20": 0.9931,
+     "share_sessions_with_at_least_50": 0.2731,
+     "share_sessions_with_at_least_100": 0.1097,
+     "share_sessions_with_at_least_200": 0.0367
+    }
+   },
+   "official_evaluator_check": {
+    "hits": {
+     "clicks": 883676,
+     "carts": 229112,
+     "orders": 201912
+    },
+    "equal_to_polars_hits": true
+   }
+  },
+  "abl_static_d20_no_history_scoring": {
+   "refresh": "none",
+   "neighbours_per_item": 20,
+   "single_list": false,
+   "options": {
+    "hist_score": false
+   },
+   "buy2buy": true,
+   "popularity_window": [
+    1660514400,
+    1661119199
+   ],
+   "leakage_check": {
+    "sessions_checked": 3567474,
+    "violations": 0,
+    "min_margin_s": 1
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "by_k": {
+    "20": {
+     "recall": {
+      "clicks": 0.50833,
+      "carts": 0.40348,
+      "orders": 0.63032,
+      "total": 0.55007
+     },
+     "hits": {
+      "clicks": 883468,
+      "carts": 228413,
+      "orders": 195969
+     }
+    },
+    "50": {
+     "recall": {
+      "clicks": 0.54651,
+      "carts": 0.4479,
+      "orders": 0.67627,
+      "total": 0.59478
+     },
+     "hits": {
+      "clicks": 949816,
+      "carts": 253557,
+      "orders": 210257
+     }
+    },
+    "100": {
+     "recall": {
+      "clicks": 0.55759,
+      "carts": 0.46887,
+      "orders": 0.69122,
+      "total": 0.61115
+     },
+     "hits": {
+      "clicks": 969074,
+      "carts": 265432,
+      "orders": 214903
+     }
+    },
+    "200": {
+     "recall": {
+      "clicks": 0.56434,
+      "carts": 0.48183,
+      "orders": 0.69983,
+      "total": 0.62088
+     },
+     "hits": {
+      "clicks": 980809,
+      "carts": 272768,
+      "orders": 217582
+     }
+    }
+   },
+   "hits20_in_long_sessions": {
+    "clicks": 8576,
+    "carts": 9498,
+    "orders": 21060
+   },
+   "pool_before_popularity_fill": {
+    "clicks": {
+     "mean_candidates": 49.68,
+     "share_sessions_with_at_least_20": 0.9931,
+     "share_sessions_with_at_least_50": 0.2507,
+     "share_sessions_with_at_least_100": 0.0956,
+     "share_sessions_with_at_least_200": 0.03
+    },
+    "buys": {
+     "mean_candidates": 53.6,
+     "share_sessions_with_at_least_20": 0.9931,
+     "share_sessions_with_at_least_50": 0.2731,
+     "share_sessions_with_at_least_100": 0.1097,
+     "share_sessions_with_at_least_200": 0.0367
+    }
+   }
+  },
+  "abl_static_d20_single_list": {
+   "refresh": "none",
+   "neighbours_per_item": 20,
+   "single_list": true,
+   "options": {},
+   "buy2buy": true,
+   "popularity_window": [
+    1660514400,
+    1661119199
+   ],
+   "leakage_check": {
+    "sessions_checked": 1783737,
+    "violations": 0,
+    "min_margin_s": 1
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "by_k": {
+    "20": {
+     "recall": {
+      "clicks": 0.50845,
+      "carts": 0.40227,
+      "orders": 0.64617,
+      "total": 0.55923
+     },
+     "hits": {
+      "clicks": 883676,
+      "carts": 227728,
+      "orders": 200896
+     }
+    },
+    "50": {
+     "recall": {
+      "clicks": 0.54652,
+      "carts": 0.445,
+      "orders": 0.67483,
+      "total": 0.59305
+     },
+     "hits": {
+      "clicks": 949839,
+      "carts": 251915,
+      "orders": 209809
+     }
+    },
+    "100": {
+     "recall": {
+      "clicks": 0.55759,
+      "carts": 0.46409,
+      "orders": 0.68678,
+      "total": 0.60705
+     },
+     "hits": {
+      "clicks": 969077,
+      "carts": 262725,
+      "orders": 213523
+     }
+    },
+    "200": {
+     "recall": {
+      "clicks": 0.56434,
+      "carts": 0.47534,
+      "orders": 0.69386,
+      "total": 0.61535
+     },
+     "hits": {
+      "clicks": 980809,
+      "carts": 269092,
+      "orders": 215724
+     }
+    }
+   },
+   "hits20_in_long_sessions": {
+    "clicks": 8784,
+    "carts": 10163,
+    "orders": 26730
+   },
+   "pool_before_popularity_fill": {
+    "clicks": {
+     "mean_candidates": 49.68,
+     "share_sessions_with_at_least_20": 0.9931,
+     "share_sessions_with_at_least_50": 0.2507,
+     "share_sessions_with_at_least_100": 0.0956,
+     "share_sessions_with_at_least_200": 0.03
+    }
+   }
+  },
+  "abl_static_d20_no_buy2buy": {
+   "refresh": "none",
+   "neighbours_per_item": 20,
+   "single_list": false,
+   "options": {},
+   "buy2buy": false,
+   "popularity_window": [
+    1660514400,
+    1661119199
+   ],
+   "leakage_check": {
+    "sessions_checked": 3567474,
+    "violations": 0,
+    "min_margin_s": 1
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "by_k": {
+    "20": {
+     "recall": {
+      "clicks": 0.50845,
+      "carts": 0.40481,
+      "orders": 0.64908,
+      "total": 0.56174
+     },
+     "hits": {
+      "clicks": 883676,
+      "carts": 229164,
+      "orders": 201802
+     }
+    },
+    "50": {
+     "recall": {
+      "clicks": 0.54652,
+      "carts": 0.44734,
+      "orders": 0.67711,
+      "total": 0.59512
+     },
+     "hits": {
+      "clicks": 949839,
+      "carts": 253243,
+      "orders": 210516
+     }
+    },
+    "100": {
+     "recall": {
+      "clicks": 0.55759,
+      "carts": 0.46703,
+      "orders": 0.68976,
+      "total": 0.60973
+     },
+     "hits": {
+      "clicks": 969077,
+      "carts": 264390,
+      "orders": 214451
+     }
+    },
+    "200": {
+     "recall": {
+      "clicks": 0.56434,
+      "carts": 0.47928,
+      "orders": 0.69799,
+      "total": 0.61901
+     },
+     "hits": {
+      "clicks": 980809,
+      "carts": 271321,
+      "orders": 217010
+     }
+    }
+   },
+   "hits20_in_long_sessions": {
+    "clicks": 8784,
+    "carts": 10167,
+    "orders": 26991
+   },
+   "pool_before_popularity_fill": {
+    "clicks": {
+     "mean_candidates": 49.68,
+     "share_sessions_with_at_least_20": 0.9931,
+     "share_sessions_with_at_least_50": 0.2507,
+     "share_sessions_with_at_least_100": 0.0956,
+     "share_sessions_with_at_least_200": 0.03
+    },
+    "buys": {
+     "mean_candidates": 51.08,
+     "share_sessions_with_at_least_20": 0.9931,
+     "share_sessions_with_at_least_50": 0.2587,
+     "share_sessions_with_at_least_100": 0.1011,
+     "share_sessions_with_at_least_200": 0.0324
+    }
+   }
+  },
+  "abl_static_d20_neighbours_by_weight": {
+   "refresh": "none",
+   "neighbours_per_item": 20,
+   "single_list": false,
+   "options": {
+    "nb_score": "weight"
+   },
+   "buy2buy": true,
+   "popularity_window": [
+    1660514400,
+    1661119199
+   ],
+   "leakage_check": {
+    "sessions_checked": 3567474,
+    "violations": 0,
+    "min_margin_s": 1
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "by_k": {
+    "20": {
+     "recall": {
+      "clicks": 0.50075,
+      "carts": 0.39908,
+      "orders": 0.64683,
+      "total": 0.55789
+     },
+     "hits": {
+      "clicks": 870284,
+      "carts": 225919,
+      "orders": 201102
+     }
+    },
+    "50": {
+     "recall": {
+      "clicks": 0.54118,
+      "carts": 0.44275,
+      "orders": 0.67546,
+      "total": 0.59222
+     },
+     "hits": {
+      "clicks": 940546,
+      "carts": 250645,
+      "orders": 210005
+     }
+    },
+    "100": {
+     "recall": {
+      "clicks": 0.55532,
+      "carts": 0.4654,
+      "orders": 0.68944,
+      "total": 0.60882
+     },
+     "hits": {
+      "clicks": 965121,
+      "carts": 263464,
+      "orders": 214351
+     }
+    },
+    "200": {
+     "recall": {
+      "clicks": 0.56366,
+      "carts": 0.48012,
+      "orders": 0.699,
+      "total": 0.6198
+     },
+     "hits": {
+      "clicks": 979626,
+      "carts": 271800,
+      "orders": 217322
+     }
+    }
+   },
+   "hits20_in_long_sessions": {
+    "clicks": 8784,
+    "carts": 10197,
+    "orders": 27003
+   },
+   "pool_before_popularity_fill": {
+    "clicks": {
+     "mean_candidates": 49.68,
+     "share_sessions_with_at_least_20": 0.9931,
+     "share_sessions_with_at_least_50": 0.2507,
+     "share_sessions_with_at_least_100": 0.0956,
+     "share_sessions_with_at_least_200": 0.03
+    },
+    "buys": {
+     "mean_candidates": 53.6,
+     "share_sessions_with_at_least_20": 0.9931,
+     "share_sessions_with_at_least_50": 0.2731,
+     "share_sessions_with_at_least_100": 0.1097,
+     "share_sessions_with_at_least_200": 0.0367
+    }
+   }
+  },
+  "v2_static_d50": {
+   "refresh": "none",
+   "neighbours_per_item": 50,
+   "single_list": false,
+   "options": {},
+   "buy2buy": true,
+   "popularity_window": [
+    1660514400,
+    1661119199
+   ],
+   "leakage_check": {
+    "sessions_checked": 3567474,
+    "violations": 0,
+    "min_margin_s": 1
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "by_k": {
+    "20": {
+     "recall": {
+      "clicks": 0.50759,
+      "carts": 0.40219,
+      "orders": 0.64801,
+      "total": 0.56023
+     },
+     "hits": {
+      "clicks": 882171,
+      "carts": 227684,
+      "orders": 201471
+     }
+    },
+    "50": {
+     "recall": {
+      "clicks": 0.583,
+      "carts": 0.45749,
+      "orders": 0.68184,
+      "total": 0.60465
+     },
+     "hits": {
+      "clicks": 1013230,
+      "carts": 258985,
+      "orders": 211986
+     }
+    },
+    "100": {
+     "recall": {
+      "clicks": 0.61484,
+      "carts": 0.49187,
+      "orders": 0.70205,
+      "total": 0.63028
+     },
+     "hits": {
+      "clicks": 1068564,
+      "carts": 278450,
+      "orders": 218272
+     }
+    },
+    "200": {
+     "recall": {
+      "clicks": 0.62962,
+      "carts": 0.51673,
+      "orders": 0.71781,
+      "total": 0.64867
+     },
+     "hits": {
+      "clicks": 1094265,
+      "carts": 292521,
+      "orders": 223172
+     }
+    }
+   },
+   "hits20_in_long_sessions": {
+    "clicks": 8784,
+    "carts": 10211,
+    "orders": 27011
+   },
+   "pool_before_popularity_fill": {
+    "clicks": {
+     "mean_candidates": 116.77,
+     "share_sessions_with_at_least_20": 0.9931,
+     "share_sessions_with_at_least_50": 0.9824,
+     "share_sessions_with_at_least_100": 0.3254,
+     "share_sessions_with_at_least_200": 0.1196
+    },
+    "buys": {
+     "mean_candidates": 125.77,
+     "share_sessions_with_at_least_20": 0.9931,
+     "share_sessions_with_at_least_50": 0.9824,
+     "share_sessions_with_at_least_100": 0.3477,
+     "share_sessions_with_at_least_200": 0.136
+    }
+   }
+  },
+  "v2_hourly_d20": {
+   "refresh": "every 3600 s",
+   "n_snapshots": 168,
+   "neighbours_per_item": 20,
+   "single_list": false,
+   "options": {},
+   "buy2buy": true,
+   "popularity_window": "the 168 hours before each snapshot time",
+   "leakage_check": {
+    "sessions_checked": 3567474,
+    "violations": 0,
+    "min_margin_s": 1
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "by_k": {
+    "20": {
+     "recall": {
+      "clicks": 0.51411,
+      "carts": 0.40663,
+      "orders": 0.65086,
+      "total": 0.56392
+     },
+     "hits": {
+      "clicks": 893514,
+      "carts": 230193,
+      "orders": 202357
+     }
+    },
+    "50": {
+     "recall": {
+      "clicks": 0.55289,
+      "carts": 0.45013,
+      "orders": 0.67953,
+      "total": 0.59805
+     },
+     "hits": {
+      "clicks": 960907,
+      "carts": 254822,
+      "orders": 211270
+     }
+    },
+    "100": {
+     "recall": {
+      "clicks": 0.56437,
+      "carts": 0.47058,
+      "orders": 0.69281,
+      "total": 0.6133
+     },
+     "hits": {
+      "clicks": 980859,
+      "carts": 266395,
+      "orders": 215398
+     }
+    },
+    "200": {
+     "recall": {
+      "clicks": 0.57146,
+      "carts": 0.48405,
+      "orders": 0.70178,
+      "total": 0.62343
+     },
+     "hits": {
+      "clicks": 993171,
+      "carts": 274024,
+      "orders": 218187
+     }
+    }
+   },
+   "hits20_in_long_sessions": {
+    "clicks": 8784,
+    "carts": 10197,
+    "orders": 27003
+   },
+   "pool_before_popularity_fill": {
+    "clicks": {
+     "mean_candidates": 49.18,
+     "share_sessions_with_at_least_20": 0.9943,
+     "share_sessions_with_at_least_50": 0.2498,
+     "share_sessions_with_at_least_100": 0.0946,
+     "share_sessions_with_at_least_200": 0.029
+    },
+    "buys": {
+     "mean_candidates": 53.31,
+     "share_sessions_with_at_least_20": 0.9943,
+     "share_sessions_with_at_least_50": 0.2727,
+     "share_sessions_with_at_least_100": 0.1091,
+     "share_sessions_with_at_least_200": 0.0362
+    }
+   }
+  },
+  "v2_hourly_d50": {
+   "refresh": "every 3600 s",
+   "n_snapshots": 168,
+   "neighbours_per_item": 50,
+   "single_list": false,
+   "options": {},
+   "buy2buy": true,
+   "popularity_window": "the 168 hours before each snapshot time",
+   "leakage_check": {
+    "sessions_checked": 3567474,
+    "violations": 0,
+    "min_margin_s": 1
+   },
+   "labels": {
+    "clicks": 1737968,
+    "carts": 566105,
+    "orders": 310905
+   },
+   "by_k": {
+    "20": {
+     "recall": {
+      "clicks": 0.51331,
+      "carts": 0.40418,
+      "orders": 0.64951,
+      "total": 0.56229
+     },
+     "hits": {
+      "clicks": 892116,
+      "carts": 228811,
+      "orders": 201937
+     }
+    },
+    "50": {
+     "recall": {
+      "clicks": 0.59024,
+      "carts": 0.46031,
+      "orders": 0.68412,
+      "total": 0.60759
+     },
+     "hits": {
+      "clicks": 1025821,
+      "carts": 260583,
+      "orders": 212697
+     }
+    },
+    "100": {
+     "recall": {
+      "clicks": 0.62257,
+      "carts": 0.49519,
+      "orders": 0.70483,
+      "total": 0.63371
+     },
+     "hits": {
+      "clicks": 1082011,
+      "carts": 280330,
+      "orders": 219136
+     }
+    },
+    "200": {
+     "recall": {
+      "clicks": 0.63771,
+      "carts": 0.52034,
+      "orders": 0.72084,
+      "total": 0.65238
+     },
+     "hits": {
+      "clicks": 1108328,
+      "carts": 294568,
+      "orders": 224114
+     }
+    }
+   },
+   "hits20_in_long_sessions": {
+    "clicks": 8784,
+    "carts": 10211,
+    "orders": 27011
+   },
+   "pool_before_popularity_fill": {
+    "clicks": {
+     "mean_candidates": 115.81,
+     "share_sessions_with_at_least_20": 0.9943,
+     "share_sessions_with_at_least_50": 0.9847,
+     "share_sessions_with_at_least_100": 0.3245,
+     "share_sessions_with_at_least_200": 0.1189
+    },
+    "buys": {
+     "mean_candidates": 125.31,
+     "share_sessions_with_at_least_20": 0.9943,
+     "share_sessions_with_at_least_50": 0.9847,
+     "share_sessions_with_at_least_100": 0.3472,
+     "share_sessions_with_at_least_200": 0.1355
+    }
+   }
+  }
+ },
+ "buy2buy": {
+  "depth20": {
+   "source": "batch job table"
+  },
+  "depth50": {
+   "source": "rebuilt locally with the batch rule",
+   "rows": 10121726,
+   "first_20_equal_to_batch_table": true
+  }
+ },
+ "decisions": [
+  "buy list log weights start at 0.5 (notebook), click list at 0.1; the task text gave 0.1 for both",
+  "in the >= 20 branch every buy2buy neighbour of a carted/ordered item gets +0.1 (notebook), not only history items",
+  "the 20-item threshold counts distinct items of the whole session for both lists (notebook)",
+  "history items are removed before the neighbour ranking; the notebook cuts the neighbour counter to 20 first",
+  "depth 50 buy2buy was rebuilt locally with the batch rule; its first 20 neighbours equal the batch table",
+  "hourly depth 50 uses snapgen.iter_snapshots with rank_top patched to k=50 at run time; no existing file changed",
+  "ablation only on static matrices with 20 neighbours",
+  "each stage ran as its own process under the swap/disk guard; swap did not grow, free disk stayed at 20.2 GB"
+ ],
+ "peak_rss_gib": 8.03,
+ "best_recall20": {
+  "system": "v2_hourly_d20",
+  "recall20": 0.56392,
+  "gain_over_final_system": 0.04227
+ },
+ "ablation": {
+  "base": "v2_static_d20",
+  "base_recall20": 0.56192,
+  "note": "one rule switched off or changed at a time, static matrices, 20 neighbours; change = variant - base",
+  "change": {
+   "abl_static_d20_no_history_scoring": -0.01185,
+   "abl_static_d20_single_list": -0.00269,
+   "abl_static_d20_no_buy2buy": -0.00018,
+   "abl_static_d20_neighbours_by_weight": -0.00403,
+   "v2_static_d50": -0.00169,
+   "v2_hourly_d20": 0.002,
+   "v2_hourly_d50": 0.00037
+  },
+  "not_separated": "the gap between the old rules and v2_static_d20 that the rows above do not explain (history without the 10-item limit, list order, popularity window) was not measured rule by rule"
+ }
+}
