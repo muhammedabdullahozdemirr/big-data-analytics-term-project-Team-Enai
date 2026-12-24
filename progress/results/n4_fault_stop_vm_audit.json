@@ -1,0 +1,86 @@
+{
+ "query": "gcloud logging read (read-only): resource.type=gce_instance, resourceName otto-n4f-w-1, methods stop/start/insert/delete/reset, freshness 3h",
+ "note": "e-mail addresses replaced by a role description",
+ "entries": [
+  {
+   "timestamp": "2026-12-23T21:10:30.331656Z",
+   "method": "v1.compute.instances.insert",
+   "by": "Google-managed service agent of the project",
+   "operation_first": true,
+   "operation_last": false,
+   "resource": "otto-n4f-w-1"
+  },
+  {
+   "timestamp": "2026-12-23T21:10:37.478747Z",
+   "method": "v1.compute.instances.insert",
+   "by": "Google-managed service agent of the project",
+   "operation_first": false,
+   "operation_last": true,
+   "resource": "otto-n4f-w-1"
+  },
+  {
+   "timestamp": "2026-12-23T21:58:07.031382Z",
+   "method": "v1.compute.instances.stop",
+   "by": "project owner (user account)",
+   "operation_first": true,
+   "operation_last": false,
+   "resource": "otto-n4f-w-1"
+  },
+  {
+   "timestamp": "2026-12-23T21:58:15.144974Z",
+   "method": "v1.compute.instances.delete",
+   "by": "Google-managed service agent of the project",
+   "operation_first": true,
+   "operation_last": false,
+   "resource": "otto-n4f-w-1"
+  },
+  {
+   "timestamp": "2026-12-23T21:58:23.334170Z",
+   "method": "v1.compute.instances.stop",
+   "by": "project owner (user account)",
+   "operation_first": false,
+   "operation_last": true,
+   "resource": "otto-n4f-w-1"
+  },
+  {
+   "timestamp": "2026-12-23T21:58:28.179510Z",
+   "method": "v1.compute.instances.delete",
+   "by": "Google-managed service agent of the project",
+   "operation_first": false,
+   "operation_last": true,
+   "resource": "otto-n4f-w-1"
+  },
+  {
+   "timestamp": "2026-12-23T21:58:30.038659Z",
+   "method": "v1.compute.instances.insert",
+   "by": "Google-managed service agent of the project",
+   "operation_first": true,
+   "operation_last": false,
+   "resource": "otto-n4f-w-1"
+  },
+  {
+   "timestamp": "2026-12-23T21:58:37.018658Z",
+   "method": "v1.compute.instances.insert",
+   "by": "Google-managed service agent of the project",
+   "operation_first": false,
+   "operation_last": true,
+   "resource": "otto-n4f-w-1"
+  },
+  {
+   "timestamp": "2026-12-23T22:11:27.608453Z",
+   "method": "v1.compute.instances.delete",
+   "by": "Google-managed service agent of the project",
+   "operation_first": true,
+   "operation_last": false,
+   "resource": "otto-n4f-w-1"
+  },
+  {
+   "timestamp": "2026-12-23T22:11:44.818420Z",
+   "method": "v1.compute.instances.delete",
+   "by": "Google-managed service agent of the project",
+   "operation_first": false,
+   "operation_last": true,
+   "resource": "otto-n4f-w-1"
+  }
+ ]
+}

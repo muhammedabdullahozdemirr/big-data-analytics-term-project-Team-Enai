@@ -1,0 +1,45 @@
+{
+ "at_start": {
+  "project_metadata_ssh_keys_entries": 0,
+  "project_metadata_ssh_keys_sizes": [],
+  "os_login_keys": 0
+ },
+ "cleanups": [
+  {
+   "time": "2026-12-24 01:12:46",
+   "before": {
+    "project_metadata_ssh_keys_entries": 1,
+    "project_metadata_ssh_keys_sizes": [
+     "1 line(s), 627 chars"
+    ],
+    "os_login_keys": 0
+   },
+   "steps": [
+    [
+     "remove project metadata ssh-keys",
+     0,
+     "Updated [https://www.googleapis.com/compute/v1/projects/big-data-term-project].\n"
+    ]
+   ],
+   "after": {
+    "project_metadata_ssh_keys_entries": 0,
+    "project_metadata_ssh_keys_sizes": [],
+    "os_login_keys": 0
+   }
+  },
+  {
+   "time": "2026-12-24 08:03:57",
+   "before": {
+    "project_metadata_ssh_keys_entries": 0,
+    "project_metadata_ssh_keys_sizes": [],
+    "os_login_keys": 0
+   },
+   "steps": [],
+   "after": {
+    "project_metadata_ssh_keys_entries": 0,
+    "project_metadata_ssh_keys_sizes": [],
+    "os_login_keys": 0
+   }
+  }
+ ]
+}

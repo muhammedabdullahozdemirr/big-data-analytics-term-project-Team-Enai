@@ -1,0 +1,25 @@
+{
+ "kind": "kill",
+ "target": "otto-n4f-w-1",
+ "t_submit": 1798062295.7097669,
+ "timing_method": "fixed time: 140 s after job submit; in the base run of this cluster the pair stage ran from about 87 s to 233 s after submit (driver start 11 s + session 28 s + first job 2 s + session stage 45 s, pair stage 146 s). The Spark REST poll used in the first attempt found no UI on port 4040 and is not used",
+ "t_inject_start": 1798062435.717818,
+ "t_inject_end": 1798062442.0619578,
+ "inject_rc": 0,
+ "inject_output": "before=2\nlocal_dir_bytes=1566540898\nt=1798062440.767605424\npkill_rc=0\nafter=2\nWARNING: \n\nTo increase the performance of the tunnel, consider installing NumPy. For instructions,\nplease see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth\n\n",
+ "hdfs_during_job": {
+  "t": 1798062561.411076,
+  "rc": 0,
+  "output": " Missing blocks:\t\t0\n Corrupt blocks:\t\t0\n Missing replicas:\t\t0 (0.0 %)\n Blocks queued for replication:\t0\n\nErasure Coded Block Groups:\n Total size:\t0 B\n Total files:\t0\n Total block groups (validated):\t0\n Minimally erasure-coded block groups:\t0\n Over-erasure-coded block groups:\t0\n Under-erasure-coded block groups:\t0\n Unsatisfactory placement block groups:\t0\n Average block group size:\t0.0\n Missing block groups:\t\t0\n Corrupt block groups:\t\t0\n Missing internal blocks:\t0\n Blocks queued for replication:\t0\nFSCK ended at Wed Dec 23 21:49:04 UTC 2026 in 20 milliseconds\n\n\nThe filesystem under path '/' is HEALTHY\n---\n\tUnder replicated blocks: 0\n\tBlocks with corrupt replicas: 0\n\tMissing blocks: 0\n\tMissing blocks (with replication factor 1): 0\n\tBlock groups with corrupt internal blocks: 0\nLive datanodes (4):\n---\ndfs.replication=2\nTotal Nodes:4\n         Node-Id\t     Node-State\tNode-Http-Address\tNumber-of-Running-Containers\notto-n4f-w-0.us-central1-a.c.big-data-term-project.internal:8026\t        RUNNING\totto-n4f-w-0.us-central1-a.c.big-data-term-project.internal:8042\t                           1\notto-n4f-w-1.us-central1-a.c.big-data-term-project.internal:8026\t        RUNNING\totto-n4f-w-1.us-central1-a.c.big-data-term-project.internal:8042\t                           1\notto-n4f-w-3.us-central1-a.c.big-data-term-project.internal:8026\t        RUNNING\totto-n4f-w-3.us-central1-a.c.big-data-term-project.internal:8042\t                           1\notto-n4f-w-2.us-central1-a.c.big-data-term-project.internal:8026\t        RUNNING\totto-n4f-w-2.us-central1-a.c.big-data-term-project.internal:8042\t                           1\nWARNING: \n\nTo increase the performance of the tunnel, consider installing NumPy. For instructions,\nplease see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth\n\n"
+ },
+ "job_rc": 0,
+ "job_finished": true,
+ "job_wall_s": 493.8,
+ "job_output_tail": null,
+ "hdfs_after_job": {
+  "t": 1798062819.9754539,
+  "rc": 0,
+  "output": " Missing blocks:\t\t0\n Corrupt blocks:\t\t0\n Missing replicas:\t\t0\n Blocks queued for replication:\t0\n\nErasure Coded Block Groups:\n Total size:\t0 B\n Total files:\t0\n Total block groups (validated):\t0\n Minimally erasure-coded block groups:\t0\n Over-erasure-coded block groups:\t0\n Under-erasure-coded block groups:\t0\n Unsatisfactory placement block groups:\t0\n Average block group size:\t0.0\n Missing block groups:\t\t0\n Corrupt block groups:\t\t0\n Missing internal blocks:\t0\n Blocks queued for replication:\t0\nFSCK ended at Wed Dec 23 21:53:24 UTC 2026 in 11 milliseconds\n\n\nThe filesystem under path '/' is HEALTHY\n---\n\tUnder replicated blocks: 0\n\tBlocks with corrupt replicas: 0\n\tMissing blocks: 0\n\tMissing blocks (with replication factor 1): 0\n\tBlock groups with corrupt internal blocks: 0\nLive datanodes (4):\n---\ndfs.replication=2\nTotal Nodes:4\n         Node-Id\t     Node-State\tNode-Http-Address\tNumber-of-Running-Containers\notto-n4f-w-0.us-central1-a.c.big-data-term-project.internal:8026\t        RUNNING\totto-n4f-w-0.us-central1-a.c.big-data-term-project.internal:8042\t                           0\notto-n4f-w-1.us-central1-a.c.big-data-term-project.internal:8026\t        RUNNING\totto-n4f-w-1.us-central1-a.c.big-data-term-project.internal:8042\t                           0\notto-n4f-w-3.us-central1-a.c.big-data-term-project.internal:8026\t        RUNNING\totto-n4f-w-3.us-central1-a.c.big-data-term-project.internal:8042\t                           0\notto-n4f-w-2.us-central1-a.c.big-data-term-project.internal:8026\t        RUNNING\totto-n4f-w-2.us-central1-a.c.big-data-term-project.internal:8042\t                           0\nWARNING: \n\nTo increase the performance of the tunnel, consider installing NumPy. For instructions,\nplease see https://cloud.google.com/iap/docs/using-tcp-forwarding#increasing_the_tcp_upload_bandwidth\n\n"
+ },
+ "vm_status_after_job": "otto-n4f-m\tRUNNING\notto-n4f-w-0\tRUNNING\notto-n4f-w-1\tRUNNING\notto-n4f-w-2\tRUNNING\notto-n4f-w-3\tRUNNING"
+}
