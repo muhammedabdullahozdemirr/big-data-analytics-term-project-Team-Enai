@@ -216,5 +216,83 @@
   "created": 1795958132.557923,
   "deleted": 1795966096.3841121,
   "verified_deleted": true
+ },
+ {
+  "name": "otto-n4f",
+  "workers": 4,
+  "worker_type": "n2-standard-2",
+  "usd_per_h": 0.5555,
+  "created": 1798060215.588501,
+  "deleted": 1798063955.796674,
+  "night": "n4",
+  "worker_disk": "55GB",
+  "verified_deleted": true,
+  "left_vms": [],
+  "left_disks": []
+ },
+ {
+  "name": "otto-n4w5",
+  "workers": 5,
+  "worker_type": "n2-standard-2",
+  "usd_per_h": 0.6726,
+  "created": 1798064083.729301,
+  "deleted": 1798068648.604612,
+  "night": "n4",
+  "worker_disk": "54GB",
+  "verified_deleted": true,
+  "left_vms": [],
+  "left_disks": []
+ },
+ {
+  "name": "otto-n4h",
+  "workers": 0,
+  "worker_type": "n2-highmem-8",
+  "usd_per_h": 0.6041,
+  "created": 1798068648.6065578,
+  "deleted": 1798072488.315587,
+  "night": "n4",
+  "worker_disk": "150GB",
+  "verified_deleted": true,
+  "left_vms": [],
+  "left_disks": []
+ },
+ {
+  "name": "otto-n4w3",
+  "workers": 3,
+  "worker_type": "n2-standard-2",
+  "usd_per_h": 0.4384,
+  "created": 1798072751.347882,
+  "deleted": 1798079108.203385,
+  "night": "n4",
+  "worker_disk": "55GB",
+  "verified_deleted": true,
+  "left_vms": [],
+  "left_disks": []
+ },
+ {
+  "name": "otto-n4w2",
+  "workers": 2,
+  "worker_type": "n2-standard-2",
+  "usd_per_h": 0.3212,
+  "created": 1798079108.205246,
+  "deleted": 1798081322.3608599,
+  "night": "n4",
+  "worker_disk": "55GB",
+  "verified_deleted": true,
+  "left_vms": [],
+  "left_disks": []
+ },
+ {
+  "name": "otto-n4w2d",
+  "workers": 2,
+  "worker_type": "n2-standard-2",
+  "usd_per_h": 0.3212,
+  "created": 1798081322.362803,
+  "deleted": 1798088627.6451762,
+  "night": "n4",
+  "worker_disk": "110GB",
+  "verified_deleted": true,
+  "left_vms": [],
+  "left_disks": []
  }
 ]

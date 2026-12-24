@@ -1,0 +1,527 @@
+{
+ "label": "n4_w5_n2std2_x1_r1",
+ "args": {
+  "data": "gs://big-data-term-project-otto/data/train.parquet",
+  "pct": 100,
+  "shuffle_partitions": 64,
+  "aqe": "off",
+  "cache": "parquet",
+  "matrices": "count",
+  "out": "hdfs:///tmp/covis/n4_w5_n2std2_x1_r1",
+  "topk": 20,
+  "label": "n4_w5_n2std2_x1_r1",
+  "json": null,
+  "master": null,
+  "driver_memory": null,
+  "eventlog": null,
+  "pack_key": "off",
+  "cleanup": true
+ },
+ "spark_version": "4.1.2",
+ "python": "3.12.13",
+ "app_id": "application_1798064271344_0001",
+ "conf": {
+  "master": "yarn",
+  "default_parallelism": 10,
+  "spark.executor.memory": "5900m",
+  "spark.executor.cores": "2",
+  "spark.executor.instances": "2",
+  "spark.driver.memory": "2048m",
+  "spark.dynamicAllocation.enabled": "true",
+  "spark.executor.memoryOverhead": null,
+  "spark.eventLog.dir": "gs://big-data-term-project-otto/eventlogs",
+  "shuffle_partitions": "64",
+  "aqe": "false",
+  "executors_seen": 6
+ },
+ "ts_range": null,
+ "t_start_epoch": 1798064367.9,
+ "t_end_epoch": 1798064793.4,
+ "timings": {
+  "session_s": 40.18,
+  "matrix_write_s": 237.44,
+  "fingerprint_s": 6.64,
+  "topk_count_s": 127.63,
+  "total_s": 425.42
+ },
+ "fingerprint": {
+  "rows": 403500606,
+  "sum_count": 1360138462,
+  "s1": 1263632205295703,
+  "s2": 1263632205295703,
+  "h": 201895580836833467
+ },
+ "topk": {
+  "count": {
+   "rows": 34251044,
+   "items": 1835930,
+   "sum_aid_b": 28212921451266,
+   "h": 17125799916179388
+  }
+ },
+ "cluster": {
+  "name": "otto-n4w5",
+  "image": "3.0.7-debian13",
+  "master_type": "e2-standard-2",
+  "master_disk_gb": 30,
+  "num_workers": 5,
+  "worker_type": "n2-standard-2",
+  "worker_disk_gb": 54
+ },
+ "submit_wall_s": 458,
+ "cpu_platforms": {
+  "otto-n4w5-m": {
+   "zone": "us-central1-a",
+   "cpu_platform": "Intel Broadwell",
+   "machine_type": "e2-standard-2"
+  },
+  "otto-n4w5-w-0": {
+   "zone": "us-central1-a",
+   "cpu_platform": "Intel Ice Lake",
+   "machine_type": "n2-standard-2"
+  },
+  "otto-n4w5-w-1": {
+   "zone": "us-central1-a",
+   "cpu_platform": "Intel Ice Lake",
+   "machine_type": "n2-standard-2"
+  },
+  "otto-n4w5-w-2": {
+   "zone": "us-central1-a",
+   "cpu_platform": "Intel Ice Lake",
+   "machine_type": "n2-standard-2"
+  },
+  "otto-n4w5-w-3": {
+   "zone": "us-central1-a",
+   "cpu_platform": "Intel Ice Lake",
+   "machine_type": "n2-standard-2"
+  },
+  "otto-n4w5-w-4": {
+   "zone": "us-central1-a",
+   "cpu_platform": "Intel Ice Lake",
+   "machine_type": "n2-standard-2"
+  }
+ },
+ "night": "n4",
+ "eventlog": {
+  "path": "/Users/muhammedabdullahozdemir/Desktop/big data analtyics/term project/progress/results/eventlogs/application_1798064271344_0001.gz",
+  "app_wall_s": 422.1,
+  "executors": {
+   "2": {
+    "host": "otto-n4w5-w-0.us-central1-a.c.big-data-term-project.internal",
+    "cores": 2,
+    "added_epoch": 1798064406.6
+   },
+   "1": {
+    "host": "otto-n4w5-w-4.us-central1-a.c.big-data-term-project.internal",
+    "cores": 2,
+    "added_epoch": 1798064406.9
+   },
+   "3": {
+    "host": "otto-n4w5-w-3.us-central1-a.c.big-data-term-project.internal",
+    "cores": 2,
+    "added_epoch": 1798064428.9
+   },
+   "4": {
+    "host": "otto-n4w5-w-1.us-central1-a.c.big-data-term-project.internal",
+    "cores": 2,
+    "added_epoch": 1798064431.2
+   },
+   "5": {
+    "host": "otto-n4w5-w-2.us-central1-a.c.big-data-term-project.internal",
+    "cores": 2,
+    "added_epoch": 1798064431.3
+   }
+  },
+  "jobs": {
+   "0": {
+    "wall_s": 2.74,
+    "stages": [
+     0
+    ]
+   },
+   "1": {
+    "wall_s": 232.6,
+    "stages": [
+     1,
+     2,
+     3
+    ]
+   },
+   "2": {
+    "wall_s": 0.22,
+    "stages": [
+     4
+    ]
+   },
+   "3": {
+    "wall_s": 5.48,
+    "stages": [
+     5,
+     6
+    ]
+   },
+   "4": {
+    "wall_s": 127.26,
+    "stages": [
+     7,
+     8
+    ]
+   },
+   "5": {
+    "wall_s": 0.31,
+    "stages": [
+     9
+    ]
+   },
+   "6": {
+    "wall_s": 3.78,
+    "stages": [
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "stages": {
+   "0": {
+    "name": "parquet at NativeMethodAccessorImpl.java:0",
+    "tasks": 1,
+    "wall_s": 2.69,
+    "task_sum_s": 2.4,
+    "task_max_ms": 2374,
+    "task_median_ms": 2374,
+    "max_over_median": 1.0,
+    "shuffle_write_bytes": 0,
+    "shuffle_read_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 0,
+    "gc_ms": 39
+   },
+   "1": {
+    "name": "parquet at NativeMethodAccessorImpl.java:0",
+    "tasks": 13,
+    "wall_s": 39.77,
+    "task_sum_s": 253.4,
+    "task_max_ms": 26875,
+    "task_median_ms": 21538,
+    "max_over_median": 1.25,
+    "shuffle_write_bytes": 2200266647,
+    "shuffle_read_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 1595773138,
+    "gc_ms": 3344
+   },
+   "2": {
+    "name": "parquet at NativeMethodAccessorImpl.java:0",
+    "tasks": 64,
+    "wall_s": 118.87,
+    "task_sum_s": 1061.9,
+    "task_max_ms": 21707,
+    "task_median_ms": 16323.5,
+    "max_over_median": 1.33,
+    "shuffle_write_bytes": 8238414713,
+    "shuffle_read_bytes": 4400533294,
+    "memory_spill_bytes": 8321498144,
+    "disk_spill_bytes": 208385883,
+    "input_bytes": 0,
+    "gc_ms": 6045
+   },
+   "3": {
+    "name": "parquet at NativeMethodAccessorImpl.java:0",
+    "tasks": 64,
+    "wall_s": 73.81,
+    "task_sum_s": 663.4,
+    "task_max_ms": 12678,
+    "task_median_ms": 10166.5,
+    "max_over_median": 1.25,
+    "shuffle_write_bytes": 0,
+    "shuffle_read_bytes": 8238414713,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 0,
+    "gc_ms": 7206
+   },
+   "4": {
+    "name": "parquet at NativeMethodAccessorImpl.java:0",
+    "tasks": 1,
+    "wall_s": 0.22,
+    "task_sum_s": 0.2,
+    "task_max_ms": 190,
+    "task_median_ms": 190,
+    "max_over_median": 1.0,
+    "shuffle_write_bytes": 0,
+    "shuffle_read_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 0,
+    "gc_ms": 0
+   },
+   "5": {
+    "name": "collect at /tmp/701015eabd5d45fb8d0c6541e6b3a114/covis_job.p",
+    "tasks": 32,
+    "wall_s": 5.29,
+    "task_sum_s": 48.3,
+    "task_max_ms": 2181,
+    "task_median_ms": 1408.5,
+    "max_over_median": 1.55,
+    "shuffle_write_bytes": 2844,
+    "shuffle_read_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 3553735491,
+    "gc_ms": 1111
+   },
+   "6": {
+    "name": "collect at /tmp/701015eabd5d45fb8d0c6541e6b3a114/covis_job.p",
+    "tasks": 1,
+    "wall_s": 0.18,
+    "task_sum_s": 0.2,
+    "task_max_ms": 155,
+    "task_median_ms": 155,
+    "max_over_median": 1.0,
+    "shuffle_write_bytes": 0,
+    "shuffle_read_bytes": 2844,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 0,
+    "gc_ms": 0
+   },
+   "7": {
+    "name": "parquet at NativeMethodAccessorImpl.java:0",
+    "tasks": 32,
+    "wall_s": 92.38,
+    "task_sum_s": 815.2,
+    "task_max_ms": 28846,
+    "task_median_ms": 25719.0,
+    "max_over_median": 1.12,
+    "shuffle_write_bytes": 2925607863,
+    "shuffle_read_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 3553735491,
+    "gc_ms": 3820
+   },
+   "8": {
+    "name": "parquet at NativeMethodAccessorImpl.java:0",
+    "tasks": 64,
+    "wall_s": 34.85,
+    "task_sum_s": 281.0,
+    "task_max_ms": 5315,
+    "task_median_ms": 4306.0,
+    "max_over_median": 1.23,
+    "shuffle_write_bytes": 0,
+    "shuffle_read_bytes": 2925607863,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 0,
+    "gc_ms": 1229
+   },
+   "9": {
+    "name": "parquet at NativeMethodAccessorImpl.java:0",
+    "tasks": 1,
+    "wall_s": 0.29,
+    "task_sum_s": 0.1,
+    "task_max_ms": 145,
+    "task_median_ms": 145,
+    "max_over_median": 1.0,
+    "shuffle_write_bytes": 0,
+    "shuffle_read_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 0,
+    "gc_ms": 0
+   },
+   "10": {
+    "name": "collect at /tmp/701015eabd5d45fb8d0c6541e6b3a114/covis_job.p",
+    "tasks": 10,
+    "wall_s": 2.73,
+    "task_sum_s": 19.1,
+    "task_max_ms": 2635,
+    "task_median_ms": 1882.0,
+    "max_over_median": 1.4,
+    "shuffle_write_bytes": 32834633,
+    "shuffle_read_bytes": 0,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 153543296,
+    "gc_ms": 1000
+   },
+   "11": {
+    "name": "collect at /tmp/701015eabd5d45fb8d0c6541e6b3a114/covis_job.p",
+    "tasks": 64,
+    "wall_s": 0.97,
+    "task_sum_s": 5.6,
+    "task_max_ms": 218,
+    "task_median_ms": 71.0,
+    "max_over_median": 3.07,
+    "shuffle_write_bytes": 5247,
+    "shuffle_read_bytes": 32834633,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 0,
+    "gc_ms": 0
+   },
+   "12": {
+    "name": "collect at /tmp/701015eabd5d45fb8d0c6541e6b3a114/covis_job.p",
+    "tasks": 1,
+    "wall_s": 0.07,
+    "task_sum_s": 0.1,
+    "task_max_ms": 57,
+    "task_median_ms": 57,
+    "max_over_median": 1.0,
+    "shuffle_write_bytes": 0,
+    "shuffle_read_bytes": 5247,
+    "memory_spill_bytes": 0,
+    "disk_spill_bytes": 0,
+    "input_bytes": 0,
+    "gc_ms": 0
+   }
+  },
+  "cache": {},
+  "totals": {
+   "shuffle_write_gb": 13.397,
+   "shuffle_read_gb": 15.597,
+   "memory_spill_gb": 8.321,
+   "disk_spill_gb": 0.208,
+   "task_time_s": 3150.9,
+   "gc_s": 23.8,
+   "heaviest_stage_max_over_median": 1.33,
+   "heaviest_stage_task_max_ms": 21707,
+   "heaviest_stage_task_median_ms": 16323.5
+  },
+  "executor_peak_gib": {
+   "1": {
+    "JVMHeapMemory": 4.494,
+    "JVMOffHeapMemory": 0.15,
+    "OnHeapExecutionMemory": 2.687,
+    "OnHeapStorageMemory": 0.002,
+    "OffHeapExecutionMemory": 0.0,
+    "ProcessTreeJVMRSSMemory": 5.318,
+    "ProcessTreePythonRSSMemory": 0.0,
+    "ProcessTreeOtherRSSMemory": 0.0
+   },
+   "2": {
+    "JVMHeapMemory": 4.632,
+    "JVMOffHeapMemory": 0.149,
+    "OnHeapExecutionMemory": 2.812,
+    "OnHeapStorageMemory": 0.002,
+    "OffHeapExecutionMemory": 0.0,
+    "ProcessTreeJVMRSSMemory": 5.435,
+    "ProcessTreePythonRSSMemory": 0.0,
+    "ProcessTreeOtherRSSMemory": 0.0
+   },
+   "3": {
+    "JVMHeapMemory": 4.33,
+    "JVMOffHeapMemory": 0.147,
+    "OnHeapExecutionMemory": 2.5,
+    "OnHeapStorageMemory": 0.002,
+    "OffHeapExecutionMemory": 0.0,
+    "ProcessTreeJVMRSSMemory": 5.011,
+    "ProcessTreePythonRSSMemory": 0.0,
+    "ProcessTreeOtherRSSMemory": 0.0
+   },
+   "4": {
+    "JVMHeapMemory": 4.267,
+    "JVMOffHeapMemory": 0.148,
+    "OnHeapExecutionMemory": 2.5,
+    "OnHeapStorageMemory": 0.002,
+    "OffHeapExecutionMemory": 0.0,
+    "ProcessTreeJVMRSSMemory": 4.93,
+    "ProcessTreePythonRSSMemory": 0.0,
+    "ProcessTreeOtherRSSMemory": 0.0
+   },
+   "5": {
+    "JVMHeapMemory": 4.267,
+    "JVMOffHeapMemory": 0.145,
+    "OnHeapExecutionMemory": 2.5,
+    "OnHeapStorageMemory": 0.002,
+    "OffHeapExecutionMemory": 0.0,
+    "ProcessTreeJVMRSSMemory": 4.941,
+    "ProcessTreePythonRSSMemory": 0.0,
+    "ProcessTreeOtherRSSMemory": 0.0
+   },
+   "driver": {
+    "JVMHeapMemory": 0.402,
+    "JVMOffHeapMemory": 0.241,
+    "OnHeapExecutionMemory": 0.0,
+    "OnHeapStorageMemory": 0.001,
+    "OffHeapExecutionMemory": 0.0,
+    "ProcessTreeJVMRSSMemory": 0.866,
+    "ProcessTreePythonRSSMemory": 0.139,
+    "ProcessTreeOtherRSSMemory": 0.0
+   }
+  },
+  "peak_summary_gib": {
+   "JVMHeapMemory": 4.632,
+   "JVMOffHeapMemory": 0.241,
+   "OnHeapExecutionMemory": 2.812,
+   "OnHeapStorageMemory": 0.002,
+   "OffHeapExecutionMemory": 0.0,
+   "ProcessTreeJVMRSSMemory": 5.435,
+   "ProcessTreePythonRSSMemory": 0.139,
+   "ProcessTreeOtherRSSMemory": 0.0
+  },
+  "bucket_object": "gs://big-data-term-project-otto/eventlogs/application_1798064271344_0001"
+ },
+ "executor_warmup_s": 23.2,
+ "executor_target": 5,
+ "executor_warmup_target_s": 23.2,
+ "node_usage": {
+  "otto-n4w5-m": {
+   "samples": 77,
+   "mem_total_gib": 7.76,
+   "mem_used_peak_gib": 5.39,
+   "mem_used_start_gib": 4.65,
+   "disk_total_gib": 29.3,
+   "disk_used_start_gib": 16.3,
+   "disk_used_peak_gib": 16.3
+  },
+  "otto-n4w5-w-0": {
+   "samples": 81,
+   "mem_total_gib": 7.76,
+   "mem_used_peak_gib": 6.98,
+   "mem_used_start_gib": 1.52,
+   "disk_total_gib": 52.92,
+   "disk_used_start_gib": 15.99,
+   "disk_used_peak_gib": 19.46
+  },
+  "otto-n4w5-w-1": {
+   "samples": 80,
+   "mem_total_gib": 7.76,
+   "mem_used_peak_gib": 6.51,
+   "mem_used_start_gib": 1.48,
+   "disk_total_gib": 52.92,
+   "disk_used_start_gib": 15.99,
+   "disk_used_peak_gib": 19.37
+  },
+  "otto-n4w5-w-2": {
+   "samples": 80,
+   "mem_total_gib": 7.76,
+   "mem_used_peak_gib": 6.51,
+   "mem_used_start_gib": 1.5,
+   "disk_total_gib": 52.92,
+   "disk_used_start_gib": 15.99,
+   "disk_used_peak_gib": 19.23
+  },
+  "otto-n4w5-w-3": {
+   "samples": 80,
+   "mem_total_gib": 7.76,
+   "mem_used_peak_gib": 6.56,
+   "mem_used_start_gib": 1.51,
+   "disk_total_gib": 52.92,
+   "disk_used_start_gib": 15.99,
+   "disk_used_peak_gib": 19.01
+  },
+  "otto-n4w5-w-4": {
+   "samples": 80,
+   "mem_total_gib": 7.76,
+   "mem_used_peak_gib": 6.92,
+   "mem_used_start_gib": 1.5,
+   "disk_total_gib": 52.92,
+   "disk_used_start_gib": 15.99,
+   "disk_used_peak_gib": 19.35
+  }
+ }
+}
