@@ -39,6 +39,19 @@
       "private_score": 0.57913,
       "late_submission": true,
       "source": "kaggle competitions submissions -c otto-recommender-system --csv"
+    },
+    {
+      "name": "v4",
+      "file": "submission_v4.csv.zip",
+      "source_file": "~/data/otto/kaggle/submission_v4.csv",
+      "rows": 5015409,
+      "date_utc": "2026-12-25 09:51:08",
+      "description": "v4: 100 candidates per list (hourly refresh, 50 neighbours), added item/session/last-item features, Spark MLlib GBT (150 trees, depth 6)",
+      "status": "COMPLETE",
+      "public_score": 0.58464,
+      "private_score": 0.58446,
+      "late_submission": true,
+      "source": "kaggle competitions submissions -c otto-recommender-system"
     }
   ]
 }

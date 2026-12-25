@@ -1,0 +1,64 @@
+{
+ "label": "feat_v4_score_kaggle",
+ "mode": "score",
+ "app_id": "application_1798183379023_0005",
+ "spark_version": "4.1.2",
+ "executors": 0,
+ "default_parallelism": 2,
+ "args": {
+  "mode": "score",
+  "features": "gs://big-data-term-project-otto/ranker_feat/kaggle100/features100",
+  "k": 50,
+  "depth": 50,
+  "max_rows": 5000000,
+  "neg_per_session": 20,
+  "max_iter": 50,
+  "max_depth": 5,
+  "models": [
+   "orders:feat:gs://big-data-term-project-otto/ranker_feat/models/kaggle_orders_k100",
+   "carts:feat:gs://big-data-term-project-otto/ranker_feat/models/kaggle_carts_k100",
+   "clicks:feat:gs://big-data-term-project-otto/ranker_feat/models/kaggle_clicks_k100"
+  ],
+  "partitions": 40,
+  "out": "gs://big-data-term-project-otto/ranker_feat/kaggle100/pred",
+  "label": "feat_v4_score_kaggle"
+ },
+ "scored": [
+  {
+   "target": "orders",
+   "variant": "feat",
+   "model": "gs://big-data-term-project-otto/ranker_feat/models/kaggle_orders_k100",
+   "out": "gs://big-data-term-project-otto/ranker_feat/kaggle100/pred/feat/orders",
+   "sessions": 1671803,
+   "wall_s": 603
+  },
+  {
+   "target": "carts",
+   "variant": "feat",
+   "model": "gs://big-data-term-project-otto/ranker_feat/models/kaggle_carts_k100",
+   "out": "gs://big-data-term-project-otto/ranker_feat/kaggle100/pred/feat/carts",
+   "sessions": 1671803,
+   "wall_s": 589
+  },
+  {
+   "target": "clicks",
+   "variant": "feat",
+   "model": "gs://big-data-term-project-otto/ranker_feat/models/kaggle_clicks_k100",
+   "out": "gs://big-data-term-project-otto/ranker_feat/kaggle100/pred/feat/clicks",
+   "sessions": 1671803,
+   "wall_s": 595
+  }
+ ],
+ "wall_s": 1788,
+ "cluster": {
+  "name": "otto-rk5",
+  "workers": 5,
+  "worker_type": "n2-standard-2",
+  "master_type": "e2-standard-2",
+  "usd_per_h": 0.6726,
+  "properties": "spark.eventLog.enabled=true,spark.eventLog.dir=gs://big-data-term-project-otto/eventlogs,spark.eventLog.compress=false,spark.eventLog.rolling.enabled=false,spark.executor.cores=2,spark.executor.memory=5900m,spark.sql.shuffle.partitions=400"
+ },
+ "submit_wall_s": 1825,
+ "usd_this_job": 0.341,
+ "spent_usd_after": 31.08
+}

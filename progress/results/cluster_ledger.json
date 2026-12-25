@@ -401,5 +401,18 @@
   "verified_deleted": true,
   "left_vms": [],
   "left_disks": []
+ },
+ {
+  "name": "otto-rk5",
+  "workers": 5,
+  "worker_type": "n2-standard-2",
+  "usd_per_h": 0.6726,
+  "created": 1798183221.980712,
+  "deleted": 1798192034.179449,
+  "night": "ranker",
+  "worker_disk": "54GB",
+  "verified_deleted": true,
+  "left_vms": [],
+  "left_disks": []
  }
 ]

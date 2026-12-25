@@ -1,0 +1,31 @@
+{
+ "file": "/Users/muhammedabdullahozdemir/data/otto/kaggle/submission_v4.csv",
+ "rows": 5015409,
+ "expected_rows": 5015409,
+ "test_sessions": 1671803,
+ "header": "session_type,labels",
+ "first_rows": [
+  "12899779_clicks,59625 1854910 737445 1130911 894169 225209 1",
+  "12899779_carts,59625 1130911 1854910 397451 737445 1657590 8",
+  "12899779_orders,59625 1130911 397451 1854910 737445 894169 1"
+ ],
+ "labels_per_row": 20,
+ "duplicate_labels_in_a_row": 0,
+ "size_bytes": 820179908,
+ "pred": "gs://big-data-term-project-otto/ranker_feat/kaggle100/pred/feat",
+ "submitted": true,
+ "checks_before_submission": {
+  "rows": 5015409,
+  "labels_per_row": [
+   20,
+   20
+  ],
+  "distinct_labels_per_row": [
+   20,
+   20
+  ],
+  "same_session_type_keys_as_v3": true,
+  "same_row_order_as_v3": true,
+  "nulls": 0
+ }
+}
