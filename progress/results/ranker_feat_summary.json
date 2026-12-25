@@ -1,0 +1,702 @@
+{
+ "what": "same GBT setting as v3 (150 trees, depth 6, 20 negatives per session, normalised features) with added item, session and last-item matrix features; round 1 k=50, round 2 k=100 candidates per list",
+ "recall_eval_split": {
+  "best_rule_variant_hourly_d20": {
+   "clicks": 0.51411,
+   "carts": 0.40663,
+   "orders": 0.65086,
+   "total": 0.56392
+  },
+  "gbt_norm_big_k50": {
+   "clicks": 0.51946,
+   "carts": 0.41477,
+   "orders": 0.65664,
+   "total": 0.57036
+  },
+  "gbt_feat_k50": {
+   "clicks": 0.52209,
+   "carts": 0.41714,
+   "orders": 0.65795,
+   "total": 0.57212,
+   "difference_to": {
+    "best_rule_variant_hourly_d20": 0.0082,
+    "gbt_norm_big_k50": 0.00176
+   }
+  },
+  "gbt_feat_k100": {
+   "clicks": 0.52351,
+   "carts": 0.42029,
+   "orders": 0.66016,
+   "total": 0.57453,
+   "difference_to": {
+    "best_rule_variant_hourly_d20": 0.01061,
+    "gbt_norm_big_k50": 0.00417
+   }
+  }
+ },
+ "rounds": {
+  "k50": {
+   "models": {
+    "clicks": {
+     "train_rows": 9990697,
+     "train_positives": 475652,
+     "negatives_per_positive": 20.004,
+     "session_sample_fraction": 0.39822,
+     "fit_s": 1830.0,
+     "wall_s": 1986,
+     "params": {
+      "maxIter": 150,
+      "maxDepth": 6,
+      "stepSize": 0.1,
+      "subsamplingRate": 0.8,
+      "maxBins": 64,
+      "seed": 42
+     },
+     "holdout": {
+      "rows": 635300,
+      "what": "5% of the sessions, never used for fitting, all candidates (no negative sampling)",
+      "auc": 0.8785
+     },
+     "n_features": 54,
+     "importance_by_group": {
+      "rule_order": 0.6557,
+      "matrix": 0.133,
+      "session_item": 0.0751,
+      "session": 0.0702,
+      "item": 0.066
+     },
+     "importance_of_added_features": 0.1183,
+     "top10": [
+      [
+       "rk",
+       0.6376
+      ],
+      [
+       "g_minrank",
+       0.0361
+      ],
+      [
+       "s_items",
+       0.0285
+      ],
+      [
+       "g_lastrank",
+       0.025
+      ],
+      [
+       "sec_since",
+       0.0242
+      ],
+      [
+       "g_last3_ratio",
+       0.0214
+      ],
+      [
+       "g_last_ratio",
+       0.0187
+      ],
+      [
+       "s_dur",
+       0.0185
+      ],
+      [
+       "tier",
+       0.0181
+      ],
+      [
+       "it_click2cart",
+       0.0138
+      ]
+     ]
+    },
+    "carts": {
+     "train_rows": 5359299,
+     "train_positives": 310892,
+     "negatives_per_positive": 16.238,
+     "session_sample_fraction": 1.0,
+     "fit_s": 1236.0,
+     "wall_s": 1368,
+     "params": {
+      "maxIter": 150,
+      "maxDepth": 6,
+      "stepSize": 0.1,
+      "subsamplingRate": 0.8,
+      "maxBins": 64,
+      "seed": 42
+     },
+     "holdout": {
+      "rows": 131350,
+      "what": "5% of the sessions, never used for fitting, all candidates (no negative sampling)",
+      "auc": 0.91563
+     },
+     "n_features": 54,
+     "importance_by_group": {
+      "rule_order": 0.5818,
+      "matrix": 0.1659,
+      "item": 0.1181,
+      "session_item": 0.0924,
+      "session": 0.0419
+     },
+     "importance_of_added_features": 0.1171,
+     "top10": [
+      [
+       "rk",
+       0.5615
+      ],
+      [
+       "g_minrank",
+       0.042
+      ],
+      [
+       "it_click2cart",
+       0.033
+      ],
+      [
+       "c_minrank",
+       0.0318
+      ],
+      [
+       "pop_clicks_rank",
+       0.0292
+      ],
+      [
+       "hist_score",
+       0.0259
+      ],
+      [
+       "tier",
+       0.0202
+      ],
+      [
+       "sec_since",
+       0.0171
+      ],
+      [
+       "h_clicks",
+       0.0132
+      ],
+      [
+       "hist_rk",
+       0.0128
+      ]
+     ]
+    },
+    "orders": {
+     "train_rows": 3419076,
+     "train_positives": 257295,
+     "negatives_per_positive": 12.289,
+     "session_sample_fraction": 1.0,
+     "fit_s": 945.4,
+     "wall_s": 1077,
+     "params": {
+      "maxIter": 150,
+      "maxDepth": 6,
+      "stepSize": 0.1,
+      "subsamplingRate": 0.8,
+      "maxBins": 64,
+      "seed": 42
+     },
+     "holdout": {
+      "rows": 83350,
+      "what": "5% of the sessions, never used for fitting, all candidates (no negative sampling)",
+      "auc": 0.96308
+     },
+     "n_features": 54,
+     "importance_by_group": {
+      "session_item": 0.6051,
+      "rule_order": 0.1426,
+      "item": 0.0958,
+      "session": 0.0933,
+      "matrix": 0.0632
+     },
+     "importance_of_added_features": 0.1226,
+     "top10": [
+      [
+       "hist_score",
+       0.2856
+      ],
+      [
+       "h_carts",
+       0.2329
+      ],
+      [
+       "rk",
+       0.1216
+      ],
+      [
+       "s_carts",
+       0.0361
+      ],
+      [
+       "hist_rk",
+       0.0244
+      ],
+      [
+       "it_cart2order",
+       0.024
+      ],
+      [
+       "it_click2cart",
+       0.0231
+      ],
+      [
+       "s_clicks",
+       0.0229
+      ],
+      [
+       "tier",
+       0.021
+      ],
+      [
+       "ev_since",
+       0.0204
+      ]
+     ]
+    }
+   },
+   "features": {
+    "train": {
+     "spark_wall_s": 1621,
+     "rows_per_list": {
+      "clicks": 111201700,
+      "buys": 111201700
+     },
+     "session_leakage_check": {
+      "sessions": 2224034,
+      "events_newer_than_prediction_time": 0
+     },
+     "item_feature_leakage_check": {
+      "item_events": "gs://big-data-term-project-otto/ranker_feat/train/item_events.parquet",
+      "period": [
+       1659304800,
+       1660514399
+      ],
+      "first_event_of_predicted_week": 1660514400,
+      "period_ends_before_predicted_week": true
+     }
+    },
+    "eval": {
+     "spark_wall_s": 1359,
+     "rows_per_list": {
+      "clicks": 89186850,
+      "buys": 89186850
+     },
+     "session_leakage_check": {
+      "sessions": 1783737,
+      "events_newer_than_prediction_time": 0
+     },
+     "item_feature_leakage_check": {
+      "item_events": "gs://big-data-term-project-otto/data/local_split/train_sessions.parquet",
+      "period": [
+       1659304800,
+       1661119199
+      ],
+      "first_event_of_predicted_week": 1661119200,
+      "period_ends_before_predicted_week": true
+     }
+    }
+   },
+   "score_spark_wall_s": 1007
+  },
+  "k100": {
+   "models": {
+    "clicks": {
+     "train_rows": 9993295,
+     "train_positives": 475720,
+     "negatives_per_positive": 20.007,
+     "session_sample_fraction": 0.37717,
+     "fit_s": 1586.8,
+     "wall_s": 1756,
+     "params": {
+      "maxIter": 150,
+      "maxDepth": 6,
+      "stepSize": 0.1,
+      "subsamplingRate": 0.8,
+      "maxBins": 64,
+      "seed": 42
+     },
+     "holdout": {
+      "rows": 1337500,
+      "what": "5% of the sessions, never used for fitting, all candidates (no negative sampling)",
+      "auc": 0.91759
+     },
+     "n_features": 54,
+     "importance_by_group": {
+      "rule_order": 0.6853,
+      "matrix": 0.1619,
+      "item": 0.0582,
+      "session": 0.0501,
+      "session_item": 0.0445
+     },
+     "importance_of_added_features": 0.1491,
+     "top10": [
+      [
+       "rk",
+       0.6727
+      ],
+      [
+       "g_last3_ratio",
+       0.0414
+      ],
+      [
+       "g_lastrank",
+       0.0373
+      ],
+      [
+       "g_minrank",
+       0.026
+      ],
+      [
+       "g_last_ratio",
+       0.0237
+      ],
+      [
+       "s_items",
+       0.0162
+      ],
+      [
+       "s_dur",
+       0.0152
+      ],
+      [
+       "sec_since",
+       0.0133
+      ],
+      [
+       "tier",
+       0.0126
+      ],
+      [
+       "it_click2cart",
+       0.0102
+      ]
+     ]
+    },
+    "carts": {
+     "train_rows": 5617412,
+     "train_positives": 334781,
+     "negatives_per_positive": 15.779,
+     "session_sample_fraction": 1.0,
+     "fit_s": 1086.6,
+     "wall_s": 1227,
+     "params": {
+      "maxIter": 150,
+      "maxDepth": 6,
+      "stepSize": 0.1,
+      "subsamplingRate": 0.8,
+      "maxBins": 64,
+      "seed": 42
+     },
+     "holdout": {
+      "rows": 276200,
+      "what": "5% of the sessions, never used for fitting, all candidates (no negative sampling)",
+      "auc": 0.92821
+     },
+     "n_features": 54,
+     "importance_by_group": {
+      "rule_order": 0.5463,
+      "matrix": 0.2142,
+      "item": 0.1118,
+      "session_item": 0.0863,
+      "session": 0.0413
+     },
+     "importance_of_added_features": 0.1495,
+     "top10": [
+      [
+       "rk",
+       0.4825
+      ],
+      [
+       "tier",
+       0.0637
+      ],
+      [
+       "g_minrank",
+       0.0597
+      ],
+      [
+       "it_click2cart",
+       0.0388
+      ],
+      [
+       "pop_clicks_rank",
+       0.0277
+      ],
+      [
+       "c_minrank",
+       0.0223
+      ],
+      [
+       "hist_score",
+       0.0223
+      ],
+      [
+       "in_hist",
+       0.0202
+      ],
+      [
+       "s_items",
+       0.0187
+      ],
+      [
+       "sec_since",
+       0.0153
+      ]
+     ]
+    },
+    "orders": {
+     "train_rows": 3496811,
+     "train_positives": 265319,
+     "negatives_per_positive": 12.18,
+     "session_sample_fraction": 1.0,
+     "fit_s": 895.7,
+     "wall_s": 1038,
+     "params": {
+      "maxIter": 150,
+      "maxDepth": 6,
+      "stepSize": 0.1,
+      "subsamplingRate": 0.8,
+      "maxBins": 64,
+      "seed": 42
+     },
+     "holdout": {
+      "rows": 169200,
+      "what": "5% of the sessions, never used for fitting, all candidates (no negative sampling)",
+      "auc": 0.97074
+     },
+     "n_features": 54,
+     "importance_by_group": {
+      "session_item": 0.516,
+      "rule_order": 0.2432,
+      "item": 0.0939,
+      "matrix": 0.0807,
+      "session": 0.0662
+     },
+     "importance_of_added_features": 0.1122,
+     "top10": [
+      [
+       "hist_score",
+       0.3665
+      ],
+      [
+       "rk",
+       0.1252
+      ],
+      [
+       "tier",
+       0.118
+      ],
+      [
+       "ev_since",
+       0.0424
+      ],
+      [
+       "h_carts",
+       0.0419
+      ],
+      [
+       "s_carts",
+       0.0295
+      ],
+      [
+       "hist_rk",
+       0.0246
+      ],
+      [
+       "it_click2cart",
+       0.0234
+      ],
+      [
+       "it_cart2order",
+       0.0225
+      ],
+      [
+       "sec_since",
+       0.0216
+      ]
+     ]
+    }
+   },
+   "features": {
+    "train": {
+     "spark_wall_s": 3603,
+     "rows_per_list": {
+      "clicks": 222403400,
+      "buys": 222403400
+     },
+     "session_leakage_check": {
+      "sessions": 2224034,
+      "events_newer_than_prediction_time": 0
+     },
+     "item_feature_leakage_check": {
+      "item_events": "gs://big-data-term-project-otto/ranker_feat/train/item_events.parquet",
+      "period": [
+       1659304800,
+       1660514399
+      ],
+      "first_event_of_predicted_week": 1660514400,
+      "period_ends_before_predicted_week": true
+     }
+    },
+    "eval": {
+     "spark_wall_s": 3042,
+     "rows_per_list": {
+      "clicks": 178373700,
+      "buys": 178373700
+     },
+     "session_leakage_check": {
+      "sessions": 1783737,
+      "events_newer_than_prediction_time": 0
+     },
+     "item_feature_leakage_check": {
+      "item_events": "gs://big-data-term-project-otto/data/local_split/train_sessions.parquet",
+      "period": [
+       1659304800,
+       1661119199
+      ],
+      "first_event_of_predicted_week": 1661119200,
+      "period_ends_before_predicted_week": true
+     }
+    }
+   },
+   "score_spark_wall_s": 1901
+  }
+ },
+ "threshold": {
+  "gain_needed_vs_gbt_norm_big_k50": 0.005,
+  "round1_gain": 0.00176,
+  "met": false,
+  "kaggle_v4": "skipped (gain below threshold)"
+ },
+ "candidates_k100": {
+  "eval": {
+   "sessions": 1783737,
+   "wall_s": 3830,
+   "rule_order": {
+    "what": "the candidate table cut at the first 20 (and at k) in the order of the rules, no model",
+    "labels": {
+     "clicks": 1737968,
+     "carts": 566105,
+     "orders": 310905
+    },
+    "by_k": {
+     "20": {
+      "recall": {
+       "clicks": 0.51331,
+       "carts": 0.40418,
+       "orders": 0.64951,
+       "total": 0.56229
+      },
+      "hits": {
+       "clicks": 892116,
+       "carts": 228811,
+       "orders": 201937
+      }
+     },
+     "50": {
+      "recall": {
+       "clicks": 0.59024,
+       "carts": 0.46031,
+       "orders": 0.68412,
+       "total": 0.60759
+      },
+      "hits": {
+       "clicks": 1025821,
+       "carts": 260583,
+       "orders": 212697
+      }
+     },
+     "100": {
+      "recall": {
+       "clicks": 0.62257,
+       "carts": 0.49519,
+       "orders": 0.70483,
+       "total": 0.63371
+      },
+      "hits": {
+       "clicks": 1082011,
+       "carts": 280330,
+       "orders": 219136
+      }
+     }
+    },
+    "official_evaluator": {
+     "hits": {
+      "clicks": 892116,
+      "carts": 228811,
+      "orders": 201937
+     },
+     "equal_to_polars_hits": true
+    }
+   }
+  },
+  "train": {
+   "sessions": 2224034,
+   "wall_s": 3976,
+   "rule_order": {
+    "what": "the candidate table cut at the first 20 (and at k) in the order of the rules, no model",
+    "labels": {
+     "clicks": 2159442,
+     "carts": 718889,
+     "orders": 400798
+    },
+    "by_k": {
+     "20": {
+      "recall": {
+       "clicks": 0.50596,
+       "carts": 0.39994,
+       "orders": 0.64257,
+       "total": 0.55612
+      },
+      "hits": {
+       "clicks": 1092595,
+       "carts": 287512,
+       "orders": 257542
+      }
+     },
+     "50": {
+      "recall": {
+       "clicks": 0.58289,
+       "carts": 0.45504,
+       "orders": 0.67613,
+       "total": 0.60048
+      },
+      "hits": {
+       "clicks": 1258719,
+       "carts": 327126,
+       "orders": 270993
+      }
+     },
+     "100": {
+      "recall": {
+       "clicks": 0.61542,
+       "carts": 0.48999,
+       "orders": 0.69717,
+       "total": 0.62684
+      },
+      "hits": {
+       "clicks": 1328970,
+       "carts": 352249,
+       "orders": 279424
+      }
+     }
+    },
+    "official_evaluator": {
+     "hits": {
+      "clicks": 1092595,
+      "carts": 287512,
+      "orders": 257542
+     },
+     "equal_to_polars_hits": true
+    }
+   }
+  }
+ },
+ "cost": {
+  "project_total_usd": 29.45,
+  "before_feat_stage_usd": 25.09,
+  "feat_stage_usd": 4.36,
+  "open_ledger_entries": [],
+  "source": "cluster_ledger.json (list prices x cluster lifetime)"
+ }
+}

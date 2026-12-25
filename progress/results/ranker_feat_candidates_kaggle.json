@@ -1,0 +1,120 @@
+{
+ "name": "feat_kaggle",
+ "k": 50,
+ "neighbours_per_item": 50,
+ "train_ts_range": [
+  1659304800,
+  1661723999
+ ],
+ "T0": 1661724000,
+ "sessions": 1671803,
+ "passes": {
+  "general": {
+   "snapshots": 168,
+   "wall_s": 545
+  },
+  "cartorder": {
+   "snapshots": 168,
+   "wall_s": 880
+  },
+  "general2": {
+   "snapshots": 168,
+   "wall_s": 637
+  }
+ },
+ "free_disk_gb_start": 18.01,
+ "tables": {
+  "clicks": {
+   "files": 168,
+   "bytes": 2437987708,
+   "rows": 83590150,
+   "columns": [
+    "session",
+    "cand",
+    "rk",
+    "hist_score",
+    "hist_rk",
+    "g_sum",
+    "g_max",
+    "g_cnt",
+    "g_minrank",
+    "g_last",
+    "g_last3",
+    "g_lastrank",
+    "b_sum",
+    "b_max",
+    "b_cnt",
+    "b_last",
+    "b_last3",
+    "b_lastrank",
+    "pop_clicks",
+    "pop_carts",
+    "pop_orders",
+    "t_k",
+    "c_sum",
+    "c_max",
+    "c_cnt",
+    "c_minrank",
+    "c_last",
+    "c_last3",
+    "c_lastrank"
+   ],
+   "uploaded_files": 168
+  },
+  "buys": {
+   "files": 168,
+   "bytes": 2315611925,
+   "rows": 83590150,
+   "columns": [
+    "session",
+    "cand",
+    "rk",
+    "hist_score",
+    "hist_rk",
+    "c_sum",
+    "c_max",
+    "c_cnt",
+    "c_minrank",
+    "c_last",
+    "c_last3",
+    "c_lastrank",
+    "b_sum",
+    "b_max",
+    "b_cnt",
+    "b_last",
+    "b_last3",
+    "b_lastrank",
+    "pop_clicks",
+    "pop_carts",
+    "pop_orders",
+    "t_k",
+    "g_sum",
+    "g_max",
+    "g_cnt",
+    "g_minrank",
+    "g_last",
+    "g_last3",
+    "g_lastrank"
+   ],
+   "uploaded_files": 168
+  }
+ },
+ "gcs": "gs://big-data-term-project-otto/ranker_feat/kaggle",
+ "leakage_check": {
+  "matrices": {
+   "sessions_checked": 5015409,
+   "violations": 0,
+   "min_margin_s": 1,
+   "rule": "snapshot time t_k <= t and newest pair of the snapshot older than t (leakage.assert_no_leak), t = last event of the truncated session"
+  },
+  "popularity": {
+   "groups_checked": 336,
+   "min_margin_s": 1,
+   "rule": "only hour bins that end at or before t_k, and t_k <= t for every session of the group"
+  },
+  "session_events": "no event of a truncated session is newer than its prediction time t (asserted per group)"
+ },
+ "wall_s": 2077,
+ "peak_rss_gib": 8.06,
+ "free_disk_gb_end": 21.42
+}

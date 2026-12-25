@@ -1,0 +1,50 @@
+{
+ "gbt_feat_k50": {
+  "pred": "gs://big-data-term-project-otto/ranker_feat/eval/pred_k50/feat",
+  "evaluator": "recsys-dataset/src/evaluate.py functions (freshness/recs.evaluate)",
+  "recall20": {
+   "clicks": 0.52209,
+   "carts": 0.41714,
+   "orders": 0.65795,
+   "total": 0.57212
+  },
+  "hits": {
+   "clicks": 907373,
+   "carts": 236145,
+   "orders": 204559
+  },
+  "labels": {
+   "clicks": 1737968,
+   "carts": 566105,
+   "orders": 310905
+  },
+  "difference_to": {
+   "best_rule_variant_hourly_d20": 0.0082,
+   "gbt_norm_big_k50": 0.00176
+  }
+ },
+ "gbt_feat_k100": {
+  "pred": "gs://big-data-term-project-otto/ranker_feat/eval/pred_k100/feat",
+  "evaluator": "recsys-dataset/src/evaluate.py functions (freshness/recs.evaluate)",
+  "recall20": {
+   "clicks": 0.52351,
+   "carts": 0.42029,
+   "orders": 0.66016,
+   "total": 0.57453
+  },
+  "hits": {
+   "clicks": 909835,
+   "carts": 237930,
+   "orders": 205246
+  },
+  "labels": {
+   "clicks": 1737968,
+   "carts": 566105,
+   "orders": 310905
+  },
+  "difference_to": {
+   "best_rule_variant_hourly_d20": 0.01061,
+   "gbt_norm_big_k50": 0.00417
+  }
+ }
+}

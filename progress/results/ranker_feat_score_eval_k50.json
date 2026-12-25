@@ -1,0 +1,64 @@
+{
+ "label": "feat_score_eval_k50",
+ "mode": "score",
+ "app_id": "application_1798156068543_0007",
+ "spark_version": "4.1.2",
+ "executors": 2,
+ "default_parallelism": 4,
+ "args": {
+  "mode": "score",
+  "features": "gs://big-data-term-project-otto/ranker_feat/eval/features50",
+  "k": 50,
+  "depth": 50,
+  "max_rows": 5000000,
+  "neg_per_session": 20,
+  "max_iter": 50,
+  "max_depth": 5,
+  "models": [
+   "orders:feat:gs://big-data-term-project-otto/ranker_feat/models/orders_k50",
+   "carts:feat:gs://big-data-term-project-otto/ranker_feat/models/carts_k50",
+   "clicks:feat:gs://big-data-term-project-otto/ranker_feat/models/clicks_k50"
+  ],
+  "partitions": 40,
+  "out": "gs://big-data-term-project-otto/ranker_feat/eval/pred_k50",
+  "label": "feat_score_eval_k50"
+ },
+ "scored": [
+  {
+   "target": "orders",
+   "variant": "feat",
+   "model": "gs://big-data-term-project-otto/ranker_feat/models/orders_k50",
+   "out": "gs://big-data-term-project-otto/ranker_feat/eval/pred_k50/feat/orders",
+   "sessions": 1783737,
+   "wall_s": 349
+  },
+  {
+   "target": "carts",
+   "variant": "feat",
+   "model": "gs://big-data-term-project-otto/ranker_feat/models/carts_k50",
+   "out": "gs://big-data-term-project-otto/ranker_feat/eval/pred_k50/feat/carts",
+   "sessions": 1783737,
+   "wall_s": 329
+  },
+  {
+   "target": "clicks",
+   "variant": "feat",
+   "model": "gs://big-data-term-project-otto/ranker_feat/models/clicks_k50",
+   "out": "gs://big-data-term-project-otto/ranker_feat/eval/pred_k50/feat/clicks",
+   "sessions": 1783737,
+   "wall_s": 327
+  }
+ ],
+ "wall_s": 1007,
+ "cluster": {
+  "name": "otto-rk5",
+  "workers": 5,
+  "worker_type": "n2-standard-2",
+  "master_type": "e2-standard-2",
+  "usd_per_h": 0.6726,
+  "properties": "spark.eventLog.enabled=true,spark.eventLog.dir=gs://big-data-term-project-otto/eventlogs,spark.eventLog.compress=false,spark.eventLog.rolling.enabled=false,spark.executor.cores=2,spark.executor.memory=5900m,spark.sql.shuffle.partitions=400"
+ },
+ "submit_wall_s": 1051,
+ "usd_this_job": 0.1964,
+ "spent_usd_after": 27.38
+}

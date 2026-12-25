@@ -1,0 +1,177 @@
+{
+ "name": "feat_eval",
+ "k": 100,
+ "neighbours_per_item": 50,
+ "train_ts_range": [
+  1659304800,
+  1661119199
+ ],
+ "T0": 1661119200,
+ "sessions": 1783737,
+ "passes": {
+  "general": {
+   "snapshots": 168,
+   "wall_s": 999
+  },
+  "cartorder": {
+   "snapshots": 168,
+   "wall_s": 1487
+  },
+  "general2": {
+   "snapshots": 168,
+   "wall_s": 1271
+  }
+ },
+ "free_disk_gb_start": 17.5,
+ "tables": {
+  "clicks": {
+   "files": 168,
+   "bytes": 3627180870,
+   "rows": 178373700,
+   "columns": [
+    "session",
+    "cand",
+    "rk",
+    "hist_score",
+    "hist_rk",
+    "g_sum",
+    "g_max",
+    "g_cnt",
+    "g_minrank",
+    "g_last",
+    "g_last3",
+    "g_lastrank",
+    "b_sum",
+    "b_max",
+    "b_cnt",
+    "b_last",
+    "b_last3",
+    "b_lastrank",
+    "pop_clicks",
+    "pop_carts",
+    "pop_orders",
+    "t_k",
+    "c_sum",
+    "c_max",
+    "c_cnt",
+    "c_minrank",
+    "c_last",
+    "c_last3",
+    "c_lastrank"
+   ],
+   "uploaded_files": 168
+  },
+  "buys": {
+   "files": 168,
+   "bytes": 3438439329,
+   "rows": 178373700,
+   "columns": [
+    "session",
+    "cand",
+    "rk",
+    "hist_score",
+    "hist_rk",
+    "c_sum",
+    "c_max",
+    "c_cnt",
+    "c_minrank",
+    "c_last",
+    "c_last3",
+    "c_lastrank",
+    "b_sum",
+    "b_max",
+    "b_cnt",
+    "b_last",
+    "b_last3",
+    "b_lastrank",
+    "pop_clicks",
+    "pop_carts",
+    "pop_orders",
+    "t_k",
+    "g_sum",
+    "g_max",
+    "g_cnt",
+    "g_minrank",
+    "g_last",
+    "g_last3",
+    "g_lastrank"
+   ],
+   "uploaded_files": 168
+  }
+ },
+ "gcs": "gs://big-data-term-project-otto/ranker_feat/eval",
+ "leakage_check": {
+  "matrices": {
+   "sessions_checked": 5351211,
+   "violations": 0,
+   "min_margin_s": 1,
+   "rule": "snapshot time t_k <= t and newest pair of the snapshot older than t (leakage.assert_no_leak), t = last event of the truncated session"
+  },
+  "popularity": {
+   "groups_checked": 336,
+   "min_margin_s": 1,
+   "rule": "only hour bins that end at or before t_k, and t_k <= t for every session of the group"
+  },
+  "session_events": "no event of a truncated session is newer than its prediction time t (asserted per group)"
+ },
+ "rule_order": {
+  "what": "the candidate table cut at the first 20 (and at k) in the order of the rules, no model",
+  "labels": {
+   "clicks": 1737968,
+   "carts": 566105,
+   "orders": 310905
+  },
+  "by_k": {
+   "20": {
+    "recall": {
+     "clicks": 0.51331,
+     "carts": 0.40418,
+     "orders": 0.64951,
+     "total": 0.56229
+    },
+    "hits": {
+     "clicks": 892116,
+     "carts": 228811,
+     "orders": 201937
+    }
+   },
+   "50": {
+    "recall": {
+     "clicks": 0.59024,
+     "carts": 0.46031,
+     "orders": 0.68412,
+     "total": 0.60759
+    },
+    "hits": {
+     "clicks": 1025821,
+     "carts": 260583,
+     "orders": 212697
+    }
+   },
+   "100": {
+    "recall": {
+     "clicks": 0.62257,
+     "carts": 0.49519,
+     "orders": 0.70483,
+     "total": 0.63371
+    },
+    "hits": {
+     "clicks": 1082011,
+     "carts": 280330,
+     "orders": 219136
+    }
+   }
+  },
+  "official_evaluator": {
+   "hits": {
+    "clicks": 892116,
+    "carts": 228811,
+    "orders": 201937
+   },
+   "equal_to_polars_hits": true
+  }
+ },
+ "wall_s": 3830,
+ "peak_rss_gib": 7.8,
+ "free_disk_gb_end": 15.79
+}

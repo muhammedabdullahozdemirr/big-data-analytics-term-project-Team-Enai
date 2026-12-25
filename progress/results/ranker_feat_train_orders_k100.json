@@ -1,0 +1,337 @@
+{
+ "label": "feat_train_orders_k100",
+ "mode": "train",
+ "app_id": "application_1798168538097_0002",
+ "spark_version": "4.1.2",
+ "executors": 0,
+ "default_parallelism": 2,
+ "args": {
+  "mode": "train",
+  "features": "gs://big-data-term-project-otto/ranker_feat/train/features100",
+  "k": 100,
+  "depth": 50,
+  "target": "orders",
+  "variant": "feat",
+  "max_rows": 10000000,
+  "neg_per_session": 20,
+  "max_iter": 150,
+  "max_depth": 6,
+  "model": "gs://big-data-term-project-otto/ranker_feat/models/orders_k100",
+  "partitions": 40,
+  "label": "feat_train_orders_k100"
+ },
+ "target": "orders",
+ "variant": "feat",
+ "features": [
+  "rk",
+  "tier",
+  "hist_score",
+  "hist_rk",
+  "g_cnt",
+  "c_cnt",
+  "b_cnt",
+  "g_minrank",
+  "c_minrank",
+  "in_hist",
+  "h_clicks",
+  "h_carts",
+  "h_orders",
+  "ev_since",
+  "sec_since",
+  "s_len",
+  "s_items",
+  "s_dur",
+  "s_carts",
+  "s_orders",
+  "g_sum_ratio",
+  "g_max_ratio",
+  "c_sum_ratio",
+  "c_max_ratio",
+  "b_sum_ratio",
+  "b_max_ratio",
+  "pop_clicks_ratio",
+  "pop_carts_ratio",
+  "pop_orders_ratio",
+  "g_sum_rank",
+  "c_sum_rank",
+  "b_sum_rank",
+  "pop_clicks_rank",
+  "pop_carts_rank",
+  "pop_orders_rank",
+  "it_clicks_pd",
+  "it_carts_pd",
+  "it_orders_pd",
+  "it7_clicks",
+  "it7_carts",
+  "it7_orders",
+  "it_cart2order",
+  "it_click2cart",
+  "it_trend",
+  "s_clicks",
+  "g_last_ratio",
+  "g_last3_ratio",
+  "c_last_ratio",
+  "c_last3_ratio",
+  "b_last_ratio",
+  "b_last3_ratio",
+  "g_lastrank",
+  "c_lastrank",
+  "b_lastrank"
+ ],
+ "sessions_with_positive": 171201,
+ "session_sample_fraction": 1.0,
+ "negative_sampling": {
+  "kept_fraction_of_negatives": 0.202,
+  "target_negatives_per_session": 20
+ },
+ "train_rows": 3496811,
+ "train_positives": 265319,
+ "train_negatives": 3231492,
+ "negatives_per_positive": 12.18,
+ "params": {
+  "maxIter": 150,
+  "maxDepth": 6,
+  "stepSize": 0.1,
+  "subsamplingRate": 0.8,
+  "maxBins": 64,
+  "seed": 42
+ },
+ "fit_s": 895.7,
+ "trees": 150,
+ "holdout": {
+  "rows": 169200,
+  "what": "5% of the sessions, never used for fitting, all candidates (no negative sampling)",
+  "auc": 0.97074
+ },
+ "feature_importance": [
+  {
+   "feature": "hist_score",
+   "importance": 0.36648
+  },
+  {
+   "feature": "rk",
+   "importance": 0.12516
+  },
+  {
+   "feature": "tier",
+   "importance": 0.11801
+  },
+  {
+   "feature": "ev_since",
+   "importance": 0.04238
+  },
+  {
+   "feature": "h_carts",
+   "importance": 0.0419
+  },
+  {
+   "feature": "s_carts",
+   "importance": 0.02954
+  },
+  {
+   "feature": "hist_rk",
+   "importance": 0.02456
+  },
+  {
+   "feature": "it_click2cart",
+   "importance": 0.02345
+  },
+  {
+   "feature": "it_cart2order",
+   "importance": 0.0225
+  },
+  {
+   "feature": "sec_since",
+   "importance": 0.02158
+  },
+  {
+   "feature": "c_minrank",
+   "importance": 0.01205
+  },
+  {
+   "feature": "c_lastrank",
+   "importance": 0.01042
+  },
+  {
+   "feature": "g_minrank",
+   "importance": 0.0103
+  },
+  {
+   "feature": "s_dur",
+   "importance": 0.00976
+  },
+  {
+   "feature": "pop_clicks_rank",
+   "importance": 0.00973
+  },
+  {
+   "feature": "pop_orders_ratio",
+   "importance": 0.0092
+  },
+  {
+   "feature": "it_carts_pd",
+   "importance": 0.00885
+  },
+  {
+   "feature": "s_items",
+   "importance": 0.00802
+  },
+  {
+   "feature": "s_len",
+   "importance": 0.0079
+  },
+  {
+   "feature": "h_orders",
+   "importance": 0.00769
+  },
+  {
+   "feature": "in_hist",
+   "importance": 0.00719
+  },
+  {
+   "feature": "s_orders",
+   "importance": 0.00634
+  },
+  {
+   "feature": "c_last3_ratio",
+   "importance": 0.00591
+  },
+  {
+   "feature": "g_lastrank",
+   "importance": 0.00539
+  },
+  {
+   "feature": "s_clicks",
+   "importance": 0.00461
+  },
+  {
+   "feature": "c_cnt",
+   "importance": 0.00425
+  },
+  {
+   "feature": "h_clicks",
+   "importance": 0.00424
+  },
+  {
+   "feature": "g_last_ratio",
+   "importance": 0.00405
+  },
+  {
+   "feature": "b_sum_rank",
+   "importance": 0.00392
+  },
+  {
+   "feature": "it_clicks_pd",
+   "importance": 0.0039
+  },
+  {
+   "feature": "b_last3_ratio",
+   "importance": 0.00376
+  },
+  {
+   "feature": "it_orders_pd",
+   "importance": 0.00346
+  },
+  {
+   "feature": "g_cnt",
+   "importance": 0.00345
+  },
+  {
+   "feature": "b_lastrank",
+   "importance": 0.00331
+  },
+  {
+   "feature": "pop_orders_rank",
+   "importance": 0.0032
+  },
+  {
+   "feature": "c_last_ratio",
+   "importance": 0.00277
+  },
+  {
+   "feature": "it7_carts",
+   "importance": 0.00219
+  },
+  {
+   "feature": "it7_clicks",
+   "importance": 0.00191
+  },
+  {
+   "feature": "g_last3_ratio",
+   "importance": 0.00181
+  },
+  {
+   "feature": "c_sum_ratio",
+   "importance": 0.0018
+  },
+  {
+   "feature": "it_trend",
+   "importance": 0.00167
+  },
+  {
+   "feature": "it7_orders",
+   "importance": 0.00158
+  },
+  {
+   "feature": "c_sum_rank",
+   "importance": 0.00143
+  },
+  {
+   "feature": "g_sum_ratio",
+   "importance": 0.00128
+  },
+  {
+   "feature": "g_max_ratio",
+   "importance": 0.00117
+  },
+  {
+   "feature": "pop_carts_ratio",
+   "importance": 0.00104
+  },
+  {
+   "feature": "b_cnt",
+   "importance": 0.0008
+  },
+  {
+   "feature": "b_sum_ratio",
+   "importance": 0.00075
+  },
+  {
+   "feature": "pop_carts_rank",
+   "importance": 0.00068
+  },
+  {
+   "feature": "b_last_ratio",
+   "importance": 0.00066
+  },
+  {
+   "feature": "pop_clicks_ratio",
+   "importance": 0.00058
+  },
+  {
+   "feature": "g_sum_rank",
+   "importance": 0.00057
+  },
+  {
+   "feature": "c_max_ratio",
+   "importance": 0.00046
+  },
+  {
+   "feature": "b_max_ratio",
+   "importance": 0.00039
+  }
+ ],
+ "model": "gs://big-data-term-project-otto/ranker_feat/models/orders_k100",
+ "wall_s": 1038,
+ "cluster": {
+  "name": "otto-rk5",
+  "workers": 5,
+  "worker_type": "n2-standard-2",
+  "master_type": "e2-standard-2",
+  "usd_per_h": 0.6726,
+  "properties": "spark.eventLog.enabled=true,spark.eventLog.dir=gs://big-data-term-project-otto/eventlogs,spark.eventLog.compress=false,spark.eventLog.rolling.enabled=false,spark.executor.cores=2,spark.executor.memory=5900m,spark.sql.shuffle.partitions=400"
+ },
+ "submit_wall_s": 1071,
+ "usd_this_job": 0.2001,
+ "spent_usd_after": 28.46
+}
