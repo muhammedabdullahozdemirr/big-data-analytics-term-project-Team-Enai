@@ -1,0 +1,91 @@
+{
+ "events_file": "/Users/muhammedabdullahozdemir/data/otto/train.parquet",
+ "logic": "recsys-dataset/src/testset.py: sessions starting after max_ts - days are the test week, earlier sessions are cut at the split, test items unknown to train are removed, sessions need >= 2 events, random.seed(seed) and one randint(1, n - 1) per test session in session order",
+ "seed": 42,
+ "days": 7,
+ "max_ts": 1661723999,
+ "split_ts": 1661119199,
+ "train": {
+  "events": 163441170,
+  "sessions": 10584517,
+  "items": 1825325,
+  "ts_range": [
+   1659304800,
+   1661119199
+  ]
+ },
+ "test": {
+  "sessions": 1783737,
+  "events_full": 15160611,
+  "events_truncated": 7585031,
+  "ts_range_full": [
+   1661119200,
+   1661723999
+  ],
+  "sessions_with_label": {
+   "clicks": 1737986,
+   "carts": 301203,
+   "orders": 150204
+  },
+  "labels": {
+   "clicks": 1737986,
+   "carts": 571366,
+   "orders": 311728
+  }
+ },
+ "wall_s": 10,
+ "check_against": "/Users/muhammedabdullahozdemir/data/otto/local_split",
+ "check": {
+  "train_sessions": {
+   "existing": {
+    "events": 163441169,
+    "sessions": 10584517,
+    "aid_sum": 151882766891817,
+    "ts_sum": 271351289206242584
+   },
+   "rebuilt": {
+    "events": 163441170,
+    "sessions": 10584517,
+    "aid_sum": 151882767143272,
+    "ts_sum": 271351290867361783
+   },
+   "equal_counts_and_sums": false
+  },
+  "test_sessions_full": {
+   "existing": {
+    "events": 15160611,
+    "sessions": 1783737,
+    "aid_sum": 14081461179948,
+    "ts_sum": 25188737545980711
+   },
+   "rebuilt": {
+    "events": 15160611,
+    "sessions": 1783737,
+    "aid_sum": 14081461179948,
+    "ts_sum": 25188737545980711
+   },
+   "equal_counts_and_sums": true,
+   "rows_equal": true
+  },
+  "test_sessions": {
+   "existing": {
+    "events": 7580968,
+    "sessions": 1783737,
+    "aid_sum": 7036406186642,
+    "ts_sum": 12595347118139664
+   },
+   "rebuilt": {
+    "events": 7585031,
+    "sessions": 1783737,
+    "aid_sum": 7043107109519,
+    "ts_sum": 12602096605265630
+   },
+   "equal_counts_and_sums": false,
+   "rows_equal": false
+  },
+  "test_labels": {
+   "lines_compared": 1783737,
+   "lines_equal": 918346
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "gbt_norm": {
+  "pred": "gs://big-data-term-project-otto/ranker/eval/pred/norm",
+  "evaluator": "recsys-dataset/src/evaluate.py functions (freshness/recs.evaluate)",
+  "recall20": {
+   "clicks": 0.51832,
+   "carts": 0.41333,
+   "orders": 0.65547,
+   "total": 0.56911
+  },
+  "hits": {
+   "clicks": 900818,
+   "carts": 233988,
+   "orders": 203789
+  },
+  "labels": {
+   "clicks": 1737968,
+   "carts": 566105,
+   "orders": 310905
+  },
+  "difference_to": {
+   "same_pool_rule_order_hourly_d50": 0.00682,
+   "best_rule_variant_hourly_d20": 0.00519
+  }
+ },
+ "gbt_raw": {
+  "pred": "gs://big-data-term-project-otto/ranker/eval/pred/raw",
+  "evaluator": "recsys-dataset/src/evaluate.py functions (freshness/recs.evaluate)",
+  "recall20": {
+   "clicks": 0.51764,
+   "carts": 0.41244,
+   "orders": 0.65497,
+   "total": 0.56847
+  },
+  "hits": {
+   "clicks": 899642,
+   "carts": 233482,
+   "orders": 203632
+  },
+  "labels": {
+   "clicks": 1737968,
+   "carts": 566105,
+   "orders": 310905
+  },
+  "difference_to": {
+   "same_pool_rule_order_hourly_d50": 0.00618,
+   "best_rule_variant_hourly_d20": 0.00455
+  }
+ },
+ "gbt_norm_big": {
+  "pred": "gs://big-data-term-project-otto/ranker/eval/pred_big/norm",
+  "evaluator": "recsys-dataset/src/evaluate.py functions (freshness/recs.evaluate)",
+  "recall20": {
+   "clicks": 0.51946,
+   "carts": 0.41477,
+   "orders": 0.65664,
+   "total": 0.57036
+  },
+  "hits": {
+   "clicks": 902797,
+   "carts": 234802,
+   "orders": 204153
+  },
+  "labels": {
+   "clicks": 1737968,
+   "carts": 566105,
+   "orders": 310905
+  },
+  "difference_to": {
+   "same_pool_rule_order_hourly_d50": 0.00807,
+   "best_rule_variant_hourly_d20": 0.00644,
+   "gbt_norm": 0.00125
+  }
+ }
+}

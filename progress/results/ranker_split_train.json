@@ -1,0 +1,37 @@
+{
+ "events_file": "/Users/muhammedabdullahozdemir/data/otto/local_split/train_sessions.parquet",
+ "logic": "recsys-dataset/src/testset.py: sessions starting after max_ts - days are the test week, earlier sessions are cut at the split, test items unknown to train are removed, sessions need >= 2 events, random.seed(seed) and one randint(1, n - 1) per test session in session order",
+ "seed": 42,
+ "days": 7,
+ "max_ts": 1661119199,
+ "split_ts": 1660514399,
+ "train": {
+  "events": 107685900,
+  "sessions": 7781051,
+  "items": 1752039,
+  "ts_range": [
+   1659304800,
+   1660514399
+  ]
+ },
+ "test": {
+  "sessions": 2224034,
+  "events_full": 19177402,
+  "events_truncated": 9585992,
+  "ts_range_full": [
+   1660514400,
+   1661119199
+  ],
+  "sessions_with_label": {
+   "clicks": 2159442,
+   "carts": 383033,
+   "orders": 195908
+  },
+  "labels": {
+   "clicks": 2159442,
+   "carts": 723371,
+   "orders": 401623
+  }
+ },
+ "wall_s": 10
+}

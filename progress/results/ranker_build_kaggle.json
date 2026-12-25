@@ -1,0 +1,51 @@
+{
+ "build": {
+  "train": {
+   "file": "train.parquet",
+   "events": 216716096,
+   "sessions": 12899779,
+   "ts_range": [
+    1659304800,
+    1661723999
+   ]
+  },
+  "pair_rule": "sliding",
+  "matrices": {
+   "general": {
+    "file": "base_general_100pct.parquet",
+    "sample": "session % 100 < 100",
+    "pair_rule": "sliding",
+    "weight": "general",
+    "max_t_avail": 1661723999,
+    "content": "per item the top 50 pairs plus every pair that also occurs in the test week; enough for the snapshots, not the full matrix",
+    "rows": 98473421,
+    "sum_weight_full_matrix": 25474204483421353,
+    "size_bytes": 800978305
+   },
+   "cartorder": {
+    "file": "base_cartorder_100pct.parquet",
+    "sample": "session % 100 < 100",
+    "pair_rule": "sliding",
+    "weight": "cartorder",
+    "max_t_avail": 1661723999,
+    "content": "per item the top 50 pairs plus every pair that also occurs in the test week; enough for the snapshots, not the full matrix",
+    "rows": 98836270,
+    "sum_weight_full_matrix": 6267481295,
+    "size_bytes": 408318747
+   }
+  },
+  "test_week_pair_keys": 33169656,
+  "raw_pairs": 4163759978,
+  "distinct_pairs": 1096484176,
+  "min_free_disk_gb_during_build": 12.69,
+  "free_disk_gb_before": 16.32,
+  "neighbours_per_item": 50,
+  "buy2buy": {
+   "rows": 11811445,
+   "items": 905798,
+   "rule": "progress/scripts/recall_job.py buy2buy, rebuilt locally on the full train"
+  },
+  "free_disk_gb_after": 17.58,
+  "build_wall_s": 7188
+ }
+}

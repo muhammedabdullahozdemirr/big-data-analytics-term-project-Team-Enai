@@ -1,0 +1,146 @@
+{
+ "name": "train",
+ "k": 50,
+ "neighbours_per_item": 50,
+ "train_ts_range": [
+  1659304800,
+  1660514399
+ ],
+ "T0": 1660514400,
+ "sessions": 2224034,
+ "passes": {
+  "general": {
+   "snapshots": 168,
+   "wall_s": 928
+  },
+  "cartorder": {
+   "snapshots": 168,
+   "wall_s": 1108
+  },
+  "general2": {
+   "snapshots": 168,
+   "wall_s": 933
+  }
+ },
+ "free_disk_gb_start": 15.33,
+ "tables": {
+  "clicks": {
+   "files": 168,
+   "bytes": 2009388912,
+   "rows": 111201700,
+   "columns": [
+    "session",
+    "cand",
+    "rk",
+    "hist_score",
+    "hist_rk",
+    "g_sum",
+    "g_max",
+    "g_cnt",
+    "g_minrank",
+    "b_sum",
+    "b_max",
+    "b_cnt",
+    "pop_clicks",
+    "pop_carts",
+    "pop_orders",
+    "t_k",
+    "c_sum",
+    "c_max",
+    "c_cnt",
+    "c_minrank"
+   ],
+   "uploaded_files": 168
+  },
+  "buys": {
+   "files": 168,
+   "bytes": 1933481319,
+   "rows": 111201700,
+   "columns": [
+    "session",
+    "cand",
+    "rk",
+    "hist_score",
+    "hist_rk",
+    "c_sum",
+    "c_max",
+    "c_cnt",
+    "c_minrank",
+    "b_sum",
+    "b_max",
+    "b_cnt",
+    "pop_clicks",
+    "pop_carts",
+    "pop_orders",
+    "t_k",
+    "g_sum",
+    "g_max",
+    "g_cnt",
+    "g_minrank"
+   ],
+   "uploaded_files": 168
+  }
+ },
+ "gcs": "gs://big-data-term-project-otto/ranker/train",
+ "leakage_check": {
+  "matrices": {
+   "sessions_checked": 6672102,
+   "violations": 0,
+   "min_margin_s": 1,
+   "rule": "snapshot time t_k <= t and newest pair of the snapshot older than t (leakage.assert_no_leak), t = last event of the truncated session"
+  },
+  "popularity": {
+   "groups_checked": 336,
+   "min_margin_s": 1,
+   "rule": "only hour bins that end at or before t_k, and t_k <= t for every session of the group"
+  },
+  "session_events": "no event of a truncated session is newer than its prediction time t (asserted per group)"
+ },
+ "rule_order": {
+  "what": "the candidate table cut at the first 20 (and at k) in the order of the rules, no model",
+  "labels": {
+   "clicks": 2159442,
+   "carts": 718889,
+   "orders": 400798
+  },
+  "by_k": {
+   "20": {
+    "recall": {
+     "clicks": 0.50596,
+     "carts": 0.39994,
+     "orders": 0.64257,
+     "total": 0.55612
+    },
+    "hits": {
+     "clicks": 1092595,
+     "carts": 287512,
+     "orders": 257542
+    }
+   },
+   "50": {
+    "recall": {
+     "clicks": 0.58289,
+     "carts": 0.45504,
+     "orders": 0.67613,
+     "total": 0.60048
+    },
+    "hits": {
+     "clicks": 1258719,
+     "carts": 327126,
+     "orders": 270993
+    }
+   }
+  },
+  "official_evaluator": {
+   "hits": {
+    "clicks": 1092595,
+    "carts": 287512,
+    "orders": 257542
+   },
+   "equal_to_polars_hits": true
+  }
+ },
+ "wall_s": 3447,
+ "peak_rss_gib": 8.22,
+ "free_disk_gb_end": 16.32
+}

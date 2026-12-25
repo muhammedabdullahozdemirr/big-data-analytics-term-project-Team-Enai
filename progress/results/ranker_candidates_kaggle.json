@@ -1,0 +1,102 @@
+{
+ "name": "kaggle",
+ "k": 50,
+ "neighbours_per_item": 50,
+ "train_ts_range": [
+  1659304800,
+  1661723999
+ ],
+ "T0": 1661724000,
+ "sessions": 1671803,
+ "passes": {
+  "general": {
+   "snapshots": 168,
+   "wall_s": 614
+  },
+  "cartorder": {
+   "snapshots": 168,
+   "wall_s": 648
+  },
+  "general2": {
+   "snapshots": 168,
+   "wall_s": 537
+  }
+ },
+ "free_disk_gb_start": 17.63,
+ "tables": {
+  "clicks": {
+   "files": 168,
+   "bytes": 1531014784,
+   "rows": 83590150,
+   "columns": [
+    "session",
+    "cand",
+    "rk",
+    "hist_score",
+    "hist_rk",
+    "g_sum",
+    "g_max",
+    "g_cnt",
+    "g_minrank",
+    "b_sum",
+    "b_max",
+    "b_cnt",
+    "pop_clicks",
+    "pop_carts",
+    "pop_orders",
+    "t_k",
+    "c_sum",
+    "c_max",
+    "c_cnt",
+    "c_minrank"
+   ],
+   "uploaded_files": 168
+  },
+  "buys": {
+   "files": 168,
+   "bytes": 1473833115,
+   "rows": 83590150,
+   "columns": [
+    "session",
+    "cand",
+    "rk",
+    "hist_score",
+    "hist_rk",
+    "c_sum",
+    "c_max",
+    "c_cnt",
+    "c_minrank",
+    "b_sum",
+    "b_max",
+    "b_cnt",
+    "pop_clicks",
+    "pop_carts",
+    "pop_orders",
+    "t_k",
+    "g_sum",
+    "g_max",
+    "g_cnt",
+    "g_minrank"
+   ],
+   "uploaded_files": 168
+  }
+ },
+ "gcs": "gs://big-data-term-project-otto/ranker/kaggle",
+ "leakage_check": {
+  "matrices": {
+   "sessions_checked": 5015409,
+   "violations": 0,
+   "min_margin_s": 1,
+   "rule": "snapshot time t_k <= t and newest pair of the snapshot older than t (leakage.assert_no_leak), t = last event of the truncated session"
+  },
+  "popularity": {
+   "groups_checked": 336,
+   "min_margin_s": 1,
+   "rule": "only hour bins that end at or before t_k, and t_k <= t for every session of the group"
+  },
+  "session_events": "no event of a truncated session is newer than its prediction time t (asserted per group)"
+ },
+ "wall_s": 2208,
+ "peak_rss_gib": 7.49,
+ "free_disk_gb_end": 17.64
+}

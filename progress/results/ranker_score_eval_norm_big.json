@@ -1,0 +1,61 @@
+{
+ "label": "score_eval_norm_big",
+ "mode": "score",
+ "app_id": "application_1798137389420_0004",
+ "spark_version": "4.1.2",
+ "executors": 2,
+ "default_parallelism": 4,
+ "args": {
+  "mode": "score",
+  "features": "gs://big-data-term-project-otto/ranker/eval/features",
+  "k": 50,
+  "depth": 50,
+  "max_rows": 5000000,
+  "neg_per_session": 20,
+  "max_iter": 50,
+  "max_depth": 5,
+  "models": [
+   "orders:norm:gs://big-data-term-project-otto/ranker/models/orders_norm_big",
+   "carts:norm:gs://big-data-term-project-otto/ranker/models/carts_norm_big",
+   "clicks:norm:gs://big-data-term-project-otto/ranker/models/clicks_norm_big"
+  ],
+  "partitions": 40,
+  "out": "gs://big-data-term-project-otto/ranker/eval/pred_big",
+  "label": "score_eval_norm_big"
+ },
+ "scored": [
+  {
+   "target": "orders",
+   "variant": "norm",
+   "model": "gs://big-data-term-project-otto/ranker/models/orders_norm_big",
+   "out": "gs://big-data-term-project-otto/ranker/eval/pred_big/norm/orders",
+   "sessions": 1783737,
+   "wall_s": 306
+  },
+  {
+   "target": "carts",
+   "variant": "norm",
+   "model": "gs://big-data-term-project-otto/ranker/models/carts_norm_big",
+   "out": "gs://big-data-term-project-otto/ranker/eval/pred_big/norm/carts",
+   "sessions": 1783737,
+   "wall_s": 284
+  },
+  {
+   "target": "clicks",
+   "variant": "norm",
+   "model": "gs://big-data-term-project-otto/ranker/models/clicks_norm_big",
+   "out": "gs://big-data-term-project-otto/ranker/eval/pred_big/norm/clicks",
+   "sessions": 1783737,
+   "wall_s": 289
+  }
+ ],
+ "wall_s": 880,
+ "cluster": {
+  "name": "otto-rk5",
+  "workers": 5,
+  "worker_type": "n2-standard-2",
+  "master_type": "e2-standard-2",
+  "usd_per_h": 0.6726
+ },
+ "note": "the laptop lost its internet connection while this job ran; the job finished on the cluster and this result line was read afterwards from the job's driver output in the bucket, so submit_wall_s is not available"
+}

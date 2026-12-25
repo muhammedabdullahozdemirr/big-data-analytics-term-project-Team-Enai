@@ -1,0 +1,242 @@
+{
+ "label": "kaggle_train_clicks",
+ "mode": "train",
+ "app_id": "application_1798145070120_0004",
+ "spark_version": "4.1.2",
+ "executors": 0,
+ "default_parallelism": 2,
+ "args": {
+  "mode": "train",
+  "features": "gs://big-data-term-project-otto/ranker/eval/features",
+  "k": 50,
+  "depth": 50,
+  "target": "clicks",
+  "variant": "norm",
+  "max_rows": 10000000,
+  "neg_per_session": 20,
+  "max_iter": 150,
+  "max_depth": 6,
+  "model": "gs://big-data-term-project-otto/ranker/models/kaggle_clicks",
+  "partitions": 40,
+  "label": "kaggle_train_clicks"
+ },
+ "target": "clicks",
+ "variant": "norm",
+ "features": [
+  "rk",
+  "tier",
+  "hist_score",
+  "hist_rk",
+  "g_cnt",
+  "c_cnt",
+  "b_cnt",
+  "g_minrank",
+  "c_minrank",
+  "in_hist",
+  "h_clicks",
+  "h_carts",
+  "h_orders",
+  "ev_since",
+  "sec_since",
+  "s_len",
+  "s_items",
+  "s_dur",
+  "s_carts",
+  "s_orders",
+  "g_sum_ratio",
+  "g_max_ratio",
+  "c_sum_ratio",
+  "c_max_ratio",
+  "b_sum_ratio",
+  "b_max_ratio",
+  "pop_clicks_ratio",
+  "pop_carts_ratio",
+  "pop_orders_ratio",
+  "g_sum_rank",
+  "c_sum_rank",
+  "b_sum_rank",
+  "pop_clicks_rank",
+  "pop_carts_rank",
+  "pop_orders_rank"
+ ],
+ "sessions_with_positive": 1025821,
+ "session_sample_fraction": 0.48864,
+ "negative_sampling": {
+  "kept_fraction_of_negatives": 0.4082,
+  "target_negatives_per_session": 20
+ },
+ "train_rows": 10012214,
+ "train_positives": 476753,
+ "train_negatives": 9535461,
+ "negatives_per_positive": 20.001,
+ "params": {
+  "maxIter": 150,
+  "maxDepth": 6,
+  "stepSize": 0.1,
+  "subsamplingRate": 0.8,
+  "maxBins": 64,
+  "seed": 42
+ },
+ "fit_s": 1404.2,
+ "trees": 150,
+ "holdout": {
+  "rows": 521150,
+  "what": "5% of the sessions, never used for fitting, all candidates (no negative sampling)",
+  "auc": 0.87835
+ },
+ "feature_importance": [
+  {
+   "feature": "rk",
+   "importance": 0.67725
+  },
+  {
+   "feature": "g_minrank",
+   "importance": 0.04629
+  },
+  {
+   "feature": "s_items",
+   "importance": 0.02635
+  },
+  {
+   "feature": "sec_since",
+   "importance": 0.02353
+  },
+  {
+   "feature": "tier",
+   "importance": 0.02315
+  },
+  {
+   "feature": "g_sum_ratio",
+   "importance": 0.02206
+  },
+  {
+   "feature": "hist_score",
+   "importance": 0.0196
+  },
+  {
+   "feature": "s_dur",
+   "importance": 0.01669
+  },
+  {
+   "feature": "pop_carts_rank",
+   "importance": 0.01607
+  },
+  {
+   "feature": "s_len",
+   "importance": 0.01261
+  },
+  {
+   "feature": "s_carts",
+   "importance": 0.0112
+  },
+  {
+   "feature": "ev_since",
+   "importance": 0.01043
+  },
+  {
+   "feature": "pop_clicks_ratio",
+   "importance": 0.00949
+  },
+  {
+   "feature": "h_clicks",
+   "importance": 0.00911
+  },
+  {
+   "feature": "h_carts",
+   "importance": 0.00911
+  },
+  {
+   "feature": "pop_clicks_rank",
+   "importance": 0.00899
+  },
+  {
+   "feature": "c_sum_rank",
+   "importance": 0.00817
+  },
+  {
+   "feature": "g_sum_rank",
+   "importance": 0.00777
+  },
+  {
+   "feature": "g_max_ratio",
+   "importance": 0.00664
+  },
+  {
+   "feature": "hist_rk",
+   "importance": 0.00652
+  },
+  {
+   "feature": "g_cnt",
+   "importance": 0.00504
+  },
+  {
+   "feature": "c_minrank",
+   "importance": 0.004
+  },
+  {
+   "feature": "pop_orders_rank",
+   "importance": 0.00311
+  },
+  {
+   "feature": "b_sum_rank",
+   "importance": 0.00285
+  },
+  {
+   "feature": "pop_carts_ratio",
+   "importance": 0.00237
+  },
+  {
+   "feature": "in_hist",
+   "importance": 0.00218
+  },
+  {
+   "feature": "c_max_ratio",
+   "importance": 0.00206
+  },
+  {
+   "feature": "pop_orders_ratio",
+   "importance": 0.00125
+  },
+  {
+   "feature": "c_sum_ratio",
+   "importance": 0.00122
+  },
+  {
+   "feature": "h_orders",
+   "importance": 0.00118
+  },
+  {
+   "feature": "c_cnt",
+   "importance": 0.00113
+  },
+  {
+   "feature": "b_max_ratio",
+   "importance": 0.00091
+  },
+  {
+   "feature": "s_orders",
+   "importance": 0.00086
+  },
+  {
+   "feature": "b_sum_ratio",
+   "importance": 0.00057
+  },
+  {
+   "feature": "b_cnt",
+   "importance": 0.00023
+  }
+ ],
+ "model": "gs://big-data-term-project-otto/ranker/models/kaggle_clicks",
+ "wall_s": 2314,
+ "cluster": {
+  "name": "otto-rk5",
+  "workers": 5,
+  "worker_type": "n2-standard-2",
+  "master_type": "e2-standard-2",
+  "usd_per_h": 0.6726,
+  "properties": "spark.eventLog.enabled=true,spark.eventLog.dir=gs://big-data-term-project-otto/eventlogs,spark.eventLog.compress=false,spark.eventLog.rolling.enabled=false,spark.executor.cores=2,spark.executor.memory=5900m,spark.sql.shuffle.partitions=400"
+ },
+ "submit_wall_s": 2370,
+ "usd_this_job": 0.4428,
+ "spent_usd_after": 24.73
+}
