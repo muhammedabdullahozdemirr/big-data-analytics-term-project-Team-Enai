@@ -1,0 +1,46 @@
+[
+ {
+  "jsonl": "train.jsonl",
+  "jsonl_bytes": 11307535945,
+  "jsonl_sessions": 12899779,
+  "jsonl_events": 216716096,
+  "parquet": "train.parquet",
+  "parquet_bytes": 1614349506,
+  "parquet_sessions": 12899779,
+  "parquet_events": 216716096,
+  "match": true
+ },
+ {
+  "jsonl": "local_split/train_sessions.jsonl",
+  "jsonl_bytes": 9554855117,
+  "jsonl_sessions": 10584517,
+  "jsonl_events": 163441169,
+  "parquet": "local_split/train_sessions.parquet",
+  "parquet_bytes": 1203571759,
+  "parquet_sessions": 10584517,
+  "parquet_events": 163441169,
+  "match": true
+ },
+ {
+  "jsonl": "local_split/test_sessions_full.jsonl",
+  "jsonl_bytes": 914430400,
+  "jsonl_sessions": 1783737,
+  "jsonl_events": 15160611,
+  "parquet": "local_split/test_sessions_full.parquet",
+  "parquet_bytes": 108578716,
+  "parquet_sessions": 1783737,
+  "parquet_events": 15160611,
+  "match": true
+ },
+ {
+  "jsonl": "local_split/test_sessions.jsonl",
+  "jsonl_bytes": 487575160,
+  "jsonl_sessions": 1783737,
+  "jsonl_events": 7580968,
+  "parquet": "local_split/test_sessions.parquet",
+  "parquet_bytes": 59800133,
+  "parquet_sessions": 1783737,
+  "parquet_events": 7580968,
+  "match": true
+ }
+]

@@ -19,7 +19,7 @@ lap_all = [J(f) for f in sorted(rglob("lref*_p100_r?.json"))]; lap = [d for d in
 laptop = {"config": "laptop", "config_name": "Laptop, Apple M2 Pro, Spark local[*], 10 cores (different hardware, not a cloud node)", "scale": 1, "n": len(lc), "compute_mean_s": round(st.mean(lc), 1), "compute_std_s": round(st.stdev(lc), 1),
           "compute_runs_s": [round(x, 1) for x in lc], "runs_used": [d["label"] for d in lap], "power": "AC power, Low Power Mode off, recorded with pmset before and after each run",
           "runs_excluded": [{"label": d["label"], "compute_s": round(d["timings"]["total_s"] - d["timings"]["session_s"], 1), "reason": "power state was not recorded"} for d in lap_all if not pw(d)], "source": "results/local/lref2_p100_r*.json"}
-chk = J(lp("local/jsonl_vs_parquet_check.json"))[0]; e1 = J(rp("e1_w2_e2std2_p100_r1.json")); g = an["i2_w4_n2std2_1x_unpacked"]; gp = an["i2_w4_n2std2_1x_packed"]
+chk = J(rp("jsonl_vs_parquet_check.json"))[0]; e1 = J(rp("e1_w2_e2std2_p100_r1.json")); g = an["i2_w4_n2std2_1x_unpacked"]; gp = an["i2_w4_n2std2_1x_packed"]
 S = {s["role"]: s for s in g["stages"] if s["phase"] == "matrix_write_s"}; T = {s["role"]: s for s in g["stages"] if s["phase"] == "topk_count_s"}; SP = {s["role"]: s for s in gp["stages"] if s["phase"] == "matrix_write_s"}
 A = "results/batch/analysis/shuffle_anatomy.json (i2_w4_n2std2_1x_unpacked, mean of 3 runs)"
 funnel = [

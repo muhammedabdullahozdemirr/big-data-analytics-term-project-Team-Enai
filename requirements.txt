@@ -1,0 +1,9 @@
+pyspark==4.2.0
+polars==2.0.0
+pyarrow==26.0.0
+numpy==2.5.5
+pandas==2.2.3
+matplotlib==3.10.3
+duckdb==1.5.6
+confluent-kafka==2.16.0
+psutil==5.9.0

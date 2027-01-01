@@ -8,7 +8,7 @@ LOCAL = os.environ.get("OTTO_LOCAL", os.path.join(ROOT, "_local", "batch"))
 
 RULES = [(r"(cluster_ledger|kaggle_scores)\.json$", ""), (r"e1b?_", "batch/e1"), (r"e2b?_", "batch/e2"), (r"(e3|e5|e5b|e3e5)_", "batch/e3_e5"),
          (r"(e6|e6gen)_", "batch/e6"), (r"i2_", "batch/i2"), (r"n4_|(scaling_4x|highmem_single|fault_injection|projection)\.json$", "batch/n4"),
-         (r"(eval/)?recall_", "batch/recall"), (r"lref", "batch/local")]
+         (r"(eval/)?recall_", "batch/recall"), (r"lref|jsonl_vs_parquet_check", "batch/local")]
 
 
 def place(name):
