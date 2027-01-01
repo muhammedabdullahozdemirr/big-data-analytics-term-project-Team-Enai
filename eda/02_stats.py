@@ -8,7 +8,6 @@ lf = pl.scan_parquet(PQ)
 R = {}
 t0 = time.time()
 
-# basic counts
 b = lf.select(pl.len().alias("events"), pl.col("session").n_unique().alias("sessions"),
               pl.col("aid").n_unique().alias("aids"), pl.col("ts").min().alias("ts_min"), pl.col("ts").max().alias("ts_max")).collect(engine="streaming").row(0, named=True)
 R["basic"] = {k: int(v) for k, v in b.items()}
@@ -18,7 +17,6 @@ tc = lf.group_by("type").len().sort("type").collect(engine="streaming")
 names = {0: "clicks", 1: "carts", 2: "orders"}
 R["types"] = {names[t]: {"count": int(n), "share": round(n / b["events"], 5)} for t, n in tc.iter_rows()}
 
-# session length
 sl = lf.group_by("session").len().collect(engine="streaming")["len"]
 R["session_len"] = {"mean": round(sl.mean(), 3), "median": float(sl.median()), "p90": float(sl.quantile(0.9)), "p99": float(sl.quantile(0.99)),
                     "max": int(sl.max()), "share_len_1": round((sl == 1).sum() / len(sl), 4), "share_gt_30": round((sl > 30).sum() / len(sl), 4)}
@@ -31,7 +29,6 @@ ax.set_xlabel("events per session"); ax.set_ylabel("number of sessions"); ax.set
 ax.axvline(30, color="#C44E52", ls="--", lw=1, label="30-event cap"); ax.legend(); fig.tight_layout(); fig.savefig(f"{FIG}/session_length_{TAG}.png", dpi=150); plt.close(fig)
 del sl
 
-# item popularity
 ip = lf.group_by("aid").len().collect(engine="streaming").sort("len", descending=True)["len"].to_numpy()
 cum = np.cumsum(ip); n = len(ip); tot = cum[-1]
 def share(frac): return round(float(cum[max(int(n * frac), 1) - 1] / tot), 4)
@@ -44,7 +41,6 @@ ax.set_title(f"Item popularity, rank-frequency ({TAG})\ntop 1% items = {R['item_
 fig.tight_layout(); fig.savefig(f"{FIG}/item_popularity_loglog_{TAG}.png", dpi=150); plt.close(fig)
 del ip, cum
 
-# time profile
 daily = lf.select(((pl.col("ts") + 7200) // 86400).alias("d")).group_by("d").len().sort("d").collect(engine="streaming")
 hourly = lf.select((pl.col("ts") // 3600).alias("h")).group_by("h").len().sort("h").collect(engine="streaming")
 persec = lf.group_by("ts").len().select(pl.col("len").max().alias("mx"), pl.col("len").quantile(.99).alias("p99"), pl.col("len").mean().alias("mean")).collect(engine="streaming").row(0, named=True)

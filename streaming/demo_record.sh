@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Kayıt demosu: zsh streaming/demo_record.sh
+# Recorded demo: zsh streaming/demo_record.sh
 cd "$(dirname "$0")" || exit 1
 if ! docker ps --format '{{.Names}}' | grep -qx otto-kafka; then
   echo "   otto-kafka çalışmıyor, başlatılıyor…"

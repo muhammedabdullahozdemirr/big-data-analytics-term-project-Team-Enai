@@ -1,6 +1,6 @@
 #!/bin/bash
-# Kullanim: CONFIRM=yes ./submit_job.sh <cluster> <etiket> [covis_job.py argumanlari...]
-# Ornek:    CONFIRM=yes ./submit_job.sh otto-w3 e1_w3_e2std_p25_r1 --pct 25 --shuffle-partitions 64
+# Usage:   CONFIRM=yes ./submit_job.sh <cluster> <label> [covis_job.py arguments...]
+# Example: CONFIRM=yes ./submit_job.sh otto-w3 e1_w3_e2std_p25_r1 --pct 25 --shuffle-partitions 64
 set -euo pipefail; source "$(dirname "$0")/config.sh"
 CLUSTER="$1"; LABEL="$2"; shift 2
 RJ="$(result_file "$LABEL.json")"; mkdir -p "$LOCAL_RUNS/raw" "$(dirname "$RJ")"

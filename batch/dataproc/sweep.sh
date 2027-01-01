@@ -1,5 +1,5 @@
 #!/bin/bash
-# Durma/bitis sonrasi temizlik: her durumdaki cluster, VM ve diski listeler; varsa siler ve dogrular.
+# Cleanup after a stop or at the end: lists clusters, VMs and disks in any state; deletes what is left and verifies.
 set -uo pipefail; P="${PROJECT_ID:?PROJECT_ID is not set (export PROJECT_ID=<your GCP project id>)}"; R=us-central1
 echo "== $(date '+%F %T') sweep"
 for C in $(gcloud dataproc clusters list --project $P --region $R --format="value(clusterName)" 2>/dev/null); do

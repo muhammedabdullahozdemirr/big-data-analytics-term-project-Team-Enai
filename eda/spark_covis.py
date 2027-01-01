@@ -39,7 +39,6 @@ else:
     res = agg.agg(F.count("*").alias("distinct"), F.sum("count").alias("raw")).collect()[0]
 t2 = time.time()
 peak["stop"] = True; spark.stop()
-# parse event log
 import statistics
 logf = [f for f in glob.glob(f"{a.eventdir}/{app_id}*") if not f.endswith(".inprogress") and os.path.isfile(f)]
 stages, sw, sr, names, spm, spd = {}, 0, 0, {}, 0, 0

@@ -17,7 +17,6 @@ with contextlib.redirect_stdout(buf): agg.explain("formatted")
 plan = buf.getvalue(); open(f"{P}/spark_plan_10pct.txt", "w").write(plan)
 t0 = time.time(); res = agg.agg(F.count("*").alias("distinct"), F.sum("count").alias("raw")).collect()[0]; wall = time.time() - t0
 spark.stop()
-# plan analysis
 exchanges = re.findall(r"\(\d+\) Exchange\n(?:.*\n){0,6}?Arguments: \[?(.*?)\]?,? ", plan)
 ex_lines = [l for l in plan.splitlines() if "Exchange" in l]
 ex_args = re.findall(r"\(\d+\) Exchange.*?\nInput \[\d+\]: .*?\nArguments: (.*)", plan)

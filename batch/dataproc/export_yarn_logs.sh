@@ -1,5 +1,5 @@
 #!/bin/bash
-# Cluster'in YARN NodeManager ve Dataproc oom-killer log'larini Cloud Logging'den indirir, bucket'a kopyalar. Kullanim: ./export_yarn_logs.sh <cluster> [gun]
+# Downloads the cluster's YARN NodeManager and Dataproc oom-killer logs from Cloud Logging and copies them to the bucket. Usage: ./export_yarn_logs.sh <cluster> [days]
 set -euo pipefail; source "$(dirname "$0")/config.sh"
 CL="$1"; DAYS="${2:-2}"; OUT="$LOCAL_RUNS/yarn_logs"; mkdir -p "$OUT"
 for LOG in hadoop-yarn-nodemanager google.dataproc.oom-killer; do

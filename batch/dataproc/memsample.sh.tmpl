@@ -1,5 +1,5 @@
 #!/bin/bash
-# Dataproc initialization action: her node'da bellek ve disk kullanimini 5 sn'de bir ornekler, 30 sn'de bir bucket'a kopyalar.
+# Dataproc initialization action: samples memory and disk use on every node each 5 s and copies the samples to the bucket each 30 s.
 BUCKET="__BUCKET__"; F=/var/log/memsample.csv; H=$(hostname -s)
 nohup bash -c "
 echo epoch,mem_total_kb,mem_used_kb,disk_total_kb,disk_used_kb > $F; i=0

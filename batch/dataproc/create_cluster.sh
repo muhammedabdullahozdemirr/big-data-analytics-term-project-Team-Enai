@@ -1,6 +1,6 @@
 #!/bin/bash
-# Kullanim: CONFIRM=yes ./create_cluster.sh <ad> single [tip]      (tek node, varsayilan e2-standard-4)
-#           CONFIRM=yes ./create_cluster.sh <ad> w<N> [worker-tipi] (master e2-standard-2 + N worker)
+# Usage: CONFIRM=yes ./create_cluster.sh <name> single [type]       (single node, default e2-standard-4)
+#        CONFIRM=yes ./create_cluster.sh <name> w<N> [worker type] (e2-standard-2 master + N workers)
 set -euo pipefail; source "$(dirname "$0")/config.sh"
 NAME="$1"; KIND="$2"; TYPE="${3:-}"
 COMMON=(gcloud dataproc clusters create "$NAME" --project "$PROJECT_ID" --region "$REGION" --image-version "$IMAGE"

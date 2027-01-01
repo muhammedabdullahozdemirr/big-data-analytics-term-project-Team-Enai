@@ -1,5 +1,5 @@
 #!/bin/bash
-# Bucket olusturur, train.parquet ve job kodunu yukler. Kullanim: CONFIRM=yes ./setup_bucket.sh [data|code|all]
+# Creates the bucket and uploads train.parquet and the job code. Usage: CONFIRM=yes ./setup_bucket.sh [data|code|all]
 set -euo pipefail; source "$(dirname "$0")/config.sh"
 WHAT="${1:-all}"
 if [ "$WHAT" = all ]; then

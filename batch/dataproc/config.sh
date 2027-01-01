@@ -19,7 +19,7 @@ LOCAL_RUNS="$("$PY" "$SCRIPTS/paths.py" --local)"
 result_file() { "$PY" "$SCRIPTS/paths.py" "$1"; }
 EVENT_PROPS="spark.eventLog.enabled=true,spark.eventLog.dir=${BUCKET}/eventlogs,spark.eventLog.compress=false,spark.eventLog.rolling.enabled=false,spark.eventLog.logStageExecutorMetrics=true,spark.executor.processTreeMetrics.enabled=true"
 
-# Komutu yazdirir; sadece CONFIRM=yes ise calistirir.
+# Prints the command; runs it only when CONFIRM=yes.
 run() {
   printf '+ '; printf '%q ' "$@"; printf '\n'
   if [ "${CONFIRM:-no}" = "yes" ]; then "$@"; else echo "  (dry-run: calistirmak icin CONFIRM=yes)"; fi

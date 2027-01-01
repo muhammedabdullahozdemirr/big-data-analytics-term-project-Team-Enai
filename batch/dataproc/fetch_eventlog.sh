@@ -1,5 +1,5 @@
 #!/bin/bash
-# Event log'u ve node bellek/disk orneklerini bucket'tan indirir, ayristirir ve results/<etiket>.json icine ekler. Kullanim: ./fetch_eventlog.sh <etiket>
+# Downloads the event log and the node memory/disk samples from the bucket, parses them and adds them to the run's result JSON. Usage: ./fetch_eventlog.sh <label>
 set -euo pipefail; source "$(dirname "$0")/config.sh"
 export CLOUDSDK_STORAGE_CHECK_HASHES=never
 LABEL="$1"; MEM="$LOCAL_RUNS/mem/$LABEL"; mkdir -p "$LOCAL_RUNS/eventlogs" "$MEM"; RJ="$(result_file "$LABEL.json")"
