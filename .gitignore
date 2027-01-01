@@ -1,13 +1,19 @@
-# veri ve büyük çıktılar (veri ~/data/otto altında durur, repoya girmez)
+# data and large outputs (the data lives under ~/data/otto, never in the repo)
 *.parquet
 *.jsonl
 *.jsonl.gz
 *.zip
 data/
-eda/pilots/c1_pred_*.csv
-progress/results/eventlogs/
 
-# Spark / Kafka çalışma klasörleri
+# per-run side files that stay local
+results/streaming/*_stream.json
+results/streaming/*_producer.json
+results/eda/pilots/c1_pred_*.csv
+results/eda/pilots/spark_plan_10pct.txt
+results/eda/pilots/xo_spark_100pct_status.json
+results/eda/verification/reconvert_log.txt
+
+# Spark / Kafka working folders
 spark-warehouse/
 metastore_db/
 derby.log
@@ -17,16 +23,16 @@ checkpoints/
 kafka-logs/
 kafka-data/
 
-# log dosyaları (yerel Spark log'ları dahil)
+# logs
 *.log
 
-# geçici ve sistem dosyaları
+# temporary and system files
 .DS_Store
 __pycache__/
 *.pyc
 *.partial
 *.nohup
 
-# gizli bilgiler
+# secrets
 .env
 .env.*
