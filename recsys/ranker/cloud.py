@@ -4,7 +4,8 @@ Uses batch/dataproc (E6 layout: e2-standard-2 master, n2-standard-2 Ice Lake wor
 """
 import json, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); DP = f"{ROOT}/batch/dataproc"; RES = f"{ROOT}/results/ranker"; RAW = f"{ROOT}/_local/ranker/raw"
-PROJECT, REGION, B, BUDGET = "big-data-term-project", "us-central1", "gs://big-data-term-project-otto", 50.0
+sys.path.insert(0, f"{ROOT}/batch"); from paths import gcp_project, gcp_bucket
+PROJECT, REGION, B, BUDGET = gcp_project(), "us-central1", gcp_bucket(), 50.0
 ENV = dict(os.environ, PROJECT_ID=PROJECT, CONFIRM="yes", MASTER_DISK="30GB", WORKER_DISK="54GB", MIN_CPU_PLATFORM="Intel Ice Lake", MAX_AGE=os.environ.get("MAX_AGE", "4h"))
 PRICE, WT = {"e2-standard-2": 0.06701142, "n2-standard-2": 0.097118}, "n2-standard-2"
 LEDGER = f"{ROOT}/results/cluster_ledger.json"

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Durma/bitis sonrasi temizlik: her durumdaki cluster, VM ve diski listeler; varsa siler ve dogrular.
-set -uo pipefail; P=big-data-term-project; R=us-central1
+set -uo pipefail; P="${PROJECT_ID:?PROJECT_ID is not set (export PROJECT_ID=<your GCP project id>)}"; R=us-central1
 echo "== $(date '+%F %T') sweep"
 for C in $(gcloud dataproc clusters list --project $P --region $R --format="value(clusterName)" 2>/dev/null); do
   echo "cluster bulundu: $C ($(gcloud dataproc clusters describe $C --project $P --region $R --format='value(status.state)' 2>/dev/null)) -> siliniyor"

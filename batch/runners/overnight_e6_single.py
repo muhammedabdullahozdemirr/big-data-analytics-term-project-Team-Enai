@@ -1,12 +1,12 @@
 import json, os, subprocess, sys, time, datetime
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, HERE); from paths import rp, ROOT, LOCAL
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, HERE); from paths import rp, ROOT, LOCAL, gcp_project, gcp_bucket
 DP = f"{HERE}/dataproc"; os.makedirs(LOCAL, exist_ok=True)
-PROJECT, REGION = "big-data-term-project", "us-central1"
+PROJECT, REGION = gcp_project(), "us-central1"
 ENV = dict(os.environ, PROJECT_ID=PROJECT, CONFIRM="yes", SINGLE_DISK="150GB", MASTER_DISK="30GB", WORKER_DISK="55GB", MIN_CPU_PLATFORM="Intel Ice Lake")
 PRICE = {"e2-standard-2": 0.06701142, "n2-standard-2": 0.097118, "n2-standard-8": 0.388472}; VCPU = {"e2-standard-2": 2, "n2-standard-2": 2, "n2-standard-8": 8}; PLATFORM = "Intel Ice Lake"
 BUDGET, MAX_AGE_H = 20.0, 4.0
 LEDGER, STATE, LOG = rp("cluster_ledger.json"), f"{LOCAL}/overnight_e6_state.json", f"{LOCAL}/overnight_e6.log"
-B = "gs://big-data-term-project-otto"; DATA = lambda k: f"{B}/data/e6/train_x{k}.parquet"
+B = gcp_bucket(); DATA = lambda k: f"{B}/data/e6/train_x{k}.parquet"
 BASE = json.load(open(rp("e1_w2_e2std2_p100_r1.json"))); FP1, TK1 = BASE["fingerprint"], BASE["topk"]["count"]
 EVENTS1, SESSIONS1 = 216716096, 12899779
 JARGS = lambda k: ["--pct", "100", "--matrices", "count", "--cache", "parquet", "--aqe", "off", "--shuffle-partitions", str(64 * k)]

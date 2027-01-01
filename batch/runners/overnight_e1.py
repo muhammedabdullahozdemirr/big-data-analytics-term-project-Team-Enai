@@ -1,7 +1,7 @@
 import json, os, subprocess, sys, time, datetime
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, HERE); from paths import rp, ROOT, LOCAL
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, HERE); from paths import rp, ROOT, LOCAL, gcp_project, gcp_bucket
 DP = f"{HERE}/dataproc"; os.makedirs(LOCAL, exist_ok=True); EDA = f"{ROOT}/results/eda"
-PROJECT, REGION = "big-data-term-project", "us-central1"
+PROJECT, REGION = gcp_project(), "us-central1"
 ENV = dict(os.environ, PROJECT_ID=PROJECT, CONFIRM="yes")
 PRICE = {"e2-standard-2": 0.06701142, "e2-standard-4": 0.13402284, "e2-standard-8": 0.26804568, "e2-highmem-2": 0.09039966, "n2-standard-2": 0.097118}
 VCPU = {"e2-standard-2": 2, "e2-standard-4": 4, "e2-standard-8": 8, "e2-highmem-2": 2, "n2-standard-2": 2}

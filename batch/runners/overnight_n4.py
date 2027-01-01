@@ -1,14 +1,14 @@
 import json, os, shutil, subprocess, sys, threading, time, datetime, glob
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, HERE); from paths import rp, ROOT, LOCAL
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, HERE); from paths import rp, ROOT, LOCAL, gcp_project, gcp_bucket
 DP = f"{HERE}/dataproc"; os.makedirs(LOCAL, exist_ok=True)
-PROJECT, REGION = "big-data-term-project", "us-central1"
+PROJECT, REGION = gcp_project(), "us-central1"
 ENV = dict(os.environ, PROJECT_ID=PROJECT, CONFIRM="yes", SINGLE_DISK="150GB", MASTER_DISK="30GB", WORKER_DISK="55GB", MIN_CPU_PLATFORM="Intel Ice Lake")
 PRICE = {"e2-standard-2": 0.06701142, "n2-standard-2": 0.097118, "n2-standard-8": 0.388472, "n2-highmem-8": 0.524096}; VCPU = {"n2-standard-2": 2, "n2-standard-8": 8, "n2-highmem-8": 8}; PLATFORM = "Intel Ice Lake"
 BUDGET, MAX_AGE_H, NIGHT_H = 30.0, 4.0, 12.5
 LEDGER, STATE, LOG, DEC = rp("cluster_ledger.json"), f"{LOCAL}/overnight_n4_state.json", f"{LOCAL}/overnight_n4.log", f"{LOCAL}/overnight_n4_decisions.json"
 PENDING, SSHREC = f"{LOCAL}/overnight_n4_pending_fetch.json", rp("n4_ssh_key_cleanup.json")
-FLAG = os.path.expanduser("~/data/otto/night_flags/local_timing_active"); TMP = os.environ.get("N4_TMP", "/private/tmp/claude-501/s/884117364504/scratchpad/n4"); os.makedirs(TMP, exist_ok=True)
-B = "gs://big-data-term-project-otto"; DATA = lambda k: f"{B}/data/e6/train_x{k}.parquet"
+FLAG = os.path.expanduser("~/data/otto/night_flags/local_timing_active"); TMP = os.environ.get("N4_TMP", os.path.join(LOCAL, "n4_tmp")); os.makedirs(TMP, exist_ok=True)
+B = gcp_bucket(); DATA = lambda k: f"{B}/data/e6/train_x{k}.parquet"
 BASE = json.load(open(rp("e1_w2_e2std2_p100_r1.json"))); FP1, TK1 = BASE["fingerprint"], BASE["topk"]["count"]
 JARGS = lambda k: ["--pct", "100", "--matrices", "count", "--cache", "parquet", "--aqe", "off", "--shuffle-partitions", str(64 * k)]
 E1B = "spark.executor.cores=2,spark.executor.memory=5900m"

@@ -1,7 +1,8 @@
 #!/bin/zsh
 # larger setting on the normalised features, then a repeat of the 5-worker timing run
 set -e
-G=gs://big-data-term-project-otto/ranker; cd "$(dirname "$0")"; B=(--max-rows 10000000 --max-iter 150 --max-depth 6)
+BUCKET="${BUCKET:-gs://${PROJECT_ID:?PROJECT_ID is not set (export PROJECT_ID=<your GCP project id>)}-otto}"
+G=$BUCKET/ranker; cd "$(dirname "$0")"; B=(--max-rows 10000000 --max-iter 150 --max-depth 6)
 for T in orders carts clicks; do
   python3 cloud.py job otto-rk5 train_${T}_norm_big train --features $G/train/features --target $T --variant norm $B --model $G/models/${T}_norm_big
 done

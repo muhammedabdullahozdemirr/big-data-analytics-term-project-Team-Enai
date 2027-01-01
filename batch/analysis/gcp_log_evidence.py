@@ -1,13 +1,13 @@
 import glob, gzip, json, os, re, sys, datetime
-import os, sys; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from paths import rp
+import os, sys; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from paths import rp, gcp_project
 
 RAW = sys.argv[1]
 OUT = rp("gcp_log_evidence"); os.makedirs(OUT, exist_ok=True)
-PROJECT = "big-data-term-project"
+PROJECT = gcp_project()
 Q = {"cpu": 'resource.type="cloud_dataproc_cluster" AND logName:"google.dataproc.startup" AND "CPU platform"',
      "oom": 'resource.type="cloud_dataproc_cluster" AND logName:"google.dataproc.oom-killer"',
      "drv": '(resource.type="cloud_dataproc_cluster" OR resource.type="cloud_dataproc_job") AND resource.labels.cluster_name=("otto-e6ns" OR "otto-e6s") AND ("exited with 143" OR "SIGTERM/SIGKILL" OR "memory pressure") AND NOT logName:"google.dataproc.oom-killer"'}
-CMD = "gcloud logging read '<filter>' --project big-data-term-project --freshness=30d --limit <n> --format json"
+CMD = f"gcloud logging read '<filter>' --project {PROJECT} --freshness=30d --limit <n> --format json"
 MASKS = [(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", "<ip>"), (r"[\w.+-]+@[\w-]+\.(?:com|org|net|edu|io)[\w.]*", "<email>"), (r"(?i)(token|secret|password|key)=\S+", r"\1=<masked>"), (r"ya29\.[\w.-]+", "<token>")]
 
 

@@ -1,7 +1,8 @@
 #!/bin/zsh
 # feat_rest.sh <k>: training-split features, three models (150 trees, depth 6, feat variant), scoring of the evaluation split, official evaluator
 set -e
-K=$1; C=otto-rk5; R=gs://big-data-term-project-otto/ranker; G=gs://big-data-term-project-otto/ranker_feat; cd "$(dirname "$0")"
+BUCKET="${BUCKET:-gs://${PROJECT_ID:?PROJECT_ID is not set (export PROJECT_ID=<your GCP project id>)}-otto}"
+K=$1; C=otto-rk5; R=$BUCKET/ranker; G=$BUCKET/ranker_feat; cd "$(dirname "$0")"
 B=(--max-rows 10000000 --max-iter 150 --max-depth 6 --k $K)
 python3 cloud.py job $C feat_features_train_k$K features --root $G/train --events $R/train/events.parquet --labels $R/train/labels.parquet --features $G/train/features$K --k $K --item-events $G/train/item_events.parquet
 for T in orders carts clicks; do

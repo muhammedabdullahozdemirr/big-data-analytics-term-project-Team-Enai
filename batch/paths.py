@@ -37,5 +37,15 @@ def evpath(path):
     return path if os.path.exists(path) else os.path.join(LOCAL, "eventlogs", os.path.basename(path))
 
 
+def gcp_project():
+    v = os.environ.get("PROJECT_ID")
+    if not v: sys.exit("PROJECT_ID is not set. Run: export PROJECT_ID=<your GCP project id>")
+    return v
+
+
+def gcp_bucket():
+    return os.environ.get("BUCKET") or f"gs://{gcp_project()}-otto"
+
+
 if __name__ == "__main__":
     print(LOCAL if sys.argv[1] == "--local" else rp(sys.argv[1]))

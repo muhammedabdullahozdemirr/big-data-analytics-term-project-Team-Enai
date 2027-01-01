@@ -1,7 +1,8 @@
 #!/bin/zsh
 # chain.sh <variant>: train the three targets on the training split, score the evaluation split, run the official evaluator
 set -e
-V=$1; G=gs://big-data-term-project-otto/ranker; cd "$(dirname "$0")"
+BUCKET="${BUCKET:-gs://${PROJECT_ID:?PROJECT_ID is not set (export PROJECT_ID=<your GCP project id>)}-otto}"
+V=$1; G=$BUCKET/ranker; cd "$(dirname "$0")"
 for T in orders carts clicks; do
   python3 cloud.py job otto-rk5 train_${T}_${V} train --features $G/train/features --target $T --variant $V --model $G/models/${T}_${V}
 done

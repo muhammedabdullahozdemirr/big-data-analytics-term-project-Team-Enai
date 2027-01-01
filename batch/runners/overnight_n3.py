@@ -1,13 +1,13 @@
 import json, os, subprocess, sys, time, datetime
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, HERE); from paths import rp, ROOT, LOCAL
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, HERE); from paths import rp, ROOT, LOCAL, gcp_project, gcp_bucket
 DP = f"{HERE}/dataproc"; os.makedirs(LOCAL, exist_ok=True); EDA = f"{ROOT}/results/eda"
-PROJECT, REGION = "big-data-term-project", "us-central1"
+PROJECT, REGION = gcp_project(), "us-central1"
 ENV = dict(os.environ, PROJECT_ID=PROJECT, CONFIRM="yes")
 PRICE = {"e2-standard-2": 0.06701142, "e2-standard-4": 0.13402284, "e2-standard-8": 0.26804568, "e2-highmem-2": 0.09039966, "n2-standard-2": 0.097118}
 VCPU = {"e2-standard-2": 2, "e2-standard-4": 4, "e2-standard-8": 8, "e2-highmem-2": 2, "n2-standard-2": 2}
 BUDGET, MAX_AGE_H = 15.0, 4.0
 LEDGER, STATE, LOG = rp("cluster_ledger.json"), f"{LOCAL}/overnight_n3_state.json", f"{LOCAL}/overnight_n3.log"
-B = "gs://big-data-term-project-otto"
+B = gcp_bucket()
 BP = {"EXTRA_PROPS": "spark.eventLog.logBlockUpdates.enabled=true"}
 def e5b(c, r): return (f"e5b_w4_e2hm2_p100_{c}_r{r}", ["--pct", "100", "--matrices", "all", "--cache", c, "--aqe", "off", "--shuffle-partitions", "64"], 3600, 10800, BP)
 REC = ("recall_single_e2std8_lt100", ["--test", f"{B}/data/local_split/test_sessions.parquet", "--labels", f"{B}/data/local_split/test_labels.jsonl", "--recs-py", f"{B}/code/recs.py",

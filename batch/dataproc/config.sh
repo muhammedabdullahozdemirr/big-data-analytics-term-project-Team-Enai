@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-: "${PROJECT_ID:?PROJECT_ID tanimli degil (export PROJECT_ID=...)}"
+: "${PROJECT_ID:?PROJECT_ID is not set (export PROJECT_ID=<your GCP project id>)}"
 export PROJECT_ID
 export REGION="${REGION:-us-central1}"
 BUCKET="${BUCKET:-gs://${PROJECT_ID}-otto}"
